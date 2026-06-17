@@ -1,0 +1,445 @@
+{
+  "frontmatter": {
+    "template_id": "local-services-new-patient-offer-v1",
+    "name": "Local Services: New Patient / Customer Welcome Offer",
+    "niche": "local-services",
+    "tier_range": [1, 4],
+    "page_type": "lead-capture",
+    "awareness_level": "Unaware",
+    "copywriting_framework": "Risk Reversal",
+    "when_to_use": "Use when a local business wants to attract brand-new customers who have never visited before. Best for cold traffic from social ads, direct mail, or neighborhood flyers. The audience does not know they need this business yet, so the page leads with a strong first-visit offer and removes every possible reason to say no.",
+    "when_not_to_use": "Do not use for returning customer campaigns, loyalty programs, or audiences who already know the business. Do not use if the business cannot honor a first-visit discount or guarantee. Not appropriate for ecommerce or SaaS.",
+    "agent_notes": "This template is designed for maximum risk removal. The guarantee badge section is critical: fill it with a real, specific guarantee the business can honor. Before/after gallery slots should be populated with real client results when available. Staff credentials build trust for Unaware audiences. The first-visit offer must be a real dollar amount or percentage, not vague language like 'special savings'. Swap the staff bios with real team members, real credentials, real headshots."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans text-gray-900"
+      },
+      "nodes": [
+        "hero-offer-section",
+        "trust-badges-bar",
+        "risk-reversal-section",
+        "before-after-gallery",
+        "staff-credentials-section",
+        "guarantee-section",
+        "offer-recap-cta"
+      ]
+    },
+    "hero-offer-section": {
+      "type": "HeroBlock",
+      "props": {
+        "className": "px-6 py-20 md:py-28 max-w-5xl mx-auto text-center",
+        "eyebrow": "New Patient Special",
+        "headline": "{{LOCAL_BIZ.offer_headline}}",
+        "headline_placeholder": "Your first visit is $49. No catch. No commitment.",
+        "subheadline": "{{LOCAL_BIZ.offer_subheadline}}",
+        "subheadline_placeholder": "Come see what everyone in the neighborhood has been talking about. If you are not happy, you pay nothing.",
+        "offer_badge": {
+          "original_price": "{{LOCAL_BIZ.original_price}}",
+          "original_price_placeholder": "$150",
+          "offer_price": "{{LOCAL_BIZ.offer_price}}",
+          "offer_price_placeholder": "$49",
+          "savings_label": "You save {{LOCAL_BIZ.savings_amount}}",
+          "savings_label_placeholder": "You save $101",
+          "badge_style": "bg-green-50 border border-green-200 rounded-xl px-6 py-4 inline-block"
+        },
+        "cta_text": "{{LOCAL_BIZ.cta}}",
+        "cta_text_placeholder": "Claim Your $49 First Visit",
+        "cta_href": "#claim-offer",
+        "urgency_line": "{{LOCAL_BIZ.urgency}}",
+        "urgency_line_placeholder": "Limited to 20 new patients per month. 7 spots left for June.",
+        "hero_image": {
+          "src": "{{LOCAL_BIZ.hero_image_url}}",
+          "alt": "{{LOCAL_BIZ.hero_image_alt}}",
+          "alt_placeholder": "Smiling staff member greeting a new customer at the front desk",
+          "generation_hint": "Warm, candid photo of a friendly receptionist or practitioner welcoming someone. Genuine smile, clean modern interior. No text overlays."
+        },
+        "animation": "none",
+        "above_fold": true
+      },
+      "nodes": []
+    },
+    "trust-badges-bar": {
+      "type": "TrustBar",
+      "props": {
+        "className": "px-6 py-6 bg-gray-50 border-y border-gray-100",
+        "layout": "horizontal-center",
+        "badges": [
+          {
+            "icon": "star",
+            "text": "{{LOCAL_BIZ.avg_rating}} stars on Google",
+            "text_placeholder": "4.9 stars on Google"
+          },
+          {
+            "icon": "users",
+            "text": "{{LOCAL_BIZ.customers_served}}+ happy customers",
+            "text_placeholder": "2,400+ happy customers"
+          },
+          {
+            "icon": "award",
+            "text": "{{LOCAL_BIZ.years_in_business}} years in business",
+            "text_placeholder": "12 years in business"
+          },
+          {
+            "icon": "shield-check",
+            "text": "{{LOCAL_BIZ.guarantee_short}}",
+            "text_placeholder": "100% satisfaction guarantee"
+          }
+        ],
+        "animation": "none",
+        "above_fold": true
+      },
+      "nodes": []
+    },
+    "risk-reversal-section": {
+      "type": "ContentBlock",
+      "props": {
+        "id": "why-risk-free",
+        "className": "px-6 py-16 md:py-20 max-w-4xl mx-auto",
+        "headline": "We get it. Trying a new place feels risky.",
+        "body_lines": [
+          "{{LOCAL_BIZ.risk_line_1}}",
+          "{{LOCAL_BIZ.risk_line_2}}",
+          "{{LOCAL_BIZ.risk_line_3}}"
+        ],
+        "body_lines_placeholder": [
+          "What if they rush you through? What if they try to sell you stuff you do not need? What if it is not worth the drive?",
+          "We hear you. That is exactly why your first visit comes with a simple promise: if you are not completely satisfied, you do not pay. Period.",
+          "No fine print. No awkward conversations. Just tell us at the front desk and we will take care of it."
+        ],
+        "risk_reversal_points": [
+          {
+            "icon": "x-circle",
+            "removed_risk": "{{LOCAL_BIZ.risk_removed_1}}",
+            "removed_risk_placeholder": "No contracts or memberships required"
+          },
+          {
+            "icon": "x-circle",
+            "removed_risk": "{{LOCAL_BIZ.risk_removed_2}}",
+            "removed_risk_placeholder": "No surprise charges. Your price is your price."
+          },
+          {
+            "icon": "x-circle",
+            "removed_risk": "{{LOCAL_BIZ.risk_removed_3}}",
+            "removed_risk_placeholder": "No pressure to book a follow-up. Come back only if you want to."
+          },
+          {
+            "icon": "x-circle",
+            "removed_risk": "{{LOCAL_BIZ.risk_removed_4}}",
+            "removed_risk_placeholder": "Not happy? You pay $0. We eat the cost."
+          }
+        ],
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "before-after-gallery": {
+      "type": "GalleryBlock",
+      "props": {
+        "id": "results",
+        "className": "px-6 py-16 md:py-20 bg-gray-50",
+        "headline": "Real results from real people in your neighborhood",
+        "subheadline": "No filters. No stock photos. Just our actual clients.",
+        "layout": "grid-2x2",
+        "items": [
+          {
+            "before_image": {
+              "src": "{{LOCAL_BIZ.before_1_url}}",
+              "alt": "Before treatment: client case 1"
+            },
+            "after_image": {
+              "src": "{{LOCAL_BIZ.after_1_url}}",
+              "alt": "After treatment: client case 1"
+            },
+            "caption": "{{LOCAL_BIZ.result_caption_1}}",
+            "caption_placeholder": "Sarah M. from Pearl District. 3 visits over 6 weeks."
+          },
+          {
+            "before_image": {
+              "src": "{{LOCAL_BIZ.before_2_url}}",
+              "alt": "Before treatment: client case 2"
+            },
+            "after_image": {
+              "src": "{{LOCAL_BIZ.after_2_url}}",
+              "alt": "After treatment: client case 2"
+            },
+            "caption": "{{LOCAL_BIZ.result_caption_2}}",
+            "caption_placeholder": "James T. from Sellwood. First-time client, single session."
+          },
+          {
+            "before_image": {
+              "src": "{{LOCAL_BIZ.before_3_url}}",
+              "alt": "Before treatment: client case 3"
+            },
+            "after_image": {
+              "src": "{{LOCAL_BIZ.after_3_url}}",
+              "alt": "After treatment: client case 3"
+            },
+            "caption": "{{LOCAL_BIZ.result_caption_3}}",
+            "caption_placeholder": "Maria L. from Hawthorne. Monthly maintenance client."
+          },
+          {
+            "before_image": {
+              "src": "{{LOCAL_BIZ.before_4_url}}",
+              "alt": "Before treatment: client case 4"
+            },
+            "after_image": {
+              "src": "{{LOCAL_BIZ.after_4_url}}",
+              "alt": "After treatment: client case 4"
+            },
+            "caption": "{{LOCAL_BIZ.result_caption_4}}",
+            "caption_placeholder": "David K. from Alberta Arts. Referred by his wife."
+          }
+        ],
+        "disclaimer": "Individual results vary. Photos used with client permission.",
+        "animation": {
+          "initial": { "opacity": 0, "y": 20 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.45, "ease": "easeOut", "staggerChildren": 0.12 }
+        }
+      },
+      "nodes": []
+    },
+    "staff-credentials-section": {
+      "type": "TeamBlock",
+      "props": {
+        "id": "team",
+        "className": "px-6 py-16 md:py-20 max-w-5xl mx-auto",
+        "headline": "The people who will take care of you",
+        "subheadline": "Licensed, experienced, and genuinely glad to see you.",
+        "members": [
+          {
+            "name": "{{LOCAL_BIZ.staff_1_name}}",
+            "name_placeholder": "Dr. Rachel Kim",
+            "title": "{{LOCAL_BIZ.staff_1_title}}",
+            "title_placeholder": "Lead Practitioner, DDS",
+            "bio": "{{LOCAL_BIZ.staff_1_bio}}",
+            "bio_placeholder": "Rachel has been practicing for 14 years. She grew up here in Portland and opened this practice because she wanted a place where people actually look forward to coming in.",
+            "credentials": "{{LOCAL_BIZ.staff_1_credentials}}",
+            "credentials_placeholder": "OHSU School of Dentistry. Board certified. 500+ continuing education hours.",
+            "headshot": {
+              "src": "{{LOCAL_BIZ.staff_1_photo}}",
+              "alt": "Headshot of Dr. Rachel Kim",
+              "generation_hint": "Professional headshot, warm smile, clean background, natural lighting. Business casual."
+            }
+          },
+          {
+            "name": "{{LOCAL_BIZ.staff_2_name}}",
+            "name_placeholder": "Marcus Johnson",
+            "title": "{{LOCAL_BIZ.staff_2_title}}",
+            "title_placeholder": "Senior Therapist, LMT",
+            "bio": "{{LOCAL_BIZ.staff_2_bio}}",
+            "bio_placeholder": "Marcus spent 8 years in sports medicine before joining our team. He is the one clients request by name. His schedule fills up fast, but he always makes time for new folks.",
+            "credentials": "{{LOCAL_BIZ.staff_2_credentials}}",
+            "credentials_placeholder": "Licensed Massage Therapist. NSCA-CPT certified. Former staff for Portland Timbers.",
+            "headshot": {
+              "src": "{{LOCAL_BIZ.staff_2_photo}}",
+              "alt": "Headshot of Marcus Johnson",
+              "generation_hint": "Professional headshot, friendly expression, clean background, natural lighting."
+            }
+          },
+          {
+            "name": "{{LOCAL_BIZ.staff_3_name}}",
+            "name_placeholder": "Amy Chen",
+            "title": "{{LOCAL_BIZ.staff_3_title}}",
+            "title_placeholder": "Front Desk Manager",
+            "bio": "{{LOCAL_BIZ.staff_3_bio}}",
+            "bio_placeholder": "Amy is the first person you will meet when you walk in. She remembers everyone's name and she will make sure your visit goes smoothly from start to finish.",
+            "credentials": "{{LOCAL_BIZ.staff_3_credentials}}",
+            "credentials_placeholder": "10 years in healthcare administration.",
+            "headshot": {
+              "src": "{{LOCAL_BIZ.staff_3_photo}}",
+              "alt": "Headshot of Amy Chen",
+              "generation_hint": "Professional headshot, welcoming smile, clean background."
+            }
+          }
+        ],
+        "animation": {
+          "initial": { "opacity": 0, "y": 20 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.5, "ease": "easeOut", "staggerChildren": 0.15 }
+        }
+      },
+      "nodes": []
+    },
+    "guarantee-section": {
+      "type": "GuaranteeBadgeBlock",
+      "props": {
+        "id": "guarantee",
+        "className": "px-6 py-16 md:py-20 bg-green-50",
+        "layout": "centered-badge",
+        "badge_icon": "shield-check",
+        "badge_style": "w-20 h-20 text-green-600 mx-auto mb-6",
+        "headline": "Our promise to you",
+        "guarantee_text": "{{LOCAL_BIZ.guarantee_full}}",
+        "guarantee_text_placeholder": "If you walk out of your first visit and feel like it was not worth your time, tell us at the front desk. We will refund your $49 on the spot. No forms. No waiting. No questions. We have done this for 12 years and we can count the refund requests on one hand.",
+        "fine_print": "{{LOCAL_BIZ.guarantee_fine_print}}",
+        "fine_print_placeholder": "Applies to first-time patients only. One per household. Refund processed same day at front desk.",
+        "signature": {
+          "name": "{{LOCAL_BIZ.owner_name}}",
+          "name_placeholder": "Dr. Rachel Kim",
+          "title": "{{LOCAL_BIZ.owner_title}}",
+          "title_placeholder": "Owner and Lead Practitioner"
+        },
+        "animation": {
+          "initial": { "opacity": 0, "scale": 0.96 },
+          "whileInView": { "opacity": 1, "scale": 1 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "offer-recap-cta": {
+      "type": "CTABlock",
+      "props": {
+        "id": "claim-offer",
+        "className": "px-6 py-20 md:py-24 bg-blue-600 text-white text-center",
+        "headline": "Ready to see what all the fuss is about?",
+        "offer_recap": {
+          "items": [
+            "Full first visit: just $49 (normally $150)",
+            "100% satisfaction guarantee",
+            "Same-week availability",
+            "Free parking on Oak Street"
+          ]
+        },
+        "cta_text": "Claim Your $49 First Visit",
+        "cta_href": "{{LOCAL_BIZ.booking_url}}",
+        "cta_style": "bg-white text-blue-700 font-medium px-8 py-4 rounded-lg text-lg hover:bg-gray-100 transition-colors",
+        "secondary_line": "Questions? Call us: {{LOCAL_BIZ.phone}}",
+        "secondary_line_placeholder": "Questions? Call us: (503) 555-0142",
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-40px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "{{LOCAL_BIZ.business_name}}",
+    "description": "{{LOCAL_BIZ.business_description}}",
+    "url": "{{LOCAL_BIZ.website_url}}",
+    "telephone": "{{LOCAL_BIZ.phone}}",
+    "email": "{{LOCAL_BIZ.email}}",
+    "image": "{{LOCAL_BIZ.hero_image_url}}",
+    "priceRange": "{{LOCAL_BIZ.price_range}}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{LOCAL_BIZ.street_address}}",
+      "addressLocality": "{{LOCAL_BIZ.city}}",
+      "addressRegion": "{{LOCAL_BIZ.state}}",
+      "postalCode": "{{LOCAL_BIZ.zip}}",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "{{LOCAL_BIZ.latitude}}",
+      "longitude": "{{LOCAL_BIZ.longitude}}"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "09:00",
+        "closes": "14:00"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "{{LOCAL_BIZ.avg_rating}}",
+      "reviewCount": "{{LOCAL_BIZ.review_count}}",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "sameAs": [
+      "{{LOCAL_BIZ.facebook_url}}",
+      "{{LOCAL_BIZ.instagram_url}}",
+      "{{LOCAL_BIZ.yelp_url}}"
+    ],
+    "makesOffer": {
+      "@type": "Offer",
+      "name": "New Patient First Visit Special",
+      "price": "{{LOCAL_BIZ.offer_price}}",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/LimitedAvailability",
+      "validThrough": "{{LOCAL_BIZ.offer_expiry_date}}"
+    },
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "{{LOCAL_BIZ.booking_url}}",
+        "actionPlatform": [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform"
+        ]
+      },
+      "result": {
+        "@type": "Reservation",
+        "name": "New Patient First Visit"
+      }
+    }
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud to a friend?",
+      "Never use em-dashes. Use periods or colons instead.",
+      "Flesch Reading Ease must be above 60 for all visible copy.",
+      "You-to-We ratio must be above 2.0 across the entire page.",
+      "The first-visit offer MUST include a specific dollar amount or percentage. No vague language like 'special discount'.",
+      "The guarantee MUST be specific and actionable. Say exactly what happens if the customer is not satisfied.",
+      "Staff bios must sound like a real person talking, not a LinkedIn summary.",
+      "Before/after images must include a caption with the client's first name, neighborhood, and how many visits it took.",
+      "The urgency line must be truthful. Do not fabricate scarcity if there is none.",
+      "Geo coordinates MUST be real lat/long for the actual business address.",
+      "All credentials listed must be verifiable and real."
+    ],
+    "image_generation_hints": [
+      "Hero image: welcoming staff member at a front desk or greeting area. Genuine warmth, not a stock-photo pose.",
+      "Staff headshots: real photos strongly preferred. If generating, use professional headshot style with clean background.",
+      "Before/after: real client photos only. Never generate fake before/after images.",
+      "Route to Grok Imagine via generate_media_avif. Format: wide landscape for hero, square for headshots."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Elevate your",
+      "World-class",
+      "Best-in-class",
+      "State-of-the-art",
+      "Leverage",
+      "Synergy",
+      "Revolutionize",
+      "Game-changer",
+      "Transform your life",
+      "Journey to wellness",
+      "Holistic approach"
+    ]
+  }
+}

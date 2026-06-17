@@ -1,0 +1,629 @@
+{
+  "frontmatter": {
+    "template_id": "agency-service-offering-v1",
+    "name": "Agency Service Offering",
+    "niche": "agency",
+    "tier_range": [2, 5],
+    "page_type": "landing",
+    "awareness_level": "Problem Aware",
+    "copywriting_framework": "AIDA",
+    "when_to_use": "Use when the agency needs to explain its services to prospects who know they have a problem (bad website, weak brand, slow growth) but have not yet decided that hiring an agency is the answer. Best for agencies that offer clearly defined service packages or retainers. Works well for marketing agencies, design studios, and dev shops with repeatable offerings.",
+    "when_not_to_use": "Do not use for agencies targeting Most Aware audiences who already know the agency by name. Use the portfolio-showcase template if the goal is to show work rather than describe services. Do not use for one-off freelancers with a single service.",
+    "agent_notes": "Follow the AIDA structure strictly: Attention (hero with a problem-aware hook), Interest (pain point agitation through service cards), Desire (process timeline and social proof that builds confidence), Action (pricing and booking CTA). Service cards should describe outcomes, not deliverables. The process timeline must be specific with real timeframes. Pricing tiers are optional: only include them if the agency publishes pricing. Always end with a discovery call booking slot."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans antialiased"
+      },
+      "nodes": [
+        "hero-section",
+        "problem-agitation",
+        "services-grid",
+        "process-timeline",
+        "social-proof-strip",
+        "pricing-tiers",
+        "faq-section",
+        "booking-cta-section"
+      ]
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 lg:py-32 max-w-7xl mx-auto",
+        "headline": "{{AGENCY.headline}}",
+        "subheadline": "{{AGENCY.subheadline}}",
+        "cta_text": "{{AGENCY.hero_cta}}",
+        "cta_href": "#services",
+        "layout": "text-center",
+        "headline_placeholder": "Your website is not broken. It is just not built to sell.",
+        "subheadline_placeholder": "You have traffic. You have a product people want. But your site is not turning visitors into customers. We fix that.",
+        "cta_placeholder": "See how we can help",
+        "typography": {
+          "headline": "font-medium text-[56px] leading-tight text-gray-900 tracking-tight max-w-3xl mx-auto",
+          "subheadline": "text-lg text-gray-600 mt-6 max-w-2xl mx-auto leading-relaxed",
+          "cta": "inline-block mt-8 px-8 py-4 bg-gray-900 text-white text-base font-medium rounded-lg hover:bg-gray-800 transition-colors"
+        },
+        "animation": "none"
+      },
+      "nodes": []
+    },
+    "problem-agitation": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-20 bg-gray-50",
+        "inner_className": "max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12",
+        "heading": "{{AGENCY.agitation_heading}}",
+        "heading_placeholder": "Sound familiar?",
+        "pain_points": [
+          {
+            "icon": "clock",
+            "title": "{{AGENCY.pain_1_title}}",
+            "description": "{{AGENCY.pain_1_description}}",
+            "title_placeholder": "Your last redesign did not move the numbers",
+            "description_placeholder": "You spent months on a new site. It looks great. But your conversion rate is the same as before. You are starting to wonder if the problem is deeper than design."
+          },
+          {
+            "icon": "chart-down",
+            "title": "{{AGENCY.pain_2_title}}",
+            "description": "{{AGENCY.pain_2_description}}",
+            "title_placeholder": "You are losing deals to competitors with worse products",
+            "description_placeholder": "Their product is not better than yours. But their website tells a clearer story. Prospects understand what they do in 5 seconds. Yours takes 5 minutes."
+          },
+          {
+            "icon": "puzzle",
+            "title": "{{AGENCY.pain_3_title}}",
+            "description": "{{AGENCY.pain_3_description}}",
+            "title_placeholder": "Your team is stuck doing marketing work instead of their real job",
+            "description_placeholder": "Your engineers are writing blog posts. Your founder is picking fonts. Everyone is doing work they are not great at because there is no one else to do it."
+          }
+        ],
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight text-center mb-16 col-span-full",
+          "pain_title": "font-medium text-xl text-gray-900",
+          "pain_description": "text-base text-gray-600 mt-3 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.2 }
+        }
+      },
+      "nodes": []
+    },
+    "services-grid": {
+      "type": "ServiceCardsBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 max-w-7xl mx-auto",
+        "heading": "What we do",
+        "subheading": "Each service is built to solve a specific growth problem. Pick the one that fits.",
+        "layout": "grid grid-cols-1 md:grid-cols-2 gap-8 mt-16",
+        "services": [
+          {
+            "title": "{{AGENCY.service_1_title}}",
+            "outcome": "{{AGENCY.service_1_outcome}}",
+            "scope": "{{AGENCY.service_1_scope}}",
+            "timeline": "{{AGENCY.service_1_timeline}}",
+            "title_placeholder": "Brand Strategy and Identity",
+            "outcome_placeholder": "You get a brand that your team can use everywhere: website, pitch deck, social, ads. No more guessing what color to use.",
+            "scope_placeholder": ["Brand audit and positioning", "Logo and visual identity system", "Brand guidelines document", "Messaging framework"],
+            "timeline_placeholder": "4 to 6 weeks"
+          },
+          {
+            "title": "{{AGENCY.service_2_title}}",
+            "outcome": "{{AGENCY.service_2_outcome}}",
+            "scope": "{{AGENCY.service_2_scope}}",
+            "timeline": "{{AGENCY.service_2_timeline}}",
+            "title_placeholder": "Website Design and Development",
+            "outcome_placeholder": "You get a website that loads fast, looks sharp, and converts visitors into leads or customers. Built on a CMS your team can actually update.",
+            "scope_placeholder": ["Conversion strategy and wireframes", "Custom design (Figma)", "Development (Next.js or Webflow)", "Analytics and tracking setup"],
+            "timeline_placeholder": "6 to 10 weeks"
+          },
+          {
+            "title": "{{AGENCY.service_3_title}}",
+            "outcome": "{{AGENCY.service_3_outcome}}",
+            "scope": "{{AGENCY.service_3_scope}}",
+            "timeline": "{{AGENCY.service_3_timeline}}",
+            "title_placeholder": "Growth Marketing",
+            "outcome_placeholder": "You get a predictable pipeline of qualified leads. We run the campaigns, write the content, and report the numbers every week.",
+            "scope_placeholder": ["SEO and content strategy", "Paid ads (Google, Meta, LinkedIn)", "Email sequences and nurture flows", "Monthly reporting dashboard"],
+            "timeline_placeholder": "Ongoing monthly retainer"
+          },
+          {
+            "title": "{{AGENCY.service_4_title}}",
+            "outcome": "{{AGENCY.service_4_outcome}}",
+            "scope": "{{AGENCY.service_4_scope}}",
+            "timeline": "{{AGENCY.service_4_timeline}}",
+            "title_placeholder": "Product Design (UI/UX)",
+            "outcome_placeholder": "You get an app or dashboard that your users actually enjoy using. We design interfaces that reduce support tickets and increase retention.",
+            "scope_placeholder": ["User research and journey mapping", "Wireframes and interactive prototypes", "High-fidelity UI design", "Usability testing (2 rounds)"],
+            "timeline_placeholder": "8 to 12 weeks"
+          }
+        ],
+        "card_style": "border border-gray-200 rounded-xl p-8 hover:border-gray-300 transition-colors",
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight",
+          "subheading": "text-lg text-gray-500 mt-4 max-w-xl",
+          "service_title": "font-medium text-2xl text-gray-900",
+          "service_outcome": "text-base text-gray-600 mt-4 leading-relaxed",
+          "scope_label": "text-sm font-medium text-gray-400 uppercase tracking-widest mt-6",
+          "scope_item": "text-sm text-gray-600 mt-1",
+          "timeline_label": "text-sm font-medium text-gray-400 uppercase tracking-widest mt-6",
+          "timeline_value": "text-sm font-medium text-gray-900 mt-1"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "staggerChildren": 0.1 },
+          "viewport": { "once": true, "amount": 0.15 }
+        }
+      },
+      "nodes": []
+    },
+    "process-timeline": {
+      "type": "TimelineBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 bg-gray-50",
+        "inner_className": "max-w-4xl mx-auto",
+        "heading": "What happens after you reach out",
+        "subheading": "Every engagement follows this path. You will always know what comes next.",
+        "steps": [
+          {
+            "day_label": "Day 1",
+            "title": "Discovery call",
+            "description": "A 30-minute call where we learn about your business, your goals, and your timeline. No pitch. Just questions.",
+            "icon": "phone"
+          },
+          {
+            "day_label": "Day 3 to 5",
+            "title": "Proposal and scope",
+            "description": "We send a clear proposal with deliverables, timeline, investment, and payment terms. No 40-page decks.",
+            "icon": "document"
+          },
+          {
+            "day_label": "Week 1",
+            "title": "Kickoff and research",
+            "description": "We audit what you have, talk to your team, and build a project plan. You meet everyone who will work on your project.",
+            "icon": "rocket"
+          },
+          {
+            "day_label": "Weeks 2 to 8+",
+            "title": "Design and build sprints",
+            "description": "We work in weekly cycles. You see progress every Friday. Feedback is built into the process, not an afterthought.",
+            "icon": "code"
+          },
+          {
+            "day_label": "Launch week",
+            "title": "Go live and measure",
+            "description": "We launch together. Then we watch the data for 30 days and make adjustments. We do not disappear after launch.",
+            "icon": "chart"
+          }
+        ],
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight text-center",
+          "subheading": "text-lg text-gray-500 mt-4 text-center max-w-2xl mx-auto",
+          "day_label": "text-sm font-medium text-emerald-600",
+          "step_title": "font-medium text-lg text-gray-900 mt-1",
+          "step_description": "text-base text-gray-600 mt-2 leading-relaxed"
+        },
+        "timeline_style": "relative mt-16 space-y-12 border-l-2 border-gray-200 pl-8 ml-4",
+        "dot_style": "absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-white border-2 border-gray-300",
+        "animation": {
+          "whileInView": { "opacity": 1, "x": 0 },
+          "initial": { "opacity": 0, "x": -12 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "staggerChildren": 0.12 },
+          "viewport": { "once": true, "amount": 0.15 }
+        }
+      },
+      "nodes": []
+    },
+    "social-proof-strip": {
+      "type": "SocialProofBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-20 max-w-7xl mx-auto",
+        "layout": "grid grid-cols-2 md:grid-cols-4 gap-12 text-center",
+        "stats": [
+          {
+            "value": "{{AGENCY.stat_1_value}}",
+            "label": "{{AGENCY.stat_1_label}}",
+            "value_placeholder": "120+",
+            "label_placeholder": "Projects delivered"
+          },
+          {
+            "value": "{{AGENCY.stat_2_value}}",
+            "label": "{{AGENCY.stat_2_label}}",
+            "value_placeholder": "94%",
+            "label_placeholder": "Client retention rate"
+          },
+          {
+            "value": "{{AGENCY.stat_3_value}}",
+            "label": "{{AGENCY.stat_3_label}}",
+            "value_placeholder": "8 years",
+            "label_placeholder": "In business"
+          },
+          {
+            "value": "{{AGENCY.stat_4_value}}",
+            "label": "{{AGENCY.stat_4_label}}",
+            "value_placeholder": "3.2x",
+            "label_placeholder": "Average client ROI"
+          }
+        ],
+        "typography": {
+          "value": "font-medium text-[40px] text-gray-900 tracking-tight",
+          "label": "text-sm text-gray-500 mt-2"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 12 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.3 }
+        }
+      },
+      "nodes": []
+    },
+    "pricing-tiers": {
+      "type": "PricingBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 bg-gray-50",
+        "inner_className": "max-w-5xl mx-auto",
+        "heading": "Simple pricing. No surprises.",
+        "subheading": "Pick a starting point. We will scope it to your needs on the discovery call.",
+        "optional": true,
+        "show_condition": "{{AGENCY.show_pricing}}",
+        "tiers": [
+          {
+            "name": "{{AGENCY.tier_1_name}}",
+            "price": "{{AGENCY.tier_1_price}}",
+            "description": "{{AGENCY.tier_1_description}}",
+            "features": "{{AGENCY.tier_1_features}}",
+            "cta_text": "Book a call",
+            "highlighted": false,
+            "name_placeholder": "Project",
+            "price_placeholder": "From $10,000",
+            "description_placeholder": "A single project with a clear start and end date. Best for brands, websites, and campaigns.",
+            "features_placeholder": [
+              "Defined scope and deliverables",
+              "Weekly check-ins",
+              "2 rounds of revisions",
+              "30-day post-launch support"
+            ]
+          },
+          {
+            "name": "{{AGENCY.tier_2_name}}",
+            "price": "{{AGENCY.tier_2_price}}",
+            "description": "{{AGENCY.tier_2_description}}",
+            "features": "{{AGENCY.tier_2_features}}",
+            "cta_text": "Book a call",
+            "highlighted": true,
+            "name_placeholder": "Retainer",
+            "price_placeholder": "$5,000/month",
+            "description_placeholder": "Ongoing design and marketing support. Like having an in-house team without the overhead.",
+            "features_placeholder": [
+              "Dedicated team (designer + strategist)",
+              "Unlimited requests via async queue",
+              "48-hour turnaround on most tasks",
+              "Monthly performance reviews",
+              "Pause or cancel anytime"
+            ]
+          },
+          {
+            "name": "{{AGENCY.tier_3_name}}",
+            "price": "{{AGENCY.tier_3_price}}",
+            "description": "{{AGENCY.tier_3_description}}",
+            "features": "{{AGENCY.tier_3_features}}",
+            "cta_text": "Book a call",
+            "highlighted": false,
+            "name_placeholder": "Full Partnership",
+            "price_placeholder": "Custom",
+            "description_placeholder": "For companies that want us embedded in their growth. Strategy, execution, and reporting all in one place.",
+            "features_placeholder": [
+              "Full team (design, dev, marketing)",
+              "Quarterly strategy sessions",
+              "Dedicated Slack channel",
+              "Revenue-linked performance goals",
+              "Priority scheduling"
+            ]
+          }
+        ],
+        "layout": "grid grid-cols-1 md:grid-cols-3 gap-8 mt-16",
+        "card_style": "bg-white border border-gray-200 rounded-xl p-8",
+        "card_highlighted_style": "bg-white border-2 border-gray-900 rounded-xl p-8 relative",
+        "badge_style": "absolute -top-3 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs px-3 py-1 rounded-full",
+        "badge_text": "Most popular",
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight text-center",
+          "subheading": "text-lg text-gray-500 mt-4 text-center max-w-xl mx-auto",
+          "tier_name": "font-medium text-lg text-gray-900",
+          "tier_price": "font-medium text-[32px] text-gray-900 mt-2 tracking-tight",
+          "tier_description": "text-sm text-gray-500 mt-3 leading-relaxed",
+          "feature_item": "text-sm text-gray-600 py-2 border-b border-gray-100 last:border-0",
+          "cta": "block w-full mt-8 px-6 py-3 text-center text-base font-medium rounded-lg transition-colors"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "staggerChildren": 0.08 },
+          "viewport": { "once": true, "amount": 0.15 }
+        }
+      },
+      "nodes": []
+    },
+    "faq-section": {
+      "type": "FAQBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 max-w-3xl mx-auto",
+        "heading": "Questions we hear a lot",
+        "faqs": [
+          {
+            "question": "{{AGENCY.faq_1_q}}",
+            "answer": "{{AGENCY.faq_1_a}}",
+            "question_placeholder": "How long does a typical project take?",
+            "answer_placeholder": "Most projects take 6 to 10 weeks from kickoff to launch. Brand projects are faster (4 to 6 weeks). Complex web apps take longer (10 to 14 weeks). We will give you a specific timeline in the proposal."
+          },
+          {
+            "question": "{{AGENCY.faq_2_q}}",
+            "answer": "{{AGENCY.faq_2_a}}",
+            "question_placeholder": "What if I am not happy with the work?",
+            "answer_placeholder": "Every project includes two rounds of revisions built into the scope. We show you work weekly so there are no big surprises at the end. If something is off, we fix it."
+          },
+          {
+            "question": "{{AGENCY.faq_3_q}}",
+            "answer": "{{AGENCY.faq_3_a}}",
+            "question_placeholder": "Do I need to know exactly what I want before we start?",
+            "answer_placeholder": "No. That is what the discovery call and strategy phase are for. Most of our best work starts with a client saying: I know something needs to change but I am not sure what."
+          },
+          {
+            "question": "{{AGENCY.faq_4_q}}",
+            "answer": "{{AGENCY.faq_4_a}}",
+            "question_placeholder": "Can I pause or cancel the retainer?",
+            "answer_placeholder": "Yes. Retainers are month-to-month. You can pause for up to 2 months or cancel with 30 days notice. No lock-in contracts."
+          },
+          {
+            "question": "{{AGENCY.faq_5_q}}",
+            "answer": "{{AGENCY.faq_5_a}}",
+            "question_placeholder": "Who will actually do the work?",
+            "answer_placeholder": "Senior people. You will meet your team on the kickoff call. We do not hand projects off to junior staff after the sale."
+          }
+        ],
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight text-center mb-12",
+          "question": "font-medium text-lg text-gray-900 py-6 cursor-pointer flex items-center justify-between",
+          "answer": "text-base text-gray-600 pb-6 leading-relaxed"
+        },
+        "item_style": "border-b border-gray-200",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 12 },
+          "transition": { "duration": 0.35, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.2 }
+        }
+      },
+      "nodes": []
+    },
+    "booking-cta-section": {
+      "type": "CTABlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 lg:py-32 bg-gray-900 text-center",
+        "inner_className": "max-w-2xl mx-auto",
+        "headline": "{{AGENCY.cta_headline}}",
+        "subheadline": "{{AGENCY.cta_subheadline}}",
+        "cta_text": "{{AGENCY.cta_button}}",
+        "cta_href": "{{AGENCY.cta_link}}",
+        "secondary_text": "{{AGENCY.cta_secondary}}",
+        "headline_placeholder": "Ready to fix the problem you have been putting off?",
+        "subheadline_placeholder": "Book a free 30-minute discovery call. We will talk about your goals, your timeline, and whether we are a good fit. No pressure.",
+        "cta_placeholder": "Book your discovery call",
+        "secondary_placeholder": "Or email us at hello@youragency.com",
+        "booking_embed": {
+          "type": "calendly",
+          "url": "{{AGENCY.calendly_url}}",
+          "fallback": "mailto:{{AGENCY.email}}"
+        },
+        "typography": {
+          "headline": "font-medium text-[40px] leading-tight text-white tracking-tight",
+          "subheadline": "text-lg text-gray-400 mt-6 max-w-lg mx-auto leading-relaxed",
+          "cta": "inline-block mt-8 px-8 py-4 bg-white text-gray-900 text-base font-medium rounded-lg hover:bg-gray-100 transition-colors",
+          "secondary": "text-sm text-gray-500 mt-4"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.5, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.3 }
+        }
+      },
+      "nodes": []
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "{{visible_ui_data.headline}}",
+        "description": "{{visible_ui_data.subheadline}}",
+        "url": "{{AGENCY.page_url}}",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "{{AGENCY.business_name}}",
+          "url": "{{AGENCY.site_url}}"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "{{AGENCY.site_url}}"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Services",
+              "item": "{{AGENCY.page_url}}"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "name": "{{AGENCY.business_name}}",
+        "description": "{{AGENCY.business_description}}",
+        "url": "{{AGENCY.site_url}}",
+        "telephone": "{{AGENCY.phone}}",
+        "email": "{{AGENCY.email}}",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "{{AGENCY.street}}",
+          "addressLocality": "{{AGENCY.city}}",
+          "addressRegion": "{{AGENCY.state}}",
+          "postalCode": "{{AGENCY.zip}}",
+          "addressCountry": "{{AGENCY.country}}"
+        },
+        "areaServed": "{{AGENCY.area_served}}",
+        "priceRange": "{{AGENCY.price_range}}",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Agency Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "{{AGENCY.service_1_title}}",
+                "description": "{{AGENCY.service_1_outcome}}"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "{{AGENCY.service_2_title}}",
+                "description": "{{AGENCY.service_2_outcome}}"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "{{AGENCY.service_3_title}}",
+                "description": "{{AGENCY.service_3_outcome}}"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "{{AGENCY.service_4_title}}",
+                "description": "{{AGENCY.service_4_outcome}}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "{{AGENCY.business_name}}",
+        "url": "{{AGENCY.site_url}}",
+        "logo": "{{AGENCY.logo_url}}",
+        "sameAs": [
+          "{{AGENCY.linkedin_url}}",
+          "{{AGENCY.twitter_url}}",
+          "{{AGENCY.instagram_url}}"
+        ],
+        "foundingDate": "{{AGENCY.founding_date}}",
+        "numberOfEmployees": {
+          "@type": "QuantitativeValue",
+          "value": "{{AGENCY.team_size}}"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "{{AGENCY.faq_1_q}}",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "{{AGENCY.faq_1_a}}"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "{{AGENCY.faq_2_q}}",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "{{AGENCY.faq_2_a}}"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "{{AGENCY.faq_3_q}}",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "{{AGENCY.faq_3_a}}"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "{{AGENCY.faq_4_q}}",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "{{AGENCY.faq_4_a}}"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "{{AGENCY.faq_5_q}}",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "{{AGENCY.faq_5_a}}"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud?",
+      "Follow AIDA strictly: hero grabs Attention with a problem-aware hook, pain points build Interest, process and proof create Desire, pricing and CTA drive Action.",
+      "Never use em-dashes. Use periods or colons.",
+      "Flesch Reading Ease must be above 60.",
+      "You-to-We ratio must be above 2.0.",
+      "Service card descriptions must lead with the outcome for the client, not the deliverable list. Deliverables go in the scope section.",
+      "Timeline values must be specific ranges (e.g. '6 to 10 weeks'), not vague ('a few weeks').",
+      "Pricing tiers are optional. Set show_pricing to false if the agency does not publish prices. The section will be hidden.",
+      "FAQ answers must sound conversational, not legal. Write like you are answering a friend.",
+      "Pain points in the agitation section must describe problems the target audience actually has. Research the niche before filling."
+    ],
+    "image_generation_hints": [
+      "No hero image needed for this template. The copy carries the hero section.",
+      "If icons are needed for pain points or process steps, use simple line icons from Lucide or Heroicons.",
+      "Do not generate images for the pricing section."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Synergy",
+      "Best-in-class",
+      "World-class",
+      "Leverage",
+      "Holistic approach",
+      "Paradigm shift",
+      "End-to-end solution",
+      "One-stop shop",
+      "Turnkey solution",
+      "Full-service agency",
+      "We are passionate about"
+    ]
+  }
+}

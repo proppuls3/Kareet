@@ -1,0 +1,346 @@
+{
+  "frontmatter": {
+    "template_id": "local-services-appointment-booking-v1",
+    "name": "Local Services: Appointment Booking Landing Page",
+    "niche": "local-services",
+    "tier_range": [1, 3],
+    "page_type": "lead-capture",
+    "awareness_level": "Problem Aware",
+    "copywriting_framework": "PAS",
+    "when_to_use": "Use when a local business (gym, clinic, salon, dental office, restaurant) needs a landing page focused on getting visitors to book an appointment or reservation. Best for Problem Aware audiences who are actively searching for a local provider and need to see location details, services, and availability before committing.",
+    "when_not_to_use": "Do not use for businesses that sell products online, for brand awareness campaigns with no booking intent, or for audiences who have never heard of the service category. Do not use if the business has no physical location or does not take appointments.",
+    "agent_notes": "Replace all {{LOCAL_BIZ.*}} placeholders with the client's real business data. The Cal.com embed slot expects a valid Cal.com scheduling link. The Google Maps embed slot expects an iframe src URL from Google Maps Embed API. Swap the service list items to match the client's actual menu of services. Adjust opening hours to match the real schedule. The PAS framework flows: hero identifies the Pain, the service section Agitates by showing what they are missing, and the booking section provides the Solution."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans text-gray-900"
+      },
+      "nodes": [
+        "hero-section",
+        "pain-agitation-section",
+        "services-section",
+        "booking-section",
+        "location-hours-section",
+        "final-cta-section"
+      ]
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "className": "px-6 py-20 md:py-28 max-w-5xl mx-auto text-center",
+        "headline": "{{LOCAL_BIZ.headline}}",
+        "headline_placeholder": "Tired of waiting weeks for an appointment? We see you this week.",
+        "subheadline": "{{LOCAL_BIZ.subheadline}}",
+        "subheadline_placeholder": "Your neighborhood spot for quality care without the runaround. Walk-ins welcome, same-day slots available.",
+        "cta_text": "{{LOCAL_BIZ.cta}}",
+        "cta_text_placeholder": "Book Your Visit",
+        "cta_href": "#booking",
+        "location_badge": {
+          "text": "{{LOCAL_BIZ.neighborhood}}",
+          "text_placeholder": "Serving Downtown Portland and surrounding areas",
+          "icon": "map-pin"
+        },
+        "hero_image": {
+          "src": "{{LOCAL_BIZ.hero_image_url}}",
+          "alt": "{{LOCAL_BIZ.hero_image_alt}}",
+          "alt_placeholder": "Bright, welcoming front entrance of our local practice",
+          "generation_hint": "Warm, well-lit photo of a clean, modern local business storefront. No text overlays. Natural light. Inviting entrance with visible signage."
+        },
+        "animation": "none",
+        "above_fold": true
+      },
+      "nodes": []
+    },
+    "pain-agitation-section": {
+      "type": "ContentBlock",
+      "props": {
+        "id": "problem",
+        "className": "px-6 py-16 md:py-20 bg-gray-50",
+        "layout": "two-column",
+        "headline": "You have better things to do than chase down appointments",
+        "body_lines": [
+          "{{LOCAL_BIZ.pain_line_1}}",
+          "{{LOCAL_BIZ.pain_line_2}}",
+          "{{LOCAL_BIZ.pain_line_3}}"
+        ],
+        "body_lines_placeholder": [
+          "You call three places. One never picks up. One is booked out for a month. The third puts you on hold for 12 minutes.",
+          "Meanwhile, the problem you are dealing with does not wait. It gets worse. It gets more expensive. It gets more stressful.",
+          "What if you could just pick a time that works, show up, and get taken care of? That is how we do things here."
+        ],
+        "accent_stat": {
+          "number": "{{LOCAL_BIZ.same_day_stat}}",
+          "number_placeholder": "87%",
+          "label": "of our patients get seen within 48 hours of booking"
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "services-section": {
+      "type": "ServiceListBlock",
+      "props": {
+        "id": "services",
+        "className": "px-6 py-16 md:py-20 max-w-5xl mx-auto",
+        "headline": "What we can help you with",
+        "services": [
+          {
+            "name": "{{LOCAL_BIZ.service_1_name}}",
+            "name_placeholder": "General Checkup",
+            "description": "{{LOCAL_BIZ.service_1_desc}}",
+            "description_placeholder": "A thorough visit to see where you stand. No surprises, no upsells.",
+            "duration": "{{LOCAL_BIZ.service_1_duration}}",
+            "duration_placeholder": "30 min",
+            "price": "{{LOCAL_BIZ.service_1_price}}",
+            "price_placeholder": "From $75",
+            "icon": "clipboard-check"
+          },
+          {
+            "name": "{{LOCAL_BIZ.service_2_name}}",
+            "name_placeholder": "Deep Clean / Detail Service",
+            "description": "{{LOCAL_BIZ.service_2_desc}}",
+            "description_placeholder": "The full treatment. You will leave feeling like a new person.",
+            "duration": "{{LOCAL_BIZ.service_2_duration}}",
+            "duration_placeholder": "60 min",
+            "price": "{{LOCAL_BIZ.service_2_price}}",
+            "price_placeholder": "From $120",
+            "icon": "sparkles"
+          },
+          {
+            "name": "{{LOCAL_BIZ.service_3_name}}",
+            "name_placeholder": "Consultation / Assessment",
+            "description": "{{LOCAL_BIZ.service_3_desc}}",
+            "description_placeholder": "Not sure what you need? Come in and talk to us. Zero pressure, real answers.",
+            "duration": "{{LOCAL_BIZ.service_3_duration}}",
+            "duration_placeholder": "15 min",
+            "price": "{{LOCAL_BIZ.service_3_price}}",
+            "price_placeholder": "Free",
+            "icon": "message-circle"
+          },
+          {
+            "name": "{{LOCAL_BIZ.service_4_name}}",
+            "name_placeholder": "Follow-Up Visit",
+            "description": "{{LOCAL_BIZ.service_4_desc}}",
+            "description_placeholder": "Quick check to make sure everything is on track. In and out.",
+            "duration": "{{LOCAL_BIZ.service_4_duration}}",
+            "duration_placeholder": "15 min",
+            "price": "{{LOCAL_BIZ.service_4_price}}",
+            "price_placeholder": "From $40",
+            "icon": "refresh-cw"
+          }
+        ],
+        "animation": {
+          "initial": { "opacity": 0, "y": 20 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut", "staggerChildren": 0.1 }
+        }
+      },
+      "nodes": []
+    },
+    "booking-section": {
+      "type": "BookingEmbedBlock",
+      "props": {
+        "id": "booking",
+        "className": "px-6 py-16 md:py-20 bg-gray-50",
+        "headline": "Pick a time that works for you",
+        "subheadline": "Book online in under 60 seconds. No phone calls, no hold music.",
+        "embed_type": "cal-com",
+        "embed_config": {
+          "cal_link": "{{LOCAL_BIZ.cal_com_link}}",
+          "cal_link_placeholder": "your-business/appointment",
+          "hide_event_type_details": false,
+          "theme": "light",
+          "layout": "month_view"
+        },
+        "fallback_cta": {
+          "text": "Prefer to call? Reach us at {{LOCAL_BIZ.phone}}",
+          "phone_placeholder": "(503) 555-0142",
+          "icon": "phone"
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 20 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "location-hours-section": {
+      "type": "LocationBlock",
+      "props": {
+        "id": "location",
+        "className": "px-6 py-16 md:py-20 max-w-5xl mx-auto",
+        "layout": "two-column",
+        "headline": "Where to find us",
+        "address": {
+          "street": "{{LOCAL_BIZ.street_address}}",
+          "street_placeholder": "742 Evergreen Terrace, Suite 100",
+          "city": "{{LOCAL_BIZ.city}}",
+          "city_placeholder": "Portland",
+          "state": "{{LOCAL_BIZ.state}}",
+          "state_placeholder": "OR",
+          "zip": "{{LOCAL_BIZ.zip}}",
+          "zip_placeholder": "97201"
+        },
+        "google_maps_embed": {
+          "type": "iframe",
+          "src": "{{LOCAL_BIZ.google_maps_embed_url}}",
+          "src_placeholder": "https://www.google.com/maps/embed?pb=!1m18!...",
+          "width": "100%",
+          "height": 400,
+          "style": "border-radius: 12px; border: none;"
+        },
+        "parking_note": "{{LOCAL_BIZ.parking_note}}",
+        "parking_note_placeholder": "Free street parking on Oak St. Garage parking one block north at 8th and Burnside.",
+        "opening_hours": {
+          "display": [
+            { "days": "Monday to Friday", "hours": "{{LOCAL_BIZ.weekday_hours}}", "hours_placeholder": "8:00 AM to 6:00 PM" },
+            { "days": "Saturday", "hours": "{{LOCAL_BIZ.saturday_hours}}", "hours_placeholder": "9:00 AM to 2:00 PM" },
+            { "days": "Sunday", "hours": "{{LOCAL_BIZ.sunday_hours}}", "hours_placeholder": "Closed" }
+          ],
+          "schema_format": [
+            "Mo-Fr 08:00-18:00",
+            "Sa 09:00-14:00"
+          ]
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 20 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "final-cta-section": {
+      "type": "CTABlock",
+      "props": {
+        "id": "cta-footer",
+        "className": "px-6 py-20 md:py-24 bg-blue-600 text-white text-center",
+        "headline": "Your schedule is busy enough. Let us make this easy.",
+        "subheadline": "Book your visit right now. Takes less than a minute.",
+        "cta_text": "Book Your Appointment",
+        "cta_href": "#booking",
+        "cta_style": "bg-white text-blue-700 font-medium px-8 py-4 rounded-lg text-lg hover:bg-gray-100 transition-colors",
+        "secondary_line": "Or call us: {{LOCAL_BIZ.phone}}",
+        "secondary_line_placeholder": "Or call us: (503) 555-0142",
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-40px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "{{LOCAL_BIZ.business_name}}",
+    "description": "{{LOCAL_BIZ.business_description}}",
+    "url": "{{LOCAL_BIZ.website_url}}",
+    "telephone": "{{LOCAL_BIZ.phone}}",
+    "email": "{{LOCAL_BIZ.email}}",
+    "image": "{{LOCAL_BIZ.hero_image_url}}",
+    "priceRange": "{{LOCAL_BIZ.price_range}}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{LOCAL_BIZ.street_address}}",
+      "addressLocality": "{{LOCAL_BIZ.city}}",
+      "addressRegion": "{{LOCAL_BIZ.state}}",
+      "postalCode": "{{LOCAL_BIZ.zip}}",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "{{LOCAL_BIZ.latitude}}",
+      "longitude": "{{LOCAL_BIZ.longitude}}"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "09:00",
+        "closes": "14:00"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "{{LOCAL_BIZ.avg_rating}}",
+      "reviewCount": "{{LOCAL_BIZ.review_count}}",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "sameAs": [
+      "{{LOCAL_BIZ.facebook_url}}",
+      "{{LOCAL_BIZ.instagram_url}}",
+      "{{LOCAL_BIZ.yelp_url}}"
+    ],
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "{{LOCAL_BIZ.booking_url}}",
+        "actionPlatform": [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform"
+        ]
+      },
+      "result": {
+        "@type": "Reservation",
+        "name": "Appointment Booking"
+      }
+    }
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud to a friend?",
+      "Never use em-dashes. Use periods or colons instead.",
+      "Flesch Reading Ease must be above 60 for all visible copy.",
+      "You-to-We ratio must be above 2.0 across the entire page.",
+      "Every service listing MUST include a real duration and starting price.",
+      "The PAS flow must be clear: hero = Pain, content block = Agitate, booking section = Solution.",
+      "Opening hours in the schema MUST match the displayed hours exactly.",
+      "Geo coordinates MUST be real lat/long for the actual business address.",
+      "The phone number must be a real, dialable number with area code."
+    ],
+    "image_generation_hints": [
+      "Hero image: warm, well-lit storefront or reception area. No stock photo feel. Real-looking, modern space.",
+      "Do NOT generate images with text overlays or logos baked in.",
+      "Route to Grok Imagine via generate_media_avif. Format: wide landscape, 1200x630 minimum."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Elevate your",
+      "World-class",
+      "Best-in-class",
+      "State-of-the-art",
+      "Leverage",
+      "Synergy",
+      "Revolutionize",
+      "Game-changer"
+    ]
+  }
+}

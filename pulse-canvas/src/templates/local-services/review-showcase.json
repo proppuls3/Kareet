@@ -1,0 +1,490 @@
+{
+  "frontmatter": {
+    "template_id": "local-services-review-showcase-v1",
+    "name": "Local Services: Review & Testimonial Showcase",
+    "niche": "local-services",
+    "tier_range": [2, 5],
+    "page_type": "landing",
+    "awareness_level": "Solution Aware",
+    "copywriting_framework": "Sugarman Hook",
+    "when_to_use": "Use when a local business has strong reviews and testimonials and wants to convert Solution Aware prospects who already know they need the service but are comparing providers. This page uses the Sugarman Hook: an irresistible opening that pulls the reader through every section until they hit the booking CTA. Best for retargeting, email campaigns, or mid-funnel traffic where social proof is the deciding factor.",
+    "when_not_to_use": "Do not use if the business has fewer than 20 reviews or an average rating below 4.3 stars. Do not use for Unaware audiences who need education before social proof matters. Not for businesses without a Google Business Profile.",
+    "agent_notes": "The Sugarman Hook depends on a compelling opening line that creates a 'slippery slide' through the page. The hero must hook with a specific, curiosity-driven line (not generic praise). Video testimonials are the strongest asset here: prioritize filling those slots with real client videos. The Google Reviews embed expects a Place ID from the Google Places API. Star rating breakdown should use real data from the Google Business Profile. The final CTA must feel like a natural conclusion, not a hard sell."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans text-gray-900"
+      },
+      "nodes": [
+        "hero-hook-section",
+        "rating-snapshot-bar",
+        "featured-reviews-section",
+        "video-testimonials-section",
+        "review-highlights-section",
+        "google-reviews-embed-section",
+        "final-booking-cta"
+      ]
+    },
+    "hero-hook-section": {
+      "type": "HeroBlock",
+      "props": {
+        "className": "px-6 py-20 md:py-28 max-w-5xl mx-auto text-center",
+        "eyebrow": "{{LOCAL_BIZ.review_count}} five-star reviews and counting",
+        "eyebrow_placeholder": "847 five-star reviews and counting",
+        "headline": "{{LOCAL_BIZ.hook_headline}}",
+        "headline_placeholder": "Read this before you pick a dentist in Portland.",
+        "subheadline": "{{LOCAL_BIZ.hook_subheadline}}",
+        "subheadline_placeholder": "We asked 200 of our patients one question: would you send your best friend here? 197 said yes. Here is what they told us.",
+        "cta_text": "See the reviews",
+        "cta_href": "#reviews",
+        "scroll_indicator": true,
+        "hero_image": {
+          "src": "{{LOCAL_BIZ.hero_image_url}}",
+          "alt": "{{LOCAL_BIZ.hero_image_alt}}",
+          "alt_placeholder": "Collage of real customer review cards and ratings",
+          "generation_hint": "Clean, editorial-style flat lay of printed review cards, star ratings, and a phone showing a Google review. White background, tasteful arrangement. No text overlays."
+        },
+        "animation": "none",
+        "above_fold": true
+      },
+      "nodes": []
+    },
+    "rating-snapshot-bar": {
+      "type": "RatingSnapshotBlock",
+      "props": {
+        "className": "px-6 py-8 bg-gray-50 border-y border-gray-100",
+        "layout": "horizontal-stats",
+        "overall_rating": {
+          "score": "{{LOCAL_BIZ.avg_rating}}",
+          "score_placeholder": "4.9",
+          "out_of": "5.0",
+          "total_reviews": "{{LOCAL_BIZ.review_count}}",
+          "total_reviews_placeholder": "847"
+        },
+        "star_breakdown": [
+          { "stars": 5, "count": "{{LOCAL_BIZ.five_star_count}}", "count_placeholder": "782", "percentage": "{{LOCAL_BIZ.five_star_pct}}", "percentage_placeholder": "92%" },
+          { "stars": 4, "count": "{{LOCAL_BIZ.four_star_count}}", "count_placeholder": "48", "percentage": "{{LOCAL_BIZ.four_star_pct}}", "percentage_placeholder": "6%" },
+          { "stars": 3, "count": "{{LOCAL_BIZ.three_star_count}}", "count_placeholder": "12", "percentage": "{{LOCAL_BIZ.three_star_pct}}", "percentage_placeholder": "1%" },
+          { "stars": 2, "count": "{{LOCAL_BIZ.two_star_count}}", "count_placeholder": "3", "percentage": "{{LOCAL_BIZ.two_star_pct}}", "percentage_placeholder": "0.4%" },
+          { "stars": 1, "count": "{{LOCAL_BIZ.one_star_count}}", "count_placeholder": "2", "percentage": "{{LOCAL_BIZ.one_star_pct}}", "percentage_placeholder": "0.2%" }
+        ],
+        "source_badges": [
+          { "platform": "Google", "icon": "google-icon", "rating": "{{LOCAL_BIZ.google_rating}}", "rating_placeholder": "4.9" },
+          { "platform": "Yelp", "icon": "yelp-icon", "rating": "{{LOCAL_BIZ.yelp_rating}}", "rating_placeholder": "4.5" },
+          { "platform": "Facebook", "icon": "facebook-icon", "rating": "{{LOCAL_BIZ.facebook_rating}}", "rating_placeholder": "5.0" }
+        ],
+        "animation": "none",
+        "above_fold": true
+      },
+      "nodes": []
+    },
+    "featured-reviews-section": {
+      "type": "TestimonialGridBlock",
+      "props": {
+        "id": "reviews",
+        "className": "px-6 py-16 md:py-20 max-w-5xl mx-auto",
+        "headline": "What your neighbors are saying",
+        "layout": "masonry-3col",
+        "reviews": [
+          {
+            "author": "{{LOCAL_BIZ.review_1_author}}",
+            "author_placeholder": "Jennifer M.",
+            "location": "{{LOCAL_BIZ.review_1_location}}",
+            "location_placeholder": "Pearl District",
+            "rating": 5,
+            "date": "{{LOCAL_BIZ.review_1_date}}",
+            "date_placeholder": "2 weeks ago",
+            "text": "{{LOCAL_BIZ.review_1_text}}",
+            "text_placeholder": "I have been avoiding the dentist for years. Literally years. I was terrified. Dr. Kim talked me through everything before she did it. Zero pain. I actually laughed during the appointment. I rebooked on the spot.",
+            "source": "Google",
+            "verified": true
+          },
+          {
+            "author": "{{LOCAL_BIZ.review_2_author}}",
+            "author_placeholder": "Robert T.",
+            "location": "{{LOCAL_BIZ.review_2_location}}",
+            "location_placeholder": "Sellwood",
+            "rating": 5,
+            "date": "{{LOCAL_BIZ.review_2_date}}",
+            "date_placeholder": "1 month ago",
+            "text": "{{LOCAL_BIZ.review_2_text}}",
+            "text_placeholder": "My wife dragged me here. Now I am the one reminding her about our appointments. The staff knows my name, they remember my kids. It does not feel like a medical office. It feels like visiting people who care.",
+            "source": "Google",
+            "verified": true
+          },
+          {
+            "author": "{{LOCAL_BIZ.review_3_author}}",
+            "author_placeholder": "Lisa K.",
+            "location": "{{LOCAL_BIZ.review_3_location}}",
+            "location_placeholder": "Hawthorne",
+            "rating": 5,
+            "date": "{{LOCAL_BIZ.review_3_date}}",
+            "date_placeholder": "3 weeks ago",
+            "text": "{{LOCAL_BIZ.review_3_text}}",
+            "text_placeholder": "I moved here from San Francisco and tried two other places before finding this one. Night and day difference. They actually listen. They explain things in plain English. And they run on time, which is rare.",
+            "source": "Google",
+            "verified": true
+          },
+          {
+            "author": "{{LOCAL_BIZ.review_4_author}}",
+            "author_placeholder": "Carlos R.",
+            "location": "{{LOCAL_BIZ.review_4_location}}",
+            "location_placeholder": "Alberta Arts",
+            "rating": 5,
+            "date": "{{LOCAL_BIZ.review_4_date}}",
+            "date_placeholder": "2 months ago",
+            "text": "{{LOCAL_BIZ.review_4_text}}",
+            "text_placeholder": "Honest pricing. No surprise bills. They told me upfront what it would cost and that is what I paid. I have been to places that quote you one number and charge you another. Not here.",
+            "source": "Yelp",
+            "verified": true
+          },
+          {
+            "author": "{{LOCAL_BIZ.review_5_author}}",
+            "author_placeholder": "Amanda W.",
+            "location": "{{LOCAL_BIZ.review_5_location}}",
+            "location_placeholder": "Division",
+            "rating": 5,
+            "date": "{{LOCAL_BIZ.review_5_date}}",
+            "date_placeholder": "1 week ago",
+            "text": "{{LOCAL_BIZ.review_5_text}}",
+            "text_placeholder": "I brought my 4 year old for her first visit. She was nervous. Amy at the front desk gave her a sticker and a high five. Dr. Kim let her pick the flavor of the toothpaste. She asked me on the way home when we could go back.",
+            "source": "Google",
+            "verified": true
+          },
+          {
+            "author": "{{LOCAL_BIZ.review_6_author}}",
+            "author_placeholder": "Michael D.",
+            "location": "{{LOCAL_BIZ.review_6_location}}",
+            "location_placeholder": "St. Johns",
+            "rating": 4,
+            "date": "{{LOCAL_BIZ.review_6_date}}",
+            "date_placeholder": "6 weeks ago",
+            "text": "{{LOCAL_BIZ.review_6_text}}",
+            "text_placeholder": "Great experience overall. Only reason for 4 stars instead of 5 is the parking can be tricky on weekdays. But the actual service? Top notch. I have already referred two coworkers.",
+            "source": "Google",
+            "verified": true
+          }
+        ],
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut", "staggerChildren": 0.08 }
+        }
+      },
+      "nodes": []
+    },
+    "video-testimonials-section": {
+      "type": "VideoTestimonialBlock",
+      "props": {
+        "id": "video-reviews",
+        "className": "px-6 py-16 md:py-20 bg-gray-50",
+        "headline": "Hear it from them, not from us",
+        "subheadline": "We asked a few regulars if they would share their experience on camera.",
+        "layout": "grid-3col",
+        "videos": [
+          {
+            "thumbnail": {
+              "src": "{{LOCAL_BIZ.video_thumb_1}}",
+              "alt": "Video testimonial thumbnail: Sarah talks about her experience"
+            },
+            "video_url": "{{LOCAL_BIZ.video_url_1}}",
+            "video_url_placeholder": "https://www.youtube.com/embed/VIDEO_ID_1",
+            "embed_type": "youtube",
+            "author": "{{LOCAL_BIZ.video_author_1}}",
+            "author_placeholder": "Sarah M.",
+            "pull_quote": "{{LOCAL_BIZ.video_quote_1}}",
+            "pull_quote_placeholder": "I used to cancel dental appointments. Now I actually look forward to them.",
+            "duration": "{{LOCAL_BIZ.video_duration_1}}",
+            "duration_placeholder": "1:42"
+          },
+          {
+            "thumbnail": {
+              "src": "{{LOCAL_BIZ.video_thumb_2}}",
+              "alt": "Video testimonial thumbnail: James shares his results"
+            },
+            "video_url": "{{LOCAL_BIZ.video_url_2}}",
+            "video_url_placeholder": "https://www.youtube.com/embed/VIDEO_ID_2",
+            "embed_type": "youtube",
+            "author": "{{LOCAL_BIZ.video_author_2}}",
+            "author_placeholder": "James T.",
+            "pull_quote": "{{LOCAL_BIZ.video_quote_2}}",
+            "pull_quote_placeholder": "They fixed a problem two other places missed. I wish I had come here first.",
+            "duration": "{{LOCAL_BIZ.video_duration_2}}",
+            "duration_placeholder": "2:15"
+          },
+          {
+            "thumbnail": {
+              "src": "{{LOCAL_BIZ.video_thumb_3}}",
+              "alt": "Video testimonial thumbnail: The Garcia family shares their story"
+            },
+            "video_url": "{{LOCAL_BIZ.video_url_3}}",
+            "video_url_placeholder": "https://www.youtube.com/embed/VIDEO_ID_3",
+            "embed_type": "youtube",
+            "author": "{{LOCAL_BIZ.video_author_3}}",
+            "author_placeholder": "The Garcia Family",
+            "pull_quote": "{{LOCAL_BIZ.video_quote_3}}",
+            "pull_quote_placeholder": "All four of us go here. Even the kids ask to go. That tells you everything.",
+            "duration": "{{LOCAL_BIZ.video_duration_3}}",
+            "duration_placeholder": "2:48"
+          }
+        ],
+        "animation": {
+          "initial": { "opacity": 0, "y": 20 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.5, "ease": "easeOut", "staggerChildren": 0.12 }
+        }
+      },
+      "nodes": []
+    },
+    "review-highlights-section": {
+      "type": "HighlightStatsBlock",
+      "props": {
+        "id": "highlights",
+        "className": "px-6 py-16 md:py-20 max-w-5xl mx-auto text-center",
+        "headline": "The numbers speak for themselves",
+        "stats": [
+          {
+            "number": "{{LOCAL_BIZ.avg_rating}}",
+            "number_placeholder": "4.9",
+            "suffix": "/5",
+            "label": "average rating across all platforms"
+          },
+          {
+            "number": "{{LOCAL_BIZ.review_count}}",
+            "number_placeholder": "847",
+            "suffix": "",
+            "label": "verified reviews from real patients"
+          },
+          {
+            "number": "{{LOCAL_BIZ.recommend_pct}}",
+            "number_placeholder": "98",
+            "suffix": "%",
+            "label": "would recommend us to a friend"
+          },
+          {
+            "number": "{{LOCAL_BIZ.return_rate}}",
+            "number_placeholder": "94",
+            "suffix": "%",
+            "label": "rebook after their first visit"
+          }
+        ],
+        "animation": {
+          "initial": { "opacity": 0, "y": 20 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "google-reviews-embed-section": {
+      "type": "GoogleReviewsEmbedBlock",
+      "props": {
+        "id": "google-reviews",
+        "className": "px-6 py-16 md:py-20 bg-gray-50",
+        "headline": "Live from Google",
+        "subheadline": "These reviews update automatically. What you see is what people are posting right now.",
+        "embed_config": {
+          "place_id": "{{LOCAL_BIZ.google_place_id}}",
+          "place_id_placeholder": "ChIJN1t_tDeuEmsRUsoyG83frY4",
+          "display_mode": "carousel",
+          "min_rating": 4,
+          "max_reviews": 10,
+          "show_write_review_button": true,
+          "write_review_cta": "Had a great experience? Leave us a review."
+        },
+        "fallback": {
+          "type": "static-grid",
+          "note": "If the Google embed fails to load, fall back to the featured reviews in the section above."
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-40px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "final-booking-cta": {
+      "type": "CTABlock",
+      "props": {
+        "id": "book-now",
+        "className": "px-6 py-20 md:py-24 bg-blue-600 text-white text-center",
+        "headline": "You have read what they said. Now come see for yourself.",
+        "subheadline": "Your first visit is easy: pick a time, show up, and let us take care of you.",
+        "social_proof_line": "{{LOCAL_BIZ.review_count}} people gave us 5 stars. You might be next.",
+        "social_proof_line_placeholder": "847 people gave us 5 stars. You might be next.",
+        "cta_text": "Book Your First Visit",
+        "cta_href": "{{LOCAL_BIZ.booking_url}}",
+        "cta_style": "bg-white text-blue-700 font-medium px-8 py-4 rounded-lg text-lg hover:bg-gray-100 transition-colors",
+        "secondary_cta": {
+          "text": "Or call us: {{LOCAL_BIZ.phone}}",
+          "text_placeholder": "Or call us: (503) 555-0142",
+          "icon": "phone"
+        },
+        "address_line": "{{LOCAL_BIZ.street_address}}, {{LOCAL_BIZ.city}}, {{LOCAL_BIZ.state}} {{LOCAL_BIZ.zip}}",
+        "address_line_placeholder": "742 Evergreen Terrace, Suite 100, Portland, OR 97201",
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-40px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "{{LOCAL_BIZ.business_name}}",
+    "description": "{{LOCAL_BIZ.business_description}}",
+    "url": "{{LOCAL_BIZ.website_url}}",
+    "telephone": "{{LOCAL_BIZ.phone}}",
+    "email": "{{LOCAL_BIZ.email}}",
+    "image": "{{LOCAL_BIZ.hero_image_url}}",
+    "priceRange": "{{LOCAL_BIZ.price_range}}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{LOCAL_BIZ.street_address}}",
+      "addressLocality": "{{LOCAL_BIZ.city}}",
+      "addressRegion": "{{LOCAL_BIZ.state}}",
+      "postalCode": "{{LOCAL_BIZ.zip}}",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "{{LOCAL_BIZ.latitude}}",
+      "longitude": "{{LOCAL_BIZ.longitude}}"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "09:00",
+        "closes": "14:00"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "{{LOCAL_BIZ.avg_rating}}",
+      "reviewCount": "{{LOCAL_BIZ.review_count}}",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "review": [
+      {
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "{{LOCAL_BIZ.review_1_author}}"
+        },
+        "reviewBody": "{{LOCAL_BIZ.review_1_text}}"
+      },
+      {
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "{{LOCAL_BIZ.review_2_author}}"
+        },
+        "reviewBody": "{{LOCAL_BIZ.review_2_text}}"
+      },
+      {
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "{{LOCAL_BIZ.review_3_author}}"
+        },
+        "reviewBody": "{{LOCAL_BIZ.review_3_text}}"
+      }
+    ],
+    "sameAs": [
+      "{{LOCAL_BIZ.facebook_url}}",
+      "{{LOCAL_BIZ.instagram_url}}",
+      "{{LOCAL_BIZ.yelp_url}}",
+      "{{LOCAL_BIZ.google_business_url}}"
+    ],
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "{{LOCAL_BIZ.booking_url}}",
+        "actionPlatform": [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform"
+        ]
+      },
+      "result": {
+        "@type": "Reservation",
+        "name": "Appointment Booking"
+      }
+    }
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The hook headline MUST create genuine curiosity. It must feel like the opening line of a magazine article, not an ad.",
+      "Never use em-dashes. Use periods or colons instead.",
+      "Flesch Reading Ease must be above 60 for all visible copy.",
+      "You-to-We ratio must be above 2.0 across the entire page.",
+      "All reviews must be real, verified reviews. Never fabricate testimonial text.",
+      "The Sugarman Hook principle: every line must compel the reader to read the next line. No dead-end paragraphs.",
+      "Video testimonials must be real client recordings. Never use stock footage.",
+      "Star rating breakdown numbers must add up correctly to the total review count.",
+      "Include at least one 4-star review to maintain credibility. A page with nothing but 5-stars looks fake.",
+      "The Google Place ID must be a real, valid Place ID from the Google Places API.",
+      "Geo coordinates MUST be real lat/long for the actual business address."
+    ],
+    "image_generation_hints": [
+      "Hero image: editorial flat-lay of review cards and star ratings. Clean, minimal, white background.",
+      "Video thumbnails: use actual video thumbnails, not generated images.",
+      "Do NOT generate fake review screenshots or fake Google review interfaces.",
+      "Route to Grok Imagine via generate_media_avif. Format: wide landscape, 1200x630."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Elevate your",
+      "World-class",
+      "Best-in-class",
+      "State-of-the-art",
+      "Leverage",
+      "Synergy",
+      "Revolutionize",
+      "Game-changer",
+      "Rave reviews",
+      "Second to none",
+      "Exceeding expectations"
+    ]
+  }
+}

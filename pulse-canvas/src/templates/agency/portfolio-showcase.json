@@ -1,0 +1,499 @@
+{
+  "frontmatter": {
+    "template_id": "agency-portfolio-showcase-v1",
+    "name": "Agency Portfolio Showcase",
+    "niche": "agency",
+    "tier_range": [3, 5],
+    "page_type": "portfolio",
+    "awareness_level": "Solution Aware",
+    "copywriting_framework": "Sugarman Hook",
+    "when_to_use": "Use when the agency wants to showcase completed projects, case studies, and creative work to prospects who already know they need an agency but are comparing options. Best for design studios, dev shops, and creative agencies with 5+ portfolio pieces to display.",
+    "when_not_to_use": "Do not use for agencies without visual portfolio work (e.g. pure consulting firms). Do not use for cold traffic that has not yet identified a need for agency services. Use the service-offering template instead if the goal is to explain what the agency does rather than show results.",
+    "agent_notes": "Populate the project grid with real client work. Each case study card needs a hero image, a one-line result metric, and a 2-sentence description. The Sugarman Hook demands a strong opening curiosity gap: lead with the most impressive result or most recognizable client name. Filter categories should match the agency's actual service lines. Client logos must be real. Do not fabricate testimonials."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans antialiased"
+      },
+      "nodes": [
+        "hero-section",
+        "client-logos-bar",
+        "portfolio-filter-nav",
+        "project-grid",
+        "featured-case-study",
+        "testimonials-section",
+        "process-teaser",
+        "contact-cta-section"
+      ]
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 lg:py-32 max-w-7xl mx-auto",
+        "headline": "{{AGENCY.headline}}",
+        "subheadline": "{{AGENCY.subheadline}}",
+        "cta_text": "{{AGENCY.hero_cta}}",
+        "cta_href": "#portfolio",
+        "layout": "text-left-media-right",
+        "headline_placeholder": "We helped 40 brands grow past $1M in revenue last year",
+        "subheadline_placeholder": "Browse the work. Pick a project that looks like yours. Then let's talk about doing the same thing for your business.",
+        "cta_placeholder": "See the work",
+        "typography": {
+          "headline": "font-medium text-[56px] leading-tight text-gray-900 tracking-tight",
+          "subheadline": "text-lg text-gray-600 mt-6 max-w-xl leading-relaxed",
+          "cta": "inline-block mt-8 px-8 py-4 bg-gray-900 text-white text-base font-medium rounded-lg hover:bg-gray-800 transition-colors"
+        },
+        "animation": "none"
+      },
+      "nodes": []
+    },
+    "client-logos-bar": {
+      "type": "LogoBarBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-12 border-t border-b border-gray-100 max-w-7xl mx-auto",
+        "label": "Trusted by teams you know",
+        "logos": [
+          {
+            "slot": "{{AGENCY.client_logo_1}}",
+            "alt": "{{AGENCY.client_name_1}}"
+          },
+          {
+            "slot": "{{AGENCY.client_logo_2}}",
+            "alt": "{{AGENCY.client_name_2}}"
+          },
+          {
+            "slot": "{{AGENCY.client_logo_3}}",
+            "alt": "{{AGENCY.client_name_3}}"
+          },
+          {
+            "slot": "{{AGENCY.client_logo_4}}",
+            "alt": "{{AGENCY.client_name_4}}"
+          },
+          {
+            "slot": "{{AGENCY.client_logo_5}}",
+            "alt": "{{AGENCY.client_name_5}}"
+          },
+          {
+            "slot": "{{AGENCY.client_logo_6}}",
+            "alt": "{{AGENCY.client_name_6}}"
+          }
+        ],
+        "typography": {
+          "label": "text-sm text-gray-400 uppercase tracking-widest mb-8 text-center"
+        },
+        "layout": "flex items-center justify-between gap-12 flex-wrap",
+        "logo_style": "h-8 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 12 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.3 }
+        }
+      },
+      "nodes": []
+    },
+    "portfolio-filter-nav": {
+      "type": "FilterNavBlock",
+      "props": {
+        "className": "px-6 lg:px-20 pt-20 pb-8 max-w-7xl mx-auto",
+        "filters": [
+          { "label": "All Work", "value": "all", "default": true },
+          { "label": "{{AGENCY.filter_1}}", "value": "{{AGENCY.filter_1_slug}}" },
+          { "label": "{{AGENCY.filter_2}}", "value": "{{AGENCY.filter_2_slug}}" },
+          { "label": "{{AGENCY.filter_3}}", "value": "{{AGENCY.filter_3_slug}}" },
+          { "label": "{{AGENCY.filter_4}}", "value": "{{AGENCY.filter_4_slug}}" }
+        ],
+        "filter_placeholders": ["All Work", "Branding", "Web Design", "Development", "Strategy"],
+        "typography": {
+          "filter_button": "text-base text-gray-500 px-4 py-2 rounded-full hover:text-gray-900 transition-colors",
+          "filter_active": "text-base text-gray-900 bg-gray-100 px-4 py-2 rounded-full font-medium"
+        },
+        "animation": "none"
+      },
+      "nodes": []
+    },
+    "project-grid": {
+      "type": "GridBlock",
+      "props": {
+        "className": "px-6 lg:px-20 pb-20 max-w-7xl mx-auto",
+        "layout": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+        "items": [
+          {
+            "node_id": "project-card-1",
+            "category": "{{AGENCY.filter_1_slug}}",
+            "image": "{{AGENCY.project_1_image}}",
+            "title": "{{AGENCY.project_1_title}}",
+            "result_metric": "{{AGENCY.project_1_metric}}",
+            "description": "{{AGENCY.project_1_description}}",
+            "link": "{{AGENCY.project_1_link}}"
+          },
+          {
+            "node_id": "project-card-2",
+            "category": "{{AGENCY.filter_2_slug}}",
+            "image": "{{AGENCY.project_2_image}}",
+            "title": "{{AGENCY.project_2_title}}",
+            "result_metric": "{{AGENCY.project_2_metric}}",
+            "description": "{{AGENCY.project_2_description}}",
+            "link": "{{AGENCY.project_2_link}}"
+          },
+          {
+            "node_id": "project-card-3",
+            "category": "{{AGENCY.filter_3_slug}}",
+            "image": "{{AGENCY.project_3_image}}",
+            "title": "{{AGENCY.project_3_title}}",
+            "result_metric": "{{AGENCY.project_3_metric}}",
+            "description": "{{AGENCY.project_3_description}}",
+            "link": "{{AGENCY.project_3_link}}"
+          },
+          {
+            "node_id": "project-card-4",
+            "category": "{{AGENCY.filter_1_slug}}",
+            "image": "{{AGENCY.project_4_image}}",
+            "title": "{{AGENCY.project_4_title}}",
+            "result_metric": "{{AGENCY.project_4_metric}}",
+            "description": "{{AGENCY.project_4_description}}",
+            "link": "{{AGENCY.project_4_link}}"
+          },
+          {
+            "node_id": "project-card-5",
+            "category": "{{AGENCY.filter_2_slug}}",
+            "image": "{{AGENCY.project_5_image}}",
+            "title": "{{AGENCY.project_5_title}}",
+            "result_metric": "{{AGENCY.project_5_metric}}",
+            "description": "{{AGENCY.project_5_description}}",
+            "link": "{{AGENCY.project_5_link}}"
+          },
+          {
+            "node_id": "project-card-6",
+            "category": "{{AGENCY.filter_4_slug}}",
+            "image": "{{AGENCY.project_6_image}}",
+            "title": "{{AGENCY.project_6_title}}",
+            "result_metric": "{{AGENCY.project_6_metric}}",
+            "description": "{{AGENCY.project_6_description}}",
+            "link": "{{AGENCY.project_6_link}}"
+          }
+        ],
+        "card_props": {
+          "className": "group cursor-pointer",
+          "image_container": "aspect-[4/3] overflow-hidden rounded-xl bg-gray-50",
+          "image_style": "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300",
+          "title_style": "font-medium text-xl text-gray-900 mt-4",
+          "metric_style": "text-sm font-medium text-emerald-600 mt-1",
+          "description_style": "text-sm text-gray-500 mt-2 leading-relaxed"
+        },
+        "placeholder_titles": [
+          "Meridian SaaS Rebrand",
+          "Coastline E-commerce Rebuild",
+          "Halcyon Brand Identity",
+          "Prism Analytics Dashboard",
+          "Nomad Travel App",
+          "Clearpath Content Strategy"
+        ],
+        "placeholder_metrics": [
+          "+140% demo requests",
+          "3.2x revenue in 90 days",
+          "22% lift in brand recall",
+          "50% faster user onboarding",
+          "4.8 star App Store rating",
+          "3x organic traffic in 6 months"
+        ],
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "staggerChildren": 0.08 },
+          "viewport": { "once": true, "amount": 0.15 }
+        }
+      },
+      "nodes": []
+    },
+    "featured-case-study": {
+      "type": "CaseStudyBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 bg-gray-50 max-w-full",
+        "inner_className": "max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center",
+        "label": "Featured project",
+        "title": "{{AGENCY.featured_title}}",
+        "challenge": "{{AGENCY.featured_challenge}}",
+        "solution": "{{AGENCY.featured_solution}}",
+        "result": "{{AGENCY.featured_result}}",
+        "image": "{{AGENCY.featured_image}}",
+        "cta_text": "Read the full case study",
+        "cta_href": "{{AGENCY.featured_link}}",
+        "placeholder_title": "How we helped Meridian double their pipeline in 4 months",
+        "placeholder_challenge": "Meridian had a strong product but their website wasn't converting. Visitors left before they understood what the product did.",
+        "placeholder_solution": "We redesigned their entire web presence around three clear use cases, added video demos, and rebuilt the signup flow.",
+        "placeholder_result": "Demo requests jumped 140%. Sales cycle dropped from 45 days to 28 days. The site now converts at 4.2%.",
+        "typography": {
+          "label": "text-sm text-gray-400 uppercase tracking-widest mb-4",
+          "title": "font-medium text-[40px] leading-tight text-gray-900 tracking-tight",
+          "body": "text-base text-gray-600 leading-relaxed mt-6",
+          "result_highlight": "text-lg font-medium text-gray-900 mt-4",
+          "cta": "inline-block mt-8 text-base font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600 transition-colors"
+        },
+        "image_style": "w-full rounded-xl shadow-lg",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "transition": { "duration": 0.5, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.2 }
+        }
+      },
+      "nodes": []
+    },
+    "testimonials-section": {
+      "type": "TestimonialsBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 max-w-7xl mx-auto",
+        "heading": "What our clients say",
+        "layout": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12",
+        "testimonials": [
+          {
+            "quote": "{{AGENCY.testimonial_1_quote}}",
+            "author": "{{AGENCY.testimonial_1_author}}",
+            "role": "{{AGENCY.testimonial_1_role}}",
+            "avatar": "{{AGENCY.testimonial_1_avatar}}"
+          },
+          {
+            "quote": "{{AGENCY.testimonial_2_quote}}",
+            "author": "{{AGENCY.testimonial_2_author}}",
+            "role": "{{AGENCY.testimonial_2_role}}",
+            "avatar": "{{AGENCY.testimonial_2_avatar}}"
+          },
+          {
+            "quote": "{{AGENCY.testimonial_3_quote}}",
+            "author": "{{AGENCY.testimonial_3_author}}",
+            "role": "{{AGENCY.testimonial_3_role}}",
+            "avatar": "{{AGENCY.testimonial_3_avatar}}"
+          }
+        ],
+        "placeholder_quotes": [
+          "They delivered the redesign two weeks early and it started converting on day one. No drama, no scope creep.",
+          "Our previous agency talked a big game. This team just shipped. Revenue is up 60% since the launch.",
+          "They asked better questions in the first call than our last agency asked in six months."
+        ],
+        "placeholder_authors": ["Sarah Chen", "Marcus Webb", "Diane Okafor"],
+        "placeholder_roles": ["VP Marketing, Meridian", "Founder, Coastline", "Head of Brand, Halcyon"],
+        "card_style": "bg-gray-50 rounded-xl p-8",
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight",
+          "quote": "text-base text-gray-600 leading-relaxed italic",
+          "author": "text-sm font-medium text-gray-900 mt-6",
+          "role": "text-sm text-gray-400"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "staggerChildren": 0.1 },
+          "viewport": { "once": true, "amount": 0.2 }
+        }
+      },
+      "nodes": []
+    },
+    "process-teaser": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 border-t border-gray-100 max-w-7xl mx-auto text-center",
+        "heading": "How we work",
+        "subheading": "Every project follows the same four steps. No surprises.",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Discovery",
+            "description": "We learn your business, your audience, and your goals in a 60-minute call."
+          },
+          {
+            "number": "02",
+            "title": "Strategy",
+            "description": "We build a plan with timelines, deliverables, and clear milestones."
+          },
+          {
+            "number": "03",
+            "title": "Execution",
+            "description": "We design and build. You review weekly. Nothing ships without your sign-off."
+          },
+          {
+            "number": "04",
+            "title": "Launch and measure",
+            "description": "We go live and track results for 30 days. If something needs fixing, we fix it."
+          }
+        ],
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight",
+          "subheading": "text-lg text-gray-500 mt-4 max-w-lg mx-auto",
+          "step_number": "text-sm font-medium text-gray-300",
+          "step_title": "font-medium text-lg text-gray-900 mt-2",
+          "step_description": "text-sm text-gray-500 mt-2 leading-relaxed max-w-xs"
+        },
+        "steps_layout": "grid grid-cols-1 md:grid-cols-4 gap-12 mt-16 text-left",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.2 }
+        }
+      },
+      "nodes": []
+    },
+    "contact-cta-section": {
+      "type": "CTABlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 lg:py-32 bg-gray-900 text-center",
+        "inner_className": "max-w-2xl mx-auto",
+        "headline": "{{AGENCY.cta_headline}}",
+        "subheadline": "{{AGENCY.cta_subheadline}}",
+        "cta_text": "{{AGENCY.cta_button}}",
+        "cta_href": "{{AGENCY.cta_link}}",
+        "headline_placeholder": "Like what you see? Let's talk about your project.",
+        "subheadline_placeholder": "Book a free 30-minute discovery call. No pitch deck. Just a real conversation about what you need.",
+        "cta_placeholder": "Book a discovery call",
+        "typography": {
+          "headline": "font-medium text-[40px] leading-tight text-white tracking-tight",
+          "subheadline": "text-lg text-gray-400 mt-6 max-w-lg mx-auto leading-relaxed",
+          "cta": "inline-block mt-8 px-8 py-4 bg-white text-gray-900 text-base font-medium rounded-lg hover:bg-gray-100 transition-colors"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.5, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.3 }
+        }
+      },
+      "nodes": []
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "{{visible_ui_data.headline}}",
+        "description": "{{visible_ui_data.subheadline}}",
+        "url": "{{AGENCY.page_url}}",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "{{AGENCY.business_name}}",
+          "url": "{{AGENCY.site_url}}"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "{{AGENCY.site_url}}"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Work",
+              "item": "{{AGENCY.page_url}}"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "name": "{{AGENCY.business_name}}",
+        "description": "{{AGENCY.business_description}}",
+        "url": "{{AGENCY.site_url}}",
+        "telephone": "{{AGENCY.phone}}",
+        "email": "{{AGENCY.email}}",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "{{AGENCY.street}}",
+          "addressLocality": "{{AGENCY.city}}",
+          "addressRegion": "{{AGENCY.state}}",
+          "postalCode": "{{AGENCY.zip}}",
+          "addressCountry": "{{AGENCY.country}}"
+        },
+        "areaServed": "{{AGENCY.area_served}}",
+        "priceRange": "{{AGENCY.price_range}}",
+        "serviceType": "{{AGENCY.service_types}}"
+      },
+      {
+        "@type": "Organization",
+        "name": "{{AGENCY.business_name}}",
+        "url": "{{AGENCY.site_url}}",
+        "logo": "{{AGENCY.logo_url}}",
+        "sameAs": [
+          "{{AGENCY.linkedin_url}}",
+          "{{AGENCY.twitter_url}}",
+          "{{AGENCY.instagram_url}}"
+        ],
+        "foundingDate": "{{AGENCY.founding_date}}",
+        "numberOfEmployees": {
+          "@type": "QuantitativeValue",
+          "value": "{{AGENCY.team_size}}"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "name": "Portfolio",
+        "itemListElement": [
+          {
+            "@type": "CreativeWork",
+            "position": 1,
+            "name": "{{AGENCY.project_1_title}}",
+            "description": "{{AGENCY.project_1_description}}",
+            "url": "{{AGENCY.project_1_link}}"
+          },
+          {
+            "@type": "CreativeWork",
+            "position": 2,
+            "name": "{{AGENCY.project_2_title}}",
+            "description": "{{AGENCY.project_2_description}}",
+            "url": "{{AGENCY.project_2_link}}"
+          },
+          {
+            "@type": "CreativeWork",
+            "position": 3,
+            "name": "{{AGENCY.project_3_title}}",
+            "description": "{{AGENCY.project_3_description}}",
+            "url": "{{AGENCY.project_3_link}}"
+          }
+        ]
+      }
+    ]
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud?",
+      "Lead with the single most impressive result or most recognizable client name. That is the Sugarman Hook.",
+      "Never use em-dashes. Use periods or colons.",
+      "Flesch Reading Ease must be above 60.",
+      "You-to-We ratio must be above 2.0.",
+      "Every project card MUST include a specific, measurable result metric. No vague claims like 'increased engagement'.",
+      "Testimonial quotes must sound like a real person talking. No marketing-speak.",
+      "Filter categories must match the agency's actual service lines. Do not invent categories.",
+      "Client logos must be real companies. Never use placeholder brand names in production."
+    ],
+    "image_generation_hints": [
+      "Route project screenshots to Grok Imagine via the generate_media_avif tool",
+      "Project images should be high-res mockups on clean device frames (laptop, phone, tablet)",
+      "Use a consistent aspect ratio of 4:3 for all project grid images",
+      "Featured case study image should be a detailed hero shot with visible UI",
+      "Client logos should be sourced, not generated. Use SVG format when available."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Synergy",
+      "Best-in-class",
+      "World-class",
+      "Leverage",
+      "Holistic approach",
+      "Paradigm shift",
+      "Move the needle",
+      "Circle back",
+      "Deep dive"
+    ]
+  }
+}

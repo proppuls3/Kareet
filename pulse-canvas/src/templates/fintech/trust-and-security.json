@@ -1,0 +1,605 @@
+{
+  "frontmatter": {
+    "template_id": "fintech-trust-security-risk-reversal-v1",
+    "name": "Fintech Trust and Security",
+    "niche": "fintech",
+    "tier_range": [3, 5],
+    "page_type": "landing",
+    "awareness_level": "Solution Aware",
+    "copywriting_framework": "Risk Reversal",
+    "when_to_use": "Use when the prospect already knows they need a fintech solution and is comparing options. They are concerned about safety, data privacy, regulatory compliance, or uptime reliability. This page answers the question: 'Can I trust you with my money and data?' Best placed as a linked page from the main site navigation or as a mid-funnel page in email sequences.",
+    "when_not_to_use": "Do not use as the primary landing page for cold traffic. Do not use for audiences who have not yet identified their problem. Do not use as a substitute for a legal compliance page reviewed by counsel.",
+    "agent_notes": "This template must be customized with the client's actual certifications, audit dates, and regulatory registrations. Never fabricate compliance claims. If the client does not have SOC2 or PCI-DSS, remove those sections or replace them with the certifications they do hold. Uptime figures must come from the client's actual monitoring data. The tone should be calm, factual, and specific. Avoid vague reassurances like 'we take security seriously' without following up with concrete details."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans text-gray-900"
+      },
+      "nodes": [
+        "nav-bar",
+        "hero-section",
+        "certifications-grid",
+        "encryption-section",
+        "uptime-section",
+        "data-handling-section",
+        "infrastructure-section",
+        "faq-section",
+        "contact-cta"
+      ]
+    },
+    "nav-bar": {
+      "type": "NavBlock",
+      "props": {
+        "logo": "{{BRAND.logo_url}}",
+        "links": [
+          { "label": "Certifications", "href": "#certifications" },
+          { "label": "Encryption", "href": "#encryption" },
+          { "label": "Uptime", "href": "#uptime" },
+          { "label": "Data Handling", "href": "#data-handling" }
+        ],
+        "cta_text": "Talk to Security Team",
+        "cta_href": "#contact",
+        "className": "sticky top-0 z-50 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between max-w-7xl mx-auto"
+      }
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "headline": "{{SECURITY_PAGE.headline}}",
+        "subheadline": "{{SECURITY_PAGE.subheadline}}",
+        "className": "px-6 py-24 max-w-3xl mx-auto text-center",
+        "headline_className": "font-medium text-[56px] leading-tight text-gray-900 tracking-tight",
+        "subheadline_className": "text-lg text-gray-600 mt-6 max-w-2xl mx-auto leading-relaxed",
+        "placeholder_copy": {
+          "headline": "How we protect your money and your data",
+          "subheadline": "You are trusting us with sensitive financial information. Here is exactly what we do to keep it safe: the certifications we hold, the encryption we use, and the policies we follow."
+        }
+      }
+    },
+    "certifications-grid": {
+      "type": "SectionBlock",
+      "props": {
+        "id": "certifications",
+        "section_label": "Certifications and Compliance",
+        "headline": "{{CERTIFICATIONS.headline}}",
+        "className": "px-6 py-20 max-w-7xl mx-auto",
+        "headline_className": "font-medium text-[40px] text-gray-900 tracking-tight text-center",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3 text-center",
+        "placeholder_copy": {
+          "headline": "Independently audited. Regularly tested."
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      },
+      "nodes": ["cert-soc2", "cert-pci", "cert-iso", "cert-gdpr"]
+    },
+    "cert-soc2": {
+      "type": "CertificationCard",
+      "props": {
+        "icon": "{{CERTIFICATIONS.soc2_icon}}",
+        "title": "SOC 2 Type II",
+        "description": "{{CERTIFICATIONS.soc2_description}}",
+        "audit_date": "{{CERTIFICATIONS.soc2_audit_date}}",
+        "auditor": "{{CERTIFICATIONS.soc2_auditor}}",
+        "className": "bg-white border border-gray-200 rounded-xl p-8",
+        "title_className": "font-medium text-xl text-gray-900 mt-4",
+        "description_className": "text-base text-gray-600 mt-2 leading-relaxed",
+        "meta_className": "text-sm text-gray-400 mt-4",
+        "placeholder_copy": {
+          "description": "An independent auditor reviewed our security controls, availability, and confidentiality practices. The audit covers how we store data, who can access it, and how we monitor for threats.",
+          "audit_date": "Last audit completed: March 2026",
+          "auditor": "Audited by [Auditor Name]"
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0 }
+        }
+      }
+    },
+    "cert-pci": {
+      "type": "CertificationCard",
+      "props": {
+        "icon": "{{CERTIFICATIONS.pci_icon}}",
+        "title": "PCI DSS Level 1",
+        "description": "{{CERTIFICATIONS.pci_description}}",
+        "audit_date": "{{CERTIFICATIONS.pci_audit_date}}",
+        "className": "bg-white border border-gray-200 rounded-xl p-8",
+        "title_className": "font-medium text-xl text-gray-900 mt-4",
+        "description_className": "text-base text-gray-600 mt-2 leading-relaxed",
+        "meta_className": "text-sm text-gray-400 mt-4",
+        "placeholder_copy": {
+          "description": "We meet the highest level of payment card industry security standards. Your card details are tokenized and never stored on our servers in raw form.",
+          "audit_date": "Certified annually. Last renewal: January 2026"
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.08 }
+        }
+      }
+    },
+    "cert-iso": {
+      "type": "CertificationCard",
+      "props": {
+        "icon": "{{CERTIFICATIONS.iso_icon}}",
+        "title": "ISO 27001",
+        "description": "{{CERTIFICATIONS.iso_description}}",
+        "audit_date": "{{CERTIFICATIONS.iso_audit_date}}",
+        "className": "bg-white border border-gray-200 rounded-xl p-8",
+        "title_className": "font-medium text-xl text-gray-900 mt-4",
+        "description_className": "text-base text-gray-600 mt-2 leading-relaxed",
+        "meta_className": "text-sm text-gray-400 mt-4",
+        "placeholder_copy": {
+          "description": "Our information security management system is certified to the international ISO 27001 standard. This covers risk assessment, access control, and incident response across all our operations.",
+          "audit_date": "Certified since 2023. Last surveillance audit: November 2025"
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.16 }
+        }
+      }
+    },
+    "cert-gdpr": {
+      "type": "CertificationCard",
+      "props": {
+        "icon": "{{CERTIFICATIONS.gdpr_icon}}",
+        "title": "GDPR Compliant",
+        "description": "{{CERTIFICATIONS.gdpr_description}}",
+        "className": "bg-white border border-gray-200 rounded-xl p-8",
+        "title_className": "font-medium text-xl text-gray-900 mt-4",
+        "description_className": "text-base text-gray-600 mt-2 leading-relaxed",
+        "placeholder_copy": {
+          "description": "You can request, export, or delete your personal data at any time. We process data under lawful bases defined in the GDPR and maintain records of all processing activities."
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.24 }
+        }
+      }
+    },
+    "encryption-section": {
+      "type": "FeatureRowBlock",
+      "props": {
+        "id": "encryption",
+        "layout": "image-right",
+        "image": "{{ENCRYPTION.diagram_image}}",
+        "label": "Encryption",
+        "headline": "{{ENCRYPTION.headline}}",
+        "body": "{{ENCRYPTION.body}}",
+        "detail_list": [
+          "{{ENCRYPTION.detail_1}}",
+          "{{ENCRYPTION.detail_2}}",
+          "{{ENCRYPTION.detail_3}}",
+          "{{ENCRYPTION.detail_4}}"
+        ],
+        "className": "px-6 py-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center",
+        "headline_className": "font-medium text-[32px] text-gray-900 tracking-tight",
+        "body_className": "text-base text-gray-600 mt-4 leading-relaxed max-w-md",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3",
+        "list_className": "mt-6 space-y-3 text-sm text-gray-600",
+        "placeholder_copy": {
+          "headline": "Your data is encrypted at every stage",
+          "body": "We use industry-standard encryption to protect your information while it moves between your device and our servers, and while it sits in our database.",
+          "details": [
+            "TLS 1.3 for all data in transit",
+            "AES-256 encryption for data at rest",
+            "Hardware Security Modules (HSMs) for key management",
+            "Card numbers tokenized via PCI-compliant vault"
+          ]
+        },
+        "animation": {
+          "initial": { "opacity": 0, "x": 16 },
+          "whileInView": { "opacity": 1, "x": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      }
+    },
+    "uptime-section": {
+      "type": "StatsSectionBlock",
+      "props": {
+        "id": "uptime",
+        "section_label": "Reliability",
+        "headline": "{{UPTIME.headline}}",
+        "stats": [
+          {
+            "value": "{{UPTIME.stat_1_value}}",
+            "label": "{{UPTIME.stat_1_label}}",
+            "description": "{{UPTIME.stat_1_description}}"
+          },
+          {
+            "value": "{{UPTIME.stat_2_value}}",
+            "label": "{{UPTIME.stat_2_label}}",
+            "description": "{{UPTIME.stat_2_description}}"
+          },
+          {
+            "value": "{{UPTIME.stat_3_value}}",
+            "label": "{{UPTIME.stat_3_label}}",
+            "description": "{{UPTIME.stat_3_description}}"
+          }
+        ],
+        "footer_text": "{{UPTIME.footer_text}}",
+        "status_page_url": "{{UPTIME.status_page_url}}",
+        "className": "bg-gray-50 px-6 py-20 text-center",
+        "headline_className": "font-medium text-[40px] text-gray-900 tracking-tight mb-12",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3",
+        "stat_value_className": "font-medium text-[48px] text-gray-900",
+        "stat_label_className": "text-base font-medium text-gray-700 mt-2",
+        "stat_description_className": "text-sm text-gray-500 mt-1",
+        "footer_className": "text-sm text-gray-500 mt-12",
+        "placeholder_copy": {
+          "headline": "Built to stay online when you need it most",
+          "stats": [
+            {
+              "value": "99.98%",
+              "label": "Uptime (trailing 12 months)",
+              "description": "Measured across API, web app, and mobile app."
+            },
+            {
+              "value": "<200ms",
+              "label": "Median API Response Time",
+              "description": "P50 latency measured from our edge servers."
+            },
+            {
+              "value": "3",
+              "label": "Data Center Regions",
+              "description": "Active-active setup across US, EU, and APAC."
+            }
+          ],
+          "footer_text": "View our live status page for real-time availability data.",
+          "status_page_url": "https://status.example.com"
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      }
+    },
+    "data-handling-section": {
+      "type": "PolicySummaryBlock",
+      "props": {
+        "id": "data-handling",
+        "section_label": "Data Handling",
+        "headline": "{{DATA_HANDLING.headline}}",
+        "policies": [
+          {
+            "icon": "{{DATA_HANDLING.policy_1_icon}}",
+            "title": "{{DATA_HANDLING.policy_1_title}}",
+            "description": "{{DATA_HANDLING.policy_1_description}}"
+          },
+          {
+            "icon": "{{DATA_HANDLING.policy_2_icon}}",
+            "title": "{{DATA_HANDLING.policy_2_title}}",
+            "description": "{{DATA_HANDLING.policy_2_description}}"
+          },
+          {
+            "icon": "{{DATA_HANDLING.policy_3_icon}}",
+            "title": "{{DATA_HANDLING.policy_3_title}}",
+            "description": "{{DATA_HANDLING.policy_3_description}}"
+          },
+          {
+            "icon": "{{DATA_HANDLING.policy_4_icon}}",
+            "title": "{{DATA_HANDLING.policy_4_title}}",
+            "description": "{{DATA_HANDLING.policy_4_description}}"
+          }
+        ],
+        "className": "px-6 py-20 max-w-7xl mx-auto",
+        "headline_className": "font-medium text-[40px] text-gray-900 tracking-tight text-center",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3 text-center",
+        "card_className": "bg-white border border-gray-200 rounded-xl p-8",
+        "title_className": "font-medium text-xl text-gray-900 mt-4",
+        "description_className": "text-base text-gray-600 mt-2 leading-relaxed",
+        "placeholder_copy": {
+          "headline": "What we do with your data. And what we never do.",
+          "policies": [
+            {
+              "title": "We never sell your data",
+              "description": "Your personal and financial information is never sold to advertisers, data brokers, or any third party."
+            },
+            {
+              "title": "Minimal data collection",
+              "description": "We only collect the information required to provide the service. We do not track browsing activity outside our platform."
+            },
+            {
+              "title": "You own your data",
+              "description": "You can export or delete your data at any time through your account settings. Deletion requests are processed within 30 days."
+            },
+            {
+              "title": "Access controls and logging",
+              "description": "Employee access to customer data is restricted by role, logged, and reviewed quarterly. We use the principle of least privilege."
+            }
+          ]
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      }
+    },
+    "infrastructure-section": {
+      "type": "FeatureRowBlock",
+      "props": {
+        "layout": "image-left",
+        "image": "{{INFRASTRUCTURE.diagram_image}}",
+        "label": "Infrastructure",
+        "headline": "{{INFRASTRUCTURE.headline}}",
+        "body": "{{INFRASTRUCTURE.body}}",
+        "detail_list": [
+          "{{INFRASTRUCTURE.detail_1}}",
+          "{{INFRASTRUCTURE.detail_2}}",
+          "{{INFRASTRUCTURE.detail_3}}"
+        ],
+        "className": "px-6 py-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center",
+        "headline_className": "font-medium text-[32px] text-gray-900 tracking-tight",
+        "body_className": "text-base text-gray-600 mt-4 leading-relaxed max-w-md",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3",
+        "list_className": "mt-6 space-y-3 text-sm text-gray-600",
+        "placeholder_copy": {
+          "headline": "Where your data lives and how it stays safe",
+          "body": "Our infrastructure runs on major cloud providers with redundancy across multiple regions. Every component is designed so that if one part fails, the system keeps working.",
+          "details": [
+            "Multi-region active-active deployment with automatic failover",
+            "DDoS protection and Web Application Firewall on all endpoints",
+            "Automated daily backups with point-in-time recovery"
+          ]
+        },
+        "animation": {
+          "initial": { "opacity": 0, "x": -16 },
+          "whileInView": { "opacity": 1, "x": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      }
+    },
+    "faq-section": {
+      "type": "FAQBlock",
+      "props": {
+        "section_label": "Common Questions",
+        "headline": "{{FAQ.headline}}",
+        "items": [
+          {
+            "question": "{{FAQ.q1}}",
+            "answer": "{{FAQ.a1}}"
+          },
+          {
+            "question": "{{FAQ.q2}}",
+            "answer": "{{FAQ.a2}}"
+          },
+          {
+            "question": "{{FAQ.q3}}",
+            "answer": "{{FAQ.a3}}"
+          },
+          {
+            "question": "{{FAQ.q4}}",
+            "answer": "{{FAQ.a4}}"
+          }
+        ],
+        "className": "px-6 py-20 max-w-3xl mx-auto",
+        "headline_className": "font-medium text-[40px] text-gray-900 tracking-tight text-center mb-12",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3 text-center",
+        "question_className": "font-medium text-lg text-gray-900",
+        "answer_className": "text-base text-gray-600 mt-2 leading-relaxed",
+        "placeholder_copy": {
+          "headline": "Security questions we hear most",
+          "items": [
+            {
+              "question": "What happens if there is a data breach?",
+              "answer": "We have an incident response plan that includes notifying affected users within 72 hours, as required by GDPR. We also carry cyber insurance and work with external forensic investigators."
+            },
+            {
+              "question": "Where is my data stored?",
+              "answer": "Your data is stored in data centers located in [regions]. EU customer data stays within the EU. You can request details about your specific data location through our support team."
+            },
+            {
+              "question": "Do you run penetration tests?",
+              "answer": "Yes. We conduct annual penetration tests through an independent third-party firm. We also run continuous vulnerability scanning and have a responsible disclosure program for external researchers."
+            },
+            {
+              "question": "Can I get a copy of your SOC 2 report?",
+              "answer": "Yes. Existing customers and prospects in active evaluation can request our SOC 2 Type II report by contacting our security team. We share it under NDA."
+            }
+          ]
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      }
+    },
+    "contact-cta": {
+      "type": "CTABlock",
+      "props": {
+        "id": "contact",
+        "headline": "{{CONTACT_CTA.headline}}",
+        "subheadline": "{{CONTACT_CTA.subheadline}}",
+        "cta_text": "{{CONTACT_CTA.button_text}}",
+        "cta_href": "{{CONTACT_CTA.button_href}}",
+        "secondary_cta_text": "{{CONTACT_CTA.secondary_button_text}}",
+        "secondary_cta_href": "{{CONTACT_CTA.secondary_button_href}}",
+        "className": "bg-gray-900 text-white px-6 py-24 text-center",
+        "headline_className": "font-medium text-[40px] tracking-tight",
+        "subheadline_className": "text-lg text-gray-300 mt-4 max-w-lg mx-auto",
+        "button_className": "mt-8 inline-block bg-white text-gray-900 font-medium px-8 py-4 rounded-lg text-base hover:bg-gray-100 transition-colors",
+        "secondary_button_className": "ml-4 inline-block border border-gray-500 text-white font-medium px-8 py-4 rounded-lg text-base hover:border-gray-300 transition-colors",
+        "placeholder_copy": {
+          "headline": "Have a security question? Talk to our team.",
+          "subheadline": "Our security team responds to inquiries within one business day. We are happy to walk through our practices, share audit reports, or set up a call.",
+          "button_text": "Contact Security Team",
+          "secondary_button_text": "Download Security Whitepaper"
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      }
+    }
+  },
+  "json_ld_profile": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "{{visible_ui_data.headline}}",
+      "description": "{{visible_ui_data.subheadline}}",
+      "url": "{{BRAND.security_page_url}}",
+      "about": {
+        "@type": "Thing",
+        "name": "Security and Compliance",
+        "description": "Information about data security practices, certifications, and compliance standards."
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "{{BRAND.company_name}}",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "{{BRAND.logo_url}}"
+        }
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FinancialProduct",
+      "name": "{{PRODUCT.name}}",
+      "description": "{{PRODUCT.description}}",
+      "provider": {
+        "@type": "Organization",
+        "name": "{{BRAND.company_name}}",
+        "url": "{{BRAND.website_url}}",
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "SOC 2 Type II",
+            "dateCreated": "{{CERTIFICATIONS.soc2_audit_date}}"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "PCI DSS Level 1",
+            "dateCreated": "{{CERTIFICATIONS.pci_audit_date}}"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "ISO 27001",
+            "dateCreated": "{{CERTIFICATIONS.iso_audit_date}}"
+          }
+        ]
+      },
+      "termsOfService": "{{BRAND.terms_url}}"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "{{PRODUCT.name}}",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "featureList": [
+        "256-bit AES encryption at rest",
+        "TLS 1.3 encryption in transit",
+        "Two-factor authentication",
+        "SOC 2 Type II certified",
+        "PCI DSS Level 1 certified"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "{{FAQ.q1}}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ.a1}}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "{{FAQ.q2}}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ.a2}}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "{{FAQ.q3}}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ.a3}}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "{{FAQ.q4}}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ.a4}}"
+          }
+        }
+      ]
+    }
+  ],
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The hero headline MUST pass the Coffee Shop Test: would a normal person say this sentence out loud?",
+      "Never use em-dashes. Use periods or colons instead.",
+      "Flesch Reading Ease must be above 60 for all visible copy.",
+      "You-to-We ratio must be above 2.0 across all placeholder text.",
+      "Every certification claim must be verified with the client. If they do not hold SOC 2, remove that card entirely.",
+      "Uptime percentages must come from the client's actual monitoring system. Do not fabricate uptime numbers.",
+      "Audit dates must be real dates confirmed by the client.",
+      "Do not claim FDIC, FSCS, or any deposit insurance unless confirmed by the client.",
+      "FAQ answers should be specific and factual. Avoid vague statements like 'we take security seriously' without concrete follow-up."
+    ],
+    "image_generation_hints": [
+      "Encryption section image: use a simplified technical diagram showing data flow with lock icons. No stock photos.",
+      "Infrastructure section image: use a clean architecture diagram with cloud, database, and shield icons. Keep it simple and readable.",
+      "Certification icons: use official certification logos if the client has licensing rights. Otherwise, use generic shield and checkmark icons."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Revolutionary",
+      "Military-grade encryption",
+      "Unhackable",
+      "100% secure",
+      "Bulletproof security",
+      "We take security seriously"
+    ],
+    "compliance_notes": [
+      "This page summarizes security practices but is NOT a substitute for a legal privacy policy or terms of service.",
+      "All certification claims (SOC 2, PCI DSS, ISO 27001) must be verified with the client's compliance team before publishing.",
+      "If the client operates in the EU, GDPR compliance claims must be reviewed by their Data Protection Officer.",
+      "Do not claim compliance with standards the client has not been audited for. 'In progress' or 'pursuing' is acceptable if accurate.",
+      "Audit report sharing (e.g., SOC 2 report) should be gated behind NDA as is standard practice.",
+      "The uptime SLA figure displayed must match what is in the client's actual service-level agreement. Do not promise higher uptime than the SLA guarantees.",
+      "If the product handles health data, check whether HIPAA compliance needs to be mentioned.",
+      "For clients operating in the US: if they hold state money transmitter licenses, list the specific states or link to the NMLS record.",
+      "Incident response timelines (e.g., 72-hour notification) must match the client's actual policy and applicable regulations."
+    ]
+  }
+}

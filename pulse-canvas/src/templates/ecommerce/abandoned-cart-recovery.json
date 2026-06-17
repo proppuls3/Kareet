@@ -1,0 +1,995 @@
+{
+  "frontmatter": {
+    "template_id": "ecom-abandoned-cart-recovery-v1",
+    "name": "Abandoned Cart Recovery",
+    "niche": "ecommerce",
+    "tier_range": [3, 5],
+    "page_type": "lead-capture",
+    "awareness_level": "Most Aware",
+    "copywriting_framework": "Risk Reversal",
+    "when_to_use": "Use this template when a known customer abandoned their cart and needs one final push to complete their purchase. The audience already chose their products, entered the funnel, and left. Best used as an email-to-landing-page flow where the email links to this recovery page with their cart pre-loaded.",
+    "when_not_to_use": "Do not use for cold audiences who have never visited the store. Do not use for general promotional emails or newsletters. Avoid for carts abandoned more than 7 days ago since the intent has likely expired.",
+    "agent_notes": "This template assumes the customer's cart data is available via {{CART.*}} placeholders. The entire strategy is risk reversal: remove every reason NOT to buy. Lead with guarantees, not discounts. Only introduce a discount in the final CTA if the client has authorized one. The scarcity timer must reflect real inventory or a real offer deadline. Never fake urgency."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans antialiased"
+      },
+      "nodes": [
+        "return-hero",
+        "cart-recap",
+        "risk-reversal-grid",
+        "guarantee-banner",
+        "scarcity-section",
+        "social-proof-mini",
+        "faq-objections",
+        "final-cta"
+      ]
+    },
+    "return-hero": {
+      "type": "HeroBlock",
+      "props": {
+        "className": "bg-white px-6 py-16 lg:px-16 lg:py-20 max-w-3xl mx-auto text-center",
+        "children": {
+          "icon": {
+            "type": "div",
+            "props": {
+              "className": "w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-6"
+            },
+            "children": {
+              "emoji": {
+                "type": "span",
+                "props": { "className": "text-2xl", "text": "👋" }
+              }
+            }
+          },
+          "headline": {
+            "type": "h1",
+            "props": {
+              "className": "font-medium text-[56px] leading-[1.08] tracking-tight text-gray-900 mb-4",
+              "text": "{{CART.return_headline}}"
+            },
+            "placeholder": "You left something behind"
+          },
+          "subheadline": {
+            "type": "p",
+            "props": {
+              "className": "text-base text-gray-600 max-w-md mx-auto leading-relaxed mb-8",
+              "text": "{{CART.return_subheadline}}"
+            },
+            "placeholder": "Your cart is still waiting for you. We saved everything exactly as you left it. Here is a quick look at what you picked out."
+          },
+          "return_cta": {
+            "type": "a",
+            "props": {
+              "className": "inline-flex items-center justify-center bg-gray-900 text-white font-medium text-base px-10 py-4 rounded-lg hover:bg-gray-800 transition-colors",
+              "href": "{{CART.checkout_url}}",
+              "text": "{{CART.return_cta}}"
+            },
+            "placeholder": "Complete your order"
+          }
+        }
+      }
+    },
+    "cart-recap": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-12 lg:px-16 lg:py-16",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-2xl mx-auto"
+          },
+          "children": {
+            "label": {
+              "type": "p",
+              "props": {
+                "className": "text-sm font-medium text-gray-400 uppercase tracking-wide mb-6",
+                "text": "Your Cart"
+              }
+            },
+            "cart_item_1": {
+              "type": "div",
+              "props": {
+                "className": "flex items-center gap-4 bg-white rounded-xl p-4 mb-3"
+              },
+              "children": {
+                "thumb": {
+                  "type": "div",
+                  "props": {
+                    "className": "w-20 h-20 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0"
+                  },
+                  "children": {
+                    "image": {
+                      "type": "img",
+                      "props": {
+                        "className": "w-full h-full object-cover",
+                        "src": "{{CART.item_1_image}}",
+                        "alt": "{{CART.item_1_name}}"
+                      }
+                    }
+                  }
+                },
+                "details": {
+                  "type": "div",
+                  "props": {
+                    "className": "flex-1"
+                  },
+                  "children": {
+                    "name": {
+                      "type": "h4",
+                      "props": {
+                        "className": "font-medium text-base text-gray-900",
+                        "text": "{{CART.item_1_name}}"
+                      },
+                      "placeholder": "Carry One Backpack"
+                    },
+                    "variant": {
+                      "type": "p",
+                      "props": {
+                        "className": "text-sm text-gray-500",
+                        "text": "{{CART.item_1_variant}}"
+                      },
+                      "placeholder": "Slate Gray / One Size"
+                    }
+                  }
+                },
+                "price": {
+                  "type": "span",
+                  "props": {
+                    "className": "font-medium text-base text-gray-900",
+                    "text": "{{CART.item_1_price}}"
+                  },
+                  "placeholder": "$139"
+                }
+              }
+            },
+            "cart_item_2": {
+              "type": "div",
+              "props": {
+                "className": "flex items-center gap-4 bg-white rounded-xl p-4 mb-3"
+              },
+              "children": {
+                "thumb": {
+                  "type": "div",
+                  "props": {
+                    "className": "w-20 h-20 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0"
+                  },
+                  "children": {
+                    "image": {
+                      "type": "img",
+                      "props": {
+                        "className": "w-full h-full object-cover",
+                        "src": "{{CART.item_2_image}}",
+                        "alt": "{{CART.item_2_name}}"
+                      }
+                    }
+                  }
+                },
+                "details": {
+                  "type": "div",
+                  "props": {
+                    "className": "flex-1"
+                  },
+                  "children": {
+                    "name": {
+                      "type": "h4",
+                      "props": {
+                        "className": "font-medium text-base text-gray-900",
+                        "text": "{{CART.item_2_name}}"
+                      },
+                      "placeholder": "Packing Cube Set (3-Pack)"
+                    },
+                    "variant": {
+                      "type": "p",
+                      "props": {
+                        "className": "text-sm text-gray-500",
+                        "text": "{{CART.item_2_variant}}"
+                      },
+                      "placeholder": "Navy / S, M, L"
+                    }
+                  }
+                },
+                "price": {
+                  "type": "span",
+                  "props": {
+                    "className": "font-medium text-base text-gray-900",
+                    "text": "{{CART.item_2_price}}"
+                  },
+                  "placeholder": "$29"
+                }
+              }
+            },
+            "cart_total_row": {
+              "type": "div",
+              "props": {
+                "className": "flex items-center justify-between pt-4 mt-3 border-t border-gray-200"
+              },
+              "children": {
+                "total_label": {
+                  "type": "span",
+                  "props": {
+                    "className": "font-medium text-base text-gray-900",
+                    "text": "Total"
+                  }
+                },
+                "total_price": {
+                  "type": "span",
+                  "props": {
+                    "className": "font-medium text-lg text-gray-900",
+                    "text": "{{CART.total}}"
+                  },
+                  "placeholder": "$168"
+                }
+              }
+            },
+            "shipping_note": {
+              "type": "p",
+              "props": {
+                "className": "text-sm text-green-600 font-medium text-center mt-4",
+                "text": "{{CART.shipping_note}}"
+              },
+              "placeholder": "Your order qualifies for free shipping"
+            },
+            "checkout_cta": {
+              "type": "a",
+              "props": {
+                "className": "block w-full text-center bg-gray-900 text-white font-medium text-base px-10 py-4 rounded-lg hover:bg-gray-800 transition-colors mt-6",
+                "href": "{{CART.checkout_url}}",
+                "text": "{{CART.checkout_cta}}"
+              },
+              "placeholder": "Return to checkout"
+            }
+          }
+        }
+      }
+    },
+    "risk-reversal-grid": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 lg:px-16 lg:py-24",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-4xl mx-auto"
+          },
+          "children": {
+            "headline": {
+              "type": "h2",
+              "props": {
+                "className": "font-medium text-[36px] leading-tight text-gray-900 text-center mb-4",
+                "text": "{{CART.risk_reversal_headline}}"
+              },
+              "placeholder": "Still thinking it over? Here is why there is zero risk."
+            },
+            "sub": {
+              "type": "p",
+              "props": {
+                "className": "text-base text-gray-600 text-center mb-12 max-w-lg mx-auto",
+                "text": "{{CART.risk_reversal_sub}}"
+              },
+              "placeholder": "We removed every reason to hesitate. If you are not happy, we make it right. Period."
+            },
+            "grid": {
+              "type": "div",
+              "props": {
+                "className": "grid grid-cols-1 md:grid-cols-3 gap-6"
+              },
+              "children": {
+                "reversal_1": {
+                  "type": "div",
+                  "props": {
+                    "className": "bg-gray-50 rounded-xl p-8 text-center"
+                  },
+                  "children": {
+                    "icon": {
+                      "type": "div",
+                      "props": {
+                        "className": "w-12 h-12 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4"
+                      },
+                      "children": {
+                        "emoji": {
+                          "type": "span",
+                          "props": { "className": "text-xl", "text": "📦" }
+                        }
+                      }
+                    },
+                    "title": {
+                      "type": "h3",
+                      "props": {
+                        "className": "font-medium text-lg text-gray-900 mb-2",
+                        "text": "{{CART.reversal_1_title}}"
+                      },
+                      "placeholder": "Free returns"
+                    },
+                    "desc": {
+                      "type": "p",
+                      "props": {
+                        "className": "text-sm text-gray-600",
+                        "text": "{{CART.reversal_1_desc}}"
+                      },
+                      "placeholder": "Do not like it? Send it back within 30 days. We pay for shipping both ways. No restocking fee."
+                    }
+                  }
+                },
+                "reversal_2": {
+                  "type": "div",
+                  "props": {
+                    "className": "bg-gray-50 rounded-xl p-8 text-center"
+                  },
+                  "children": {
+                    "icon": {
+                      "type": "div",
+                      "props": {
+                        "className": "w-12 h-12 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4"
+                      },
+                      "children": {
+                        "emoji": {
+                          "type": "span",
+                          "props": { "className": "text-xl", "text": "🔒" }
+                        }
+                      }
+                    },
+                    "title": {
+                      "type": "h3",
+                      "props": {
+                        "className": "font-medium text-lg text-gray-900 mb-2",
+                        "text": "{{CART.reversal_2_title}}"
+                      },
+                      "placeholder": "Secure checkout"
+                    },
+                    "desc": {
+                      "type": "p",
+                      "props": {
+                        "className": "text-sm text-gray-600",
+                        "text": "{{CART.reversal_2_desc}}"
+                      },
+                      "placeholder": "256-bit SSL encryption. We never store your full card number. Apple Pay and Google Pay accepted."
+                    }
+                  }
+                },
+                "reversal_3": {
+                  "type": "div",
+                  "props": {
+                    "className": "bg-gray-50 rounded-xl p-8 text-center"
+                  },
+                  "children": {
+                    "icon": {
+                      "type": "div",
+                      "props": {
+                        "className": "w-12 h-12 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4"
+                      },
+                      "children": {
+                        "emoji": {
+                          "type": "span",
+                          "props": { "className": "text-xl", "text": "⚡" }
+                        }
+                      }
+                    },
+                    "title": {
+                      "type": "h3",
+                      "props": {
+                        "className": "font-medium text-lg text-gray-900 mb-2",
+                        "text": "{{CART.reversal_3_title}}"
+                      },
+                      "placeholder": "Ships tomorrow"
+                    },
+                    "desc": {
+                      "type": "p",
+                      "props": {
+                        "className": "text-sm text-gray-600",
+                        "text": "{{CART.reversal_3_desc}}"
+                      },
+                      "placeholder": "Order before 2pm ET and your items ship the same business day. Most orders arrive in 2-4 days."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "guarantee-banner": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-green-50 px-6 py-12 lg:px-16",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-3xl mx-auto flex items-center gap-6"
+          },
+          "children": {
+            "badge": {
+              "type": "div",
+              "props": {
+                "className": "w-20 h-20 bg-white rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm"
+              },
+              "children": {
+                "icon": {
+                  "type": "span",
+                  "props": { "className": "text-3xl", "text": "🛡️" }
+                }
+              }
+            },
+            "text_group": {
+              "type": "div",
+              "children": {
+                "title": {
+                  "type": "h3",
+                  "props": {
+                    "className": "font-medium text-lg text-gray-900 mb-1",
+                    "text": "{{CART.guarantee_title}}"
+                  },
+                  "placeholder": "Our 30-Day No-Questions Guarantee"
+                },
+                "body": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-base text-gray-700 leading-relaxed",
+                    "text": "{{CART.guarantee_body}}"
+                  },
+                  "placeholder": "If you are not completely satisfied, email us and we will issue a full refund. You do not need a reason. You do not need to argue. We will process it within 24 hours and pay for return shipping."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "scarcity-section": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-white px-6 py-16 lg:px-16",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-xl mx-auto text-center"
+          },
+          "children": {
+            "timer_label": {
+              "type": "p",
+              "props": {
+                "className": "text-sm font-medium text-amber-600 uppercase tracking-wide mb-4",
+                "text": "Your cart is reserved for"
+              }
+            },
+            "timer_display": {
+              "type": "CountdownTimer",
+              "props": {
+                "className": "flex items-center justify-center gap-4 mb-6",
+                "end_time": "{{CART.reservation_end_time}}",
+                "display_format": "HH:MM:SS",
+                "children": {
+                  "hours": {
+                    "type": "div",
+                    "props": {
+                      "className": "bg-gray-900 text-white rounded-lg px-4 py-3 min-w-[64px]"
+                    },
+                    "children": {
+                      "value": {
+                        "type": "span",
+                        "props": {
+                          "className": "text-[28px] font-medium block",
+                          "text": "{{CART.timer_hours}}"
+                        },
+                        "placeholder": "23"
+                      },
+                      "label": {
+                        "type": "span",
+                        "props": {
+                          "className": "text-xs text-gray-400 block",
+                          "text": "hours"
+                        }
+                      }
+                    }
+                  },
+                  "separator_1": {
+                    "type": "span",
+                    "props": {
+                      "className": "text-2xl font-medium text-gray-300",
+                      "text": ":"
+                    }
+                  },
+                  "minutes": {
+                    "type": "div",
+                    "props": {
+                      "className": "bg-gray-900 text-white rounded-lg px-4 py-3 min-w-[64px]"
+                    },
+                    "children": {
+                      "value": {
+                        "type": "span",
+                        "props": {
+                          "className": "text-[28px] font-medium block",
+                          "text": "{{CART.timer_minutes}}"
+                        },
+                        "placeholder": "47"
+                      },
+                      "label": {
+                        "type": "span",
+                        "props": {
+                          "className": "text-xs text-gray-400 block",
+                          "text": "minutes"
+                        }
+                      }
+                    }
+                  },
+                  "separator_2": {
+                    "type": "span",
+                    "props": {
+                      "className": "text-2xl font-medium text-gray-300",
+                      "text": ":"
+                    }
+                  },
+                  "seconds": {
+                    "type": "div",
+                    "props": {
+                      "className": "bg-gray-900 text-white rounded-lg px-4 py-3 min-w-[64px]"
+                    },
+                    "children": {
+                      "value": {
+                        "type": "span",
+                        "props": {
+                          "className": "text-[28px] font-medium block",
+                          "text": "{{CART.timer_seconds}}"
+                        },
+                        "placeholder": "12"
+                      },
+                      "label": {
+                        "type": "span",
+                        "props": {
+                          "className": "text-xs text-gray-400 block",
+                          "text": "seconds"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "scarcity_note": {
+              "type": "p",
+              "props": {
+                "className": "text-sm text-gray-500 mb-6",
+                "text": "{{CART.scarcity_note}}"
+              },
+              "placeholder": "After this, your saved prices and free shipping offer may expire."
+            },
+            "scarcity_cta": {
+              "type": "a",
+              "props": {
+                "className": "inline-flex items-center justify-center bg-gray-900 text-white font-medium text-base px-10 py-4 rounded-lg hover:bg-gray-800 transition-colors",
+                "href": "{{CART.checkout_url}}",
+                "text": "{{CART.scarcity_cta}}"
+              },
+              "placeholder": "Complete your purchase now"
+            }
+          }
+        }
+      }
+    },
+    "social-proof-mini": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-12 lg:px-16",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-3xl mx-auto"
+          },
+          "children": {
+            "headline": {
+              "type": "h3",
+              "props": {
+                "className": "font-medium text-[24px] text-gray-900 text-center mb-8",
+                "text": "People who bought these items said:"
+              }
+            },
+            "review_1": {
+              "type": "div",
+              "props": {
+                "className": "bg-white rounded-xl p-6 mb-4"
+              },
+              "children": {
+                "stars": {
+                  "type": "div",
+                  "props": {
+                    "className": "text-amber-400 text-sm mb-2",
+                    "text": "★★★★★"
+                  }
+                },
+                "quote": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-base text-gray-700 mb-3",
+                    "text": "{{CART.review_1_quote}}"
+                  },
+                  "placeholder": "I almost did not buy it. Glad I came back. This is the best bag I have ever owned and I have been through at least ten."
+                },
+                "author": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-500",
+                    "text": "{{CART.review_1_author}}"
+                  },
+                  "placeholder": "Sam D., verified buyer"
+                }
+              }
+            },
+            "review_2": {
+              "type": "div",
+              "props": {
+                "className": "bg-white rounded-xl p-6"
+              },
+              "children": {
+                "stars": {
+                  "type": "div",
+                  "props": {
+                    "className": "text-amber-400 text-sm mb-2",
+                    "text": "★★★★★"
+                  }
+                },
+                "quote": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-base text-gray-700 mb-3",
+                    "text": "{{CART.review_2_quote}}"
+                  },
+                  "placeholder": "The return policy made it easy to say yes. Turns out I did not need the return policy because it is perfect."
+                },
+                "author": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-500",
+                    "text": "{{CART.review_2_author}}"
+                  },
+                  "placeholder": "Taylor M., verified buyer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "faq-objections": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 lg:px-16 lg:py-24",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-2xl mx-auto"
+          },
+          "children": {
+            "headline": {
+              "type": "h3",
+              "props": {
+                "className": "font-medium text-[24px] text-gray-900 text-center mb-10",
+                "text": "Common questions before you buy"
+              }
+            },
+            "faq_1": {
+              "type": "div",
+              "props": {
+                "className": "border-b border-gray-100 pb-6 mb-6"
+              },
+              "children": {
+                "question": {
+                  "type": "h4",
+                  "props": {
+                    "className": "font-medium text-base text-gray-900 mb-2",
+                    "text": "{{CART.faq_1_question}}"
+                  },
+                  "placeholder": "What if it does not fit my laptop?"
+                },
+                "answer": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-600 leading-relaxed",
+                    "text": "{{CART.faq_1_answer}}"
+                  },
+                  "placeholder": "The laptop sleeve fits devices up to 16 inches, including the MacBook Pro 16 and Dell XPS 15. If yours does not fit, send it back for free."
+                }
+              }
+            },
+            "faq_2": {
+              "type": "div",
+              "props": {
+                "className": "border-b border-gray-100 pb-6 mb-6"
+              },
+              "children": {
+                "question": {
+                  "type": "h4",
+                  "props": {
+                    "className": "font-medium text-base text-gray-900 mb-2",
+                    "text": "{{CART.faq_2_question}}"
+                  },
+                  "placeholder": "How long does shipping take?"
+                },
+                "answer": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-600 leading-relaxed",
+                    "text": "{{CART.faq_2_answer}}"
+                  },
+                  "placeholder": "Standard shipping takes 3-5 business days. Orders placed before 2pm ET ship the same day. Expedited 1-2 day shipping is available at checkout."
+                }
+              }
+            },
+            "faq_3": {
+              "type": "div",
+              "props": {
+                "className": "pb-6"
+              },
+              "children": {
+                "question": {
+                  "type": "h4",
+                  "props": {
+                    "className": "font-medium text-base text-gray-900 mb-2",
+                    "text": "{{CART.faq_3_question}}"
+                  },
+                  "placeholder": "What is your return policy?"
+                },
+                "answer": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-600 leading-relaxed",
+                    "text": "{{CART.faq_3_answer}}"
+                  },
+                  "placeholder": "30 days. No questions. No restocking fee. We email you a prepaid return label and refund your full purchase price within 24 hours of receiving the item."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "final-cta": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-gray-900 px-6 py-20 lg:px-16 lg:py-24",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-2xl mx-auto text-center"
+          },
+          "children": {
+            "headline": {
+              "type": "h2",
+              "props": {
+                "className": "font-medium text-[36px] leading-tight text-white mb-4",
+                "text": "{{CART.final_headline}}"
+              },
+              "placeholder": "Your items are waiting. Your price is locked in."
+            },
+            "sub": {
+              "type": "p",
+              "props": {
+                "className": "text-base text-gray-400 mb-3",
+                "text": "{{CART.final_sub}}"
+              },
+              "placeholder": "Free shipping. 30-day returns. One click and you are done."
+            },
+            "trust_icons": {
+              "type": "div",
+              "props": {
+                "className": "flex items-center justify-center gap-6 mb-8"
+              },
+              "children": {
+                "trust_1": {
+                  "type": "span",
+                  "props": {
+                    "className": "text-sm text-gray-500 flex items-center gap-1"
+                  },
+                  "children": {
+                    "icon": {
+                      "type": "span",
+                      "props": { "text": "🔒" }
+                    },
+                    "text": {
+                      "type": "span",
+                      "props": { "text": "SSL Secure" }
+                    }
+                  }
+                },
+                "trust_2": {
+                  "type": "span",
+                  "props": {
+                    "className": "text-sm text-gray-500 flex items-center gap-1"
+                  },
+                  "children": {
+                    "icon": {
+                      "type": "span",
+                      "props": { "text": "📦" }
+                    },
+                    "text": {
+                      "type": "span",
+                      "props": { "text": "Free Returns" }
+                    }
+                  }
+                },
+                "trust_3": {
+                  "type": "span",
+                  "props": {
+                    "className": "text-sm text-gray-500 flex items-center gap-1"
+                  },
+                  "children": {
+                    "icon": {
+                      "type": "span",
+                      "props": { "text": "🛡️" }
+                    },
+                    "text": {
+                      "type": "span",
+                      "props": { "text": "30-Day Guarantee" }
+                    }
+                  }
+                }
+              }
+            },
+            "cta_button": {
+              "type": "a",
+              "props": {
+                "className": "inline-flex items-center justify-center bg-white text-gray-900 font-medium text-lg px-12 py-5 rounded-lg hover:bg-gray-100 transition-colors",
+                "href": "{{CART.checkout_url}}",
+                "text": "{{CART.final_cta}}"
+              },
+              "placeholder": "Complete my order"
+            },
+            "support_line": {
+              "type": "p",
+              "props": {
+                "className": "text-sm text-gray-500 mt-6",
+                "text": "{{CART.support_line}}"
+              },
+              "placeholder": "Questions? Email us at support@example.com or call (555) 123-4567"
+            }
+          }
+        }
+      }
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Complete Your Order",
+    "description": "Your cart is saved and ready for checkout.",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": "{{CART.item_count}}",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "{{CART.item_1_name}}",
+            "image": "{{CART.item_1_image}}",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "{{CART.item_1_price_numeric}}",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "{{CART.item_2_name}}",
+            "image": "{{CART.item_2_image}}",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "{{CART.item_2_price_numeric}}",
+              "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition"
+            }
+          }
+        }
+      ]
+    },
+    "potentialAction": {
+      "@type": "BuyAction",
+      "target": "{{CART.checkout_url}}"
+    }
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud?",
+      "Never use em-dashes. Use periods or colons.",
+      "Flesch Reading Ease must be above 60.",
+      "You-to-We ratio must be above 2.0.",
+      "The return_headline must feel personal and warm, not desperate or salesy. Think friendly reminder, not hard sell.",
+      "Cart items must be populated from real cart data. Never show placeholder products on a live recovery page.",
+      "The guarantee must be specific about what happens if they return: refund timeline, shipping costs, restocking fees (or lack thereof).",
+      "Scarcity timer must reflect a real cart reservation window. If the client does not use cart reservations, remove this section entirely.",
+      "FAQ answers must directly address the most common purchase objections for this product category.",
+      "Reviews in the social proof section should specifically reference overcoming hesitation, since that mirrors the reader's current state.",
+      "The final CTA should use first-person language: 'Complete my order' not 'Complete your order'.",
+      "Never offer a discount unless explicitly authorized by the client. Lead with risk reversal, not price cuts."
+    ],
+    "image_generation_hints": [
+      "Cart item thumbnails should be pulled from existing product catalog images. Do not generate new ones.",
+      "The guarantee badge icon should be a simple shield or checkmark. No complex illustrations.",
+      "Keep the page visually clean and focused. This is a conversion page, not a browsing page."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Don't miss out",
+      "Act now",
+      "Limited time offer",
+      "Once in a lifetime",
+      "You won't regret it",
+      "HURRY",
+      "LAST CHANCE",
+      "Buy now or lose it forever"
+    ]
+  }
+}

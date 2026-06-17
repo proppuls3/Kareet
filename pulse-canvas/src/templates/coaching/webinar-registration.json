@@ -1,0 +1,406 @@
+{
+  "frontmatter": {
+    "template_id": "coaching-webinar-registration-v1",
+    "name": "Coaching Webinar Registration Page",
+    "niche": "coaching",
+    "tier_range": [1, 3],
+    "page_type": "lead-capture",
+    "awareness_level": "Unaware",
+    "copywriting_framework": "New Opportunity",
+    "when_to_use": "Use when a coach, consultant, or course creator needs a registration page for a free or low-cost live webinar, workshop, masterclass, or virtual event. Best for top-of-funnel lead generation where the audience does not yet know they have a problem or that a solution exists.",
+    "when_not_to_use": "Do not use for paid program sales pages, evergreen course funnels, or audiences that already know the coach. Do not use for simple email opt-in pages with no live event component.",
+    "agent_notes": "Replace the event title and learning outcomes with specifics from the client brief. The countdown timer component should be wired to the actual event date. The host bio section should feel personal, not corporate. Keep the registration form to 2 fields max: name and email. If the client insists on phone number, add it but mark it optional."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans"
+      },
+      "nodes": [
+        "hero-section",
+        "learning-outcomes",
+        "countdown-section",
+        "host-bio",
+        "social-proof",
+        "final-cta-section"
+      ]
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 md:py-28 text-center max-w-4xl mx-auto",
+        "eyebrow": "{{webinar.eyebrow}}",
+        "eyebrow_default": "Free Live Workshop: Thursday, July 10 at 7 PM EST",
+        "headline": "{{webinar.headline}}",
+        "headline_default": "How to Build a Business That Runs Without You in 90 Days",
+        "subheadline": "{{webinar.subheadline}}",
+        "subheadline_default": "Join 2,000+ professionals who stopped trading hours for dollars. In this 60-minute session, you will see the exact 3-step system that changed everything for me and my clients.",
+        "cta_text": "{{webinar.cta}}",
+        "cta_text_default": "Save My Spot",
+        "cta_style": {
+          "className": "bg-blue-600 text-white font-medium text-lg px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors"
+        },
+        "eyebrow_style": {
+          "className": "text-blue-600 font-medium text-sm uppercase tracking-wide mb-4"
+        },
+        "headline_style": {
+          "className": "font-medium text-[56px] leading-tight text-gray-900 mb-6"
+        },
+        "subheadline_style": {
+          "className": "text-base text-gray-600 max-w-2xl mx-auto mb-8 leading-relaxed"
+        }
+      },
+      "nodes": []
+    },
+    "learning-outcomes": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-20",
+        "section_headline": "{{outcomes.headline}}",
+        "section_headline_default": "Here is what you will walk away with",
+        "section_headline_style": {
+          "className": "font-medium text-[36px] text-gray-900 text-center mb-12"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": ["outcome-1", "outcome-2", "outcome-3"]
+    },
+    "outcome-1": {
+      "type": "FeatureCard",
+      "props": {
+        "icon": "{{outcomes.items[0].icon}}",
+        "icon_default": "target",
+        "title": "{{outcomes.items[0].title}}",
+        "title_default": "Your personal clarity roadmap",
+        "description": "{{outcomes.items[0].description}}",
+        "description_default": "You will leave this workshop knowing exactly what to focus on first, second, and third. No more guessing what matters most.",
+        "className": "bg-white rounded-xl p-8 shadow-sm",
+        "title_style": {
+          "className": "font-medium text-xl text-gray-900 mb-3"
+        },
+        "description_style": {
+          "className": "text-base text-gray-600 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0 }
+        }
+      },
+      "nodes": []
+    },
+    "outcome-2": {
+      "type": "FeatureCard",
+      "props": {
+        "icon": "{{outcomes.items[1].icon}}",
+        "icon_default": "clock",
+        "title": "{{outcomes.items[1].title}}",
+        "title_default": "The 3-hour-per-week system",
+        "description": "{{outcomes.items[1].description}}",
+        "description_default": "I will show you how my clients went from 60-hour weeks to running their business in 3 focused hours. You will see the real schedule they follow.",
+        "className": "bg-white rounded-xl p-8 shadow-sm",
+        "title_style": {
+          "className": "font-medium text-xl text-gray-900 mb-3"
+        },
+        "description_style": {
+          "className": "text-base text-gray-600 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.1 }
+        }
+      },
+      "nodes": []
+    },
+    "outcome-3": {
+      "type": "FeatureCard",
+      "props": {
+        "icon": "{{outcomes.items[2].icon}}",
+        "icon_default": "dollar-sign",
+        "title": "{{outcomes.items[2].title}}",
+        "title_default": "One shift that doubles your revenue",
+        "description": "{{outcomes.items[2].description}}",
+        "description_default": "There is a simple pricing change that most coaches never make. I will walk you through it live so you can apply it the same week.",
+        "className": "bg-white rounded-xl p-8 shadow-sm",
+        "title_style": {
+          "className": "font-medium text-xl text-gray-900 mb-3"
+        },
+        "description_style": {
+          "className": "text-base text-gray-600 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.2 }
+        }
+      },
+      "nodes": []
+    },
+    "countdown-section": {
+      "type": "CountdownBlock",
+      "props": {
+        "className": "bg-white px-6 py-16 text-center",
+        "headline": "{{countdown.headline}}",
+        "headline_default": "This workshop starts in:",
+        "headline_style": {
+          "className": "font-medium text-[28px] text-gray-900 mb-8"
+        },
+        "target_date": "{{countdown.target_date}}",
+        "target_date_default": "2026-07-10T19:00:00-05:00",
+        "counter_style": {
+          "className": "flex justify-center gap-6"
+        },
+        "counter_digit_style": {
+          "className": "bg-gray-900 text-white font-medium text-[40px] rounded-lg w-20 h-20 flex items-center justify-center"
+        },
+        "counter_label_style": {
+          "className": "text-sm text-gray-500 mt-2 uppercase tracking-wide"
+        },
+        "urgency_text": "{{countdown.urgency}}",
+        "urgency_text_default": "Only 200 spots available. We had a waitlist last time.",
+        "urgency_style": {
+          "className": "text-base text-gray-600 mt-8"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "host-bio": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-20",
+        "layout": "two-column",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": ["host-image", "host-details"]
+    },
+    "host-image": {
+      "type": "ImageBlock",
+      "props": {
+        "src": "{{host.image_url}}",
+        "alt": "{{host.image_alt}}",
+        "alt_default": "Your host: a photo of the coach smiling",
+        "className": "rounded-2xl w-full max-w-sm mx-auto shadow-md",
+        "image_generation_hint": "Professional headshot of a warm, approachable coach. Natural lighting, genuine smile, casual-professional attire. No stock photo feel."
+      },
+      "nodes": []
+    },
+    "host-details": {
+      "type": "TextBlock",
+      "props": {
+        "eyebrow": "{{host.eyebrow}}",
+        "eyebrow_default": "Your Host",
+        "eyebrow_style": {
+          "className": "text-blue-600 font-medium text-sm uppercase tracking-wide mb-3"
+        },
+        "headline": "{{host.name}}",
+        "headline_default": "Hi, I am Sarah Chen",
+        "headline_style": {
+          "className": "font-medium text-[36px] text-gray-900 mb-4"
+        },
+        "body": "{{host.bio}}",
+        "body_default": "Ten years ago, I was burnt out, working 70-hour weeks, and wondering if this was really what success looked like. Today I help coaches and consultants build businesses that give them their time back. Over 400 clients have gone through my programs. I still coach every single day because I love it, not because I have to.",
+        "body_style": {
+          "className": "text-base text-gray-600 leading-relaxed"
+        },
+        "credentials": "{{host.credentials}}",
+        "credentials_default": "Featured in Forbes, Entrepreneur Magazine, and The Tim Ferriss Show",
+        "credentials_style": {
+          "className": "text-sm text-gray-500 mt-6 italic"
+        }
+      },
+      "nodes": []
+    },
+    "social-proof": {
+      "type": "TestimonialBlock",
+      "props": {
+        "className": "bg-white px-6 py-20",
+        "section_headline": "{{social_proof.headline}}",
+        "section_headline_default": "People who attended last month said:",
+        "section_headline_style": {
+          "className": "font-medium text-[28px] text-gray-900 text-center mb-12"
+        },
+        "testimonials": [
+          {
+            "quote": "{{social_proof.items[0].quote}}",
+            "quote_default": "I came in skeptical and left with a completely different way of looking at my business. The clarity roadmap alone was worth an hour of my time.",
+            "author": "{{social_proof.items[0].author}}",
+            "author_default": "Marcus T.",
+            "role": "{{social_proof.items[0].role}}",
+            "role_default": "Business Coach, Austin TX"
+          },
+          {
+            "quote": "{{social_proof.items[1].quote}}",
+            "quote_default": "Sarah does not hold back. She shared things in this free workshop that other coaches charge thousands for. I signed up for the program the next day.",
+            "author": "{{social_proof.items[1].author}}",
+            "author_default": "Priya K.",
+            "role": "{{social_proof.items[1].role}}",
+            "role_default": "Leadership Consultant, Toronto"
+          }
+        ],
+        "card_style": {
+          "className": "bg-gray-50 rounded-xl p-8"
+        },
+        "quote_style": {
+          "className": "text-base text-gray-700 leading-relaxed mb-4 italic"
+        },
+        "author_style": {
+          "className": "font-medium text-sm text-gray-900"
+        },
+        "role_style": {
+          "className": "text-sm text-gray-500"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "final-cta-section": {
+      "type": "FormBlock",
+      "props": {
+        "className": "bg-blue-600 px-6 py-20 text-center",
+        "headline": "{{registration.headline}}",
+        "headline_default": "Ready to see a different way to grow your business?",
+        "headline_style": {
+          "className": "font-medium text-[36px] text-white mb-4"
+        },
+        "subheadline": "{{registration.subheadline}}",
+        "subheadline_default": "Register now. It is free, it is live, and replays go out for 48 hours only.",
+        "subheadline_style": {
+          "className": "text-base text-blue-100 mb-8 max-w-xl mx-auto"
+        },
+        "form_fields": [
+          {
+            "name": "first_name",
+            "type": "text",
+            "placeholder": "Your first name",
+            "required": true,
+            "className": "w-full px-4 py-3 rounded-lg text-base border-0 mb-3"
+          },
+          {
+            "name": "email",
+            "type": "email",
+            "placeholder": "Your best email",
+            "required": true,
+            "className": "w-full px-4 py-3 rounded-lg text-base border-0 mb-4"
+          }
+        ],
+        "submit_text": "{{registration.cta}}",
+        "submit_text_default": "Save My Spot",
+        "submit_style": {
+          "className": "bg-white text-blue-600 font-medium text-lg px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors w-full"
+        },
+        "privacy_text": "{{registration.privacy}}",
+        "privacy_text_default": "Your email is safe. No spam ever. Unsubscribe anytime with one click.",
+        "privacy_style": {
+          "className": "text-sm text-blue-200 mt-4"
+        },
+        "form_container_style": {
+          "className": "max-w-md mx-auto"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "{{webinar.headline}}",
+    "description": "{{webinar.subheadline}}",
+    "startDate": "{{countdown.target_date}}",
+    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+      "@type": "VirtualLocation",
+      "url": "{{webinar.event_url}}"
+    },
+    "organizer": {
+      "@type": "Person",
+      "name": "{{host.name}}",
+      "url": "{{host.website_url}}"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "{{webinar.registration_url}}"
+    },
+    "image": "{{host.image_url}}",
+    "isAccessibleForFree": true,
+    "teaches": {
+      "@type": "Course",
+      "name": "{{webinar.headline}}",
+      "description": "{{webinar.subheadline}}",
+      "provider": {
+        "@type": "Person",
+        "name": "{{host.name}}"
+      }
+    }
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud?",
+      "Never use em-dashes. Use periods or colons.",
+      "Flesch Reading Ease must be above 60.",
+      "You-to-We ratio must be above 2.0.",
+      "The event eyebrow must include the day of week, date, and time with timezone.",
+      "Learning outcomes must be specific and tangible. Not vague promises like 'unlock your potential.' Say what they will walk away with.",
+      "Host bio must be first-person and conversational. Mention a real struggle, not just achievements.",
+      "Urgency text should reference a specific number of spots or a real constraint. Do not fabricate scarcity that does not exist.",
+      "Testimonials should sound like real people. Short sentences. Include city or role for credibility."
+    ],
+    "image_generation_hints": [
+      "Host photo should be a warm, professional headshot. Natural lighting preferred.",
+      "Avoid stock photography. Generate authentic-feeling portraits via Grok Imagine.",
+      "No text overlays on any images."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Game-changer",
+      "Level up",
+      "Synergy",
+      "Deep dive",
+      "Paradigm shift",
+      "Circle back",
+      "Move the needle",
+      "Take it to the next level"
+    ]
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "frontmatter": {
+    "template_id": "saas-b2b-demo-booking-001",
+    "name": "SaaS B2B Demo Booking Page",
+    "niche": "saas-b2b",
+    "tier_range": [2, 4],
+    "page_type": "lead-capture",
+    "awareness_level": "Problem Aware",
+    "copywriting_framework": "AIDA",
+    "when_to_use": "Use when the SaaS company wants to drive demo requests from prospects who know they have a problem but have not evaluated solutions yet. Best for mid-funnel campaigns, paid ads targeting pain-point keywords, and outbound email landing pages.",
+    "when_not_to_use": "Do not use for product-aware audiences who already know the tool. Use a pricing or comparison page instead. Do not use for top-of-funnel content marketing pages.",
+    "agent_notes": "Replace all {{DEMO_BOOKING.*}} placeholders with client-specific copy. The headline must name the prospect's #1 pain point in plain language. The 3-step process section should describe what happens after they book: typically 'Book a call', 'See it live', 'Get your plan'. Swap trust badge logos for real client logos. The calendar embed slot expects an iframe URL from Calendly, HubSpot, or Chili Piper."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans text-gray-900"
+      },
+      "nodes": [
+        "nav-bar",
+        "hero-section",
+        "pain-agitation",
+        "three-step-process",
+        "calendar-section",
+        "trust-badges",
+        "faq-section",
+        "final-cta"
+      ]
+    },
+    "nav-bar": {
+      "type": "NavBlock",
+      "props": {
+        "logo_src": "{{DEMO_BOOKING.logo_url}}",
+        "logo_alt": "{{DEMO_BOOKING.company_name}} logo",
+        "nav_items": [],
+        "cta_text": "Book Your Demo",
+        "cta_href": "#calendar",
+        "className": "sticky top-0 z-50 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between max-w-7xl mx-auto"
+      }
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "headline": "{{DEMO_BOOKING.headline}}",
+        "subheadline": "{{DEMO_BOOKING.subheadline}}",
+        "cta_text": "Book a 15-Minute Demo",
+        "cta_href": "#calendar",
+        "placeholder_headline": "Stop losing deals because your team can not find the right data fast enough.",
+        "placeholder_subheadline": "See how your sales team can pull any customer record in under 5 seconds. No training needed. No long contracts.",
+        "className": "px-6 py-20 max-w-3xl mx-auto text-center",
+        "headline_className": "font-medium text-[56px] leading-tight text-gray-900 tracking-tight",
+        "subheadline_className": "mt-6 text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto",
+        "cta_className": "mt-10 inline-block bg-blue-600 text-white text-base font-medium px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors",
+        "animation": null
+      }
+    },
+    "pain-agitation": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "px-6 py-16 max-w-4xl mx-auto",
+        "layout": "two-column",
+        "items": [
+          {
+            "icon": "clock",
+            "title": "Your team wastes 8 hours a week on manual lookups",
+            "description": "That is 400 hours a year per rep. Time they could spend closing deals."
+          },
+          {
+            "icon": "alert-triangle",
+            "title": "Deals slip through because follow-ups are late",
+            "description": "When your CRM takes 6 clicks to find a contact, reps stop using it."
+          },
+          {
+            "icon": "trending-down",
+            "title": "You are paying for tools your team barely touches",
+            "description": "Low adoption means low ROI. You deserve software people actually want to use."
+          },
+          {
+            "icon": "users",
+            "title": "New hires take months to ramp up",
+            "description": "Complex tools slow onboarding. Your best reps should not have to babysit new ones."
+          }
+        ],
+        "title_className": "font-medium text-lg text-gray-900",
+        "description_className": "mt-2 text-base text-gray-600",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-80px" }
+        }
+      }
+    },
+    "three-step-process": {
+      "type": "ProcessBlock",
+      "props": {
+        "className": "px-6 py-20 bg-gray-50 border-y border-gray-100",
+        "inner_className": "max-w-4xl mx-auto text-center",
+        "section_headline": "Here is how it works",
+        "section_headline_className": "font-medium text-[32px] text-gray-900 mb-12",
+        "steps": [
+          {
+            "step_number": "1",
+            "title": "Pick a time that works for you",
+            "description": "Choose a 15-minute slot on the calendar below. No prep needed on your end.",
+            "icon": "calendar"
+          },
+          {
+            "step_number": "2",
+            "title": "See it working with your data",
+            "description": "We will walk through the tool using a scenario from your industry. Ask anything.",
+            "icon": "monitor"
+          },
+          {
+            "step_number": "3",
+            "title": "Get a clear plan and pricing",
+            "description": "After the call, you will receive a one-page summary with pricing and next steps. No pressure.",
+            "icon": "file-text"
+          }
+        ],
+        "step_className": "flex-1 px-6",
+        "step_title_className": "font-medium text-lg text-gray-900 mt-4",
+        "step_description_className": "mt-2 text-base text-gray-600",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "staggerChildren": 0.1 },
+          "viewport": { "once": true, "margin": "-80px" }
+        }
+      }
+    },
+    "calendar-section": {
+      "type": "EmbedBlock",
+      "props": {
+        "id": "calendar",
+        "className": "px-6 py-20 max-w-3xl mx-auto text-center",
+        "section_headline": "Pick a time. We will handle the rest.",
+        "section_headline_className": "font-medium text-[32px] text-gray-900 mb-4",
+        "section_subheadline": "15 minutes. No obligation. Cancel anytime before the call.",
+        "section_subheadline_className": "text-base text-gray-600 mb-10",
+        "embed_type": "calendar",
+        "embed_url": "{{DEMO_BOOKING.calendar_embed_url}}",
+        "embed_className": "w-full min-h-[600px] border border-gray-200 rounded-xl overflow-hidden",
+        "fallback_cta_text": "Schedule on Calendly",
+        "fallback_cta_href": "{{DEMO_BOOKING.calendar_fallback_url}}",
+        "animation": {
+          "whileInView": { "opacity": 1 },
+          "initial": { "opacity": 0 },
+          "transition": { "duration": 0.3, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-40px" }
+        }
+      }
+    },
+    "trust-badges": {
+      "type": "LogoBarBlock",
+      "props": {
+        "className": "px-6 py-16 border-t border-gray-100",
+        "inner_className": "max-w-5xl mx-auto text-center",
+        "section_label": "Trusted by 500+ B2B teams",
+        "section_label_className": "text-sm font-medium text-gray-500 uppercase tracking-wide mb-8",
+        "logos": [
+          {
+            "src": "{{DEMO_BOOKING.logo_1}}",
+            "alt": "{{DEMO_BOOKING.logo_1_name}} logo"
+          },
+          {
+            "src": "{{DEMO_BOOKING.logo_2}}",
+            "alt": "{{DEMO_BOOKING.logo_2_name}} logo"
+          },
+          {
+            "src": "{{DEMO_BOOKING.logo_3}}",
+            "alt": "{{DEMO_BOOKING.logo_3_name}} logo"
+          },
+          {
+            "src": "{{DEMO_BOOKING.logo_4}}",
+            "alt": "{{DEMO_BOOKING.logo_4_name}} logo"
+          },
+          {
+            "src": "{{DEMO_BOOKING.logo_5}}",
+            "alt": "{{DEMO_BOOKING.logo_5_name}} logo"
+          }
+        ],
+        "logo_className": "h-8 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all",
+        "badges": [
+          {
+            "icon": "shield-check",
+            "text": "SOC 2 Compliant"
+          },
+          {
+            "icon": "lock",
+            "text": "256-bit Encryption"
+          },
+          {
+            "icon": "award",
+            "text": "G2 Leader 2026"
+          }
+        ],
+        "badge_className": "flex items-center gap-2 text-sm text-gray-500",
+        "animation": {
+          "whileInView": { "opacity": 1 },
+          "initial": { "opacity": 0 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-40px" }
+        }
+      }
+    },
+    "faq-section": {
+      "type": "FAQBlock",
+      "props": {
+        "className": "px-6 py-20 bg-gray-50 border-y border-gray-100",
+        "inner_className": "max-w-2xl mx-auto",
+        "section_headline": "Common questions",
+        "section_headline_className": "font-medium text-[32px] text-gray-900 mb-10 text-center",
+        "items": [
+          {
+            "question": "How long is the demo?",
+            "answer": "15 minutes. We respect your time. If you want to go deeper, we can schedule a follow-up."
+          },
+          {
+            "question": "Do I need to prepare anything?",
+            "answer": "No. Just show up. We will walk you through everything using a sample dataset from your industry."
+          },
+          {
+            "question": "Is there a free trial?",
+            "answer": "Yes. After the demo, you can try the full product for 14 days. No credit card required."
+          },
+          {
+            "question": "What if I need to cancel?",
+            "answer": "No problem. Use the link in your confirmation email to reschedule or cancel anytime."
+          },
+          {
+            "question": "Will someone try to hard-sell me?",
+            "answer": "No. You will talk to a product specialist, not a sales closer. We will answer your questions and send you a summary. That is it."
+          }
+        ],
+        "question_className": "font-medium text-base text-gray-900",
+        "answer_className": "mt-2 text-base text-gray-600",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 12 },
+          "transition": { "duration": 0.35, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-60px" }
+        }
+      }
+    },
+    "final-cta": {
+      "type": "CTABlock",
+      "props": {
+        "className": "px-6 py-20 max-w-3xl mx-auto text-center",
+        "headline": "Your team deserves better tools. Let us show you.",
+        "headline_className": "font-medium text-[32px] text-gray-900",
+        "subheadline": "Book a 15-minute demo today. See the difference by Friday.",
+        "subheadline_className": "mt-4 text-lg text-gray-600",
+        "cta_text": "Book Your Demo Now",
+        "cta_href": "#calendar",
+        "cta_className": "mt-8 inline-block bg-blue-600 text-white text-base font-medium px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors",
+        "risk_reversal": "No credit card. No contracts. Cancel the call anytime.",
+        "risk_reversal_className": "mt-4 text-sm text-gray-500",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-60px" }
+        }
+      }
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "{{DEMO_BOOKING.headline}}",
+    "description": "{{DEMO_BOOKING.subheadline}}",
+    "url": "{{DEMO_BOOKING.page_url}}",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "{{DEMO_BOOKING.company_name}}",
+      "url": "{{DEMO_BOOKING.site_url}}"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "{{DEMO_BOOKING.product_name}}",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free 15-minute product demo"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "{{DEMO_BOOKING.avg_rating}}",
+        "reviewCount": "{{DEMO_BOOKING.review_count}}",
+        "bestRating": "5"
+      }
+    },
+    "mainEntity": {
+      "@type": "Action",
+      "name": "Book a Demo",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "{{DEMO_BOOKING.calendar_fallback_url}}",
+        "actionPlatform": "https://schema.org/DesktopWebPlatform"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "{{DEMO_BOOKING.company_name}}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{DEMO_BOOKING.logo_url}}"
+      }
+    }
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud to a coworker?",
+      "The headline must name one specific pain point the prospect already feels. Do not describe the product.",
+      "Never use em-dashes. Use periods or colons instead.",
+      "Flesch Reading Ease must be above 60 for all visible copy.",
+      "You-to-We ratio must be above 2.0 across all placeholder copy.",
+      "The subheadline should state the primary outcome in concrete terms: time saved, steps removed, speed gained.",
+      "FAQ answers must be one to two sentences. Never start an answer with 'Great question' or 'Absolutely'.",
+      "All step descriptions in the 3-step process must start with a verb.",
+      "Trust badge count should be between 3 and 6. Only use real, verifiable certifications."
+    ],
+    "image_generation_hints": [
+      "Do not generate images for this template. Use client-provided logos only.",
+      "If the client has no logos for the trust bar, use gray placeholder boxes with company name text."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Revolutionize",
+      "Supercharge",
+      "Game-changer",
+      "Best-in-class",
+      "Synergy",
+      "Leverage",
+      "Holistic approach",
+      "Paradigm shift",
+      "Circle back",
+      "Move the needle"
+    ]
+  }
+}

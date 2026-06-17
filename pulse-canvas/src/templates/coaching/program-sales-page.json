@@ -1,0 +1,703 @@
+{
+  "frontmatter": {
+    "template_id": "coaching-program-sales-page-v1",
+    "name": "High-Ticket Coaching Program Sales Page",
+    "niche": "coaching",
+    "tier_range": [3, 5],
+    "page_type": "landing",
+    "awareness_level": "Problem Aware",
+    "copywriting_framework": "PAS|Risk Reversal",
+    "when_to_use": "Use when a coach, consultant, or course creator is selling a high-ticket program ($997+). The audience already knows they have a problem but has not committed to a specific solution. This template agitates the pain, presents the transformation, then removes all risk with a strong guarantee.",
+    "when_not_to_use": "Do not use for free lead magnets, low-ticket digital products under $100, or webinar registration pages. Do not use for audiences that are completely unaware of their problem.",
+    "agent_notes": "This is a long-form sales page. Every section earns the right to the next section. Do not skip the pain agitation: the reader needs to feel understood before they will trust the solution. Module descriptions should focus on outcomes, not lesson titles. The value stack must make the price feel small by comparison. The guarantee section is critical for high-ticket: make it bold and specific. FAQ should address the top 5 objections the coach hears on sales calls."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans"
+      },
+      "nodes": [
+        "hero-section",
+        "pain-section",
+        "agitation-section",
+        "transformation-section",
+        "module-breakdown",
+        "instructor-section",
+        "results-section",
+        "value-stack-section",
+        "guarantee-section",
+        "faq-section",
+        "final-cta-section"
+      ]
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 md:py-28 text-center max-w-4xl mx-auto",
+        "eyebrow": "{{hero.eyebrow}}",
+        "eyebrow_default": "Applications closing Friday at midnight",
+        "headline": "{{hero.headline}}",
+        "headline_default": "Stop Guessing. Start Building a Coaching Business That Actually Pays You What You Are Worth.",
+        "subheadline": "{{hero.subheadline}}",
+        "subheadline_default": "A 12-week program for coaches who are tired of undercharging, overdelivering, and wondering where the next client is coming from.",
+        "cta_text": "{{hero.cta}}",
+        "cta_text_default": "See If This Is Right For You",
+        "cta_style": {
+          "className": "bg-blue-600 text-white font-medium text-lg px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors"
+        },
+        "eyebrow_style": {
+          "className": "text-red-600 font-medium text-sm uppercase tracking-wide mb-4"
+        },
+        "headline_style": {
+          "className": "font-medium text-[56px] leading-tight text-gray-900 mb-6"
+        },
+        "subheadline_style": {
+          "className": "text-base text-gray-600 max-w-2xl mx-auto mb-8 leading-relaxed"
+        }
+      },
+      "nodes": []
+    },
+    "pain-section": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 max-w-3xl mx-auto",
+        "headline": "{{pain.headline}}",
+        "headline_default": "Does this sound like you?",
+        "headline_style": {
+          "className": "font-medium text-[36px] text-gray-900 mb-8"
+        },
+        "body_items": [
+          {
+            "text": "{{pain.items[0]}}",
+            "text_default": "You got certified, hung up your shingle, and waited for clients. Some came. Most did not. The ones who did wanted to pay you $50 an hour."
+          },
+          {
+            "text": "{{pain.items[1]}}",
+            "text_default": "You spend more time on Instagram than actually coaching. You know you should be marketing but you hate the way most coaches do it."
+          },
+          {
+            "text": "{{pain.items[2]}}",
+            "text_default": "You have read the books. You have taken the courses. You have joined the Facebook groups. And you are still stuck at the same income you were at six months ago."
+          },
+          {
+            "text": "{{pain.items[3]}}",
+            "text_default": "Your friends and family are starting to ask when you are going to get a real job. You are starting to wonder the same thing."
+          }
+        ],
+        "body_style": {
+          "className": "text-base text-gray-700 leading-relaxed mb-6"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "agitation-section": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-20 max-w-3xl mx-auto",
+        "headline": "{{agitation.headline}}",
+        "headline_default": "Here is the part nobody talks about.",
+        "headline_style": {
+          "className": "font-medium text-[36px] text-gray-900 mb-8"
+        },
+        "body": "{{agitation.body}}",
+        "body_default": "The coaching industry tells you to just \"show up authentically\" and the clients will come. That is terrible advice. You do not have a mindset problem. You do not need another certification. You have a systems problem. You are running a business without the business part. No clear offer. No reliable way to get clients. No pricing that reflects the value you deliver. And every month that goes by without fixing this costs you more than money. It costs you confidence. It makes you question whether you are even cut out for this. You are. You just need a different approach.",
+        "body_style": {
+          "className": "text-base text-gray-700 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "transformation-section": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 max-w-3xl mx-auto",
+        "eyebrow": "{{transformation.eyebrow}}",
+        "eyebrow_default": "Introducing",
+        "eyebrow_style": {
+          "className": "text-blue-600 font-medium text-sm uppercase tracking-wide mb-4"
+        },
+        "headline": "{{transformation.headline}}",
+        "headline_default": "The Momentum Method: 12 Weeks to a Full Practice",
+        "headline_style": {
+          "className": "font-medium text-[40px] text-gray-900 mb-6"
+        },
+        "body": "{{transformation.body}}",
+        "body_default": "This is the exact system I used to go from $2,000 months to consistent $15,000 months in my coaching business. No ads. No complicated funnels. No pretending to be someone I am not on social media. Over the past three years, 187 coaches have gone through this program. The average graduate doubles their income within 6 months. Some do it faster. Some take a bit longer. But the system works because it is built on how real people actually buy coaching, not how marketing gurus think they should.",
+        "body_style": {
+          "className": "text-base text-gray-700 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "module-breakdown": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-20",
+        "headline": "{{modules.headline}}",
+        "headline_default": "What you will build inside the program",
+        "headline_style": {
+          "className": "font-medium text-[36px] text-gray-900 text-center mb-12"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.2 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": [
+        "module-1",
+        "module-2",
+        "module-3",
+        "module-4"
+      ]
+    },
+    "module-1": {
+      "type": "ModuleCard",
+      "props": {
+        "module_number": "Weeks 1-3",
+        "title": "{{modules.items[0].title}}",
+        "title_default": "Your Premium Offer",
+        "description": "{{modules.items[0].description}}",
+        "description_default": "You will create one clear, compelling coaching offer that people actually want to buy. By the end of week 3, you will have your pricing, your packaging, and a way to explain what you do in one sentence.",
+        "outcome": "{{modules.items[0].outcome}}",
+        "outcome_default": "You walk away with: A premium offer priced at $2,000+ that feels right to sell.",
+        "className": "bg-white rounded-xl p-8 shadow-sm mb-6",
+        "module_number_style": {
+          "className": "text-blue-600 font-medium text-sm uppercase tracking-wide mb-2"
+        },
+        "title_style": {
+          "className": "font-medium text-xl text-gray-900 mb-3"
+        },
+        "description_style": {
+          "className": "text-base text-gray-600 leading-relaxed mb-3"
+        },
+        "outcome_style": {
+          "className": "text-sm text-blue-700 font-medium bg-blue-50 px-4 py-2 rounded-lg"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0 }
+        }
+      },
+      "nodes": []
+    },
+    "module-2": {
+      "type": "ModuleCard",
+      "props": {
+        "module_number": "Weeks 4-6",
+        "title": "{{modules.items[1].title}}",
+        "title_default": "Your Client Pipeline",
+        "description": "{{modules.items[1].description}}",
+        "description_default": "You will build a simple, repeatable system to have conversations with potential clients every week. No cold DMs. No sleazy tactics. Just genuine outreach that starts real relationships.",
+        "outcome": "{{modules.items[1].outcome}}",
+        "outcome_default": "You walk away with: 5-10 qualified conversations per week on autopilot.",
+        "className": "bg-white rounded-xl p-8 shadow-sm mb-6",
+        "module_number_style": {
+          "className": "text-blue-600 font-medium text-sm uppercase tracking-wide mb-2"
+        },
+        "title_style": {
+          "className": "font-medium text-xl text-gray-900 mb-3"
+        },
+        "description_style": {
+          "className": "text-base text-gray-600 leading-relaxed mb-3"
+        },
+        "outcome_style": {
+          "className": "text-sm text-blue-700 font-medium bg-blue-50 px-4 py-2 rounded-lg"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.1 }
+        }
+      },
+      "nodes": []
+    },
+    "module-3": {
+      "type": "ModuleCard",
+      "props": {
+        "module_number": "Weeks 7-9",
+        "title": "{{modules.items[2].title}}",
+        "title_default": "Your Sales Conversations",
+        "description": "{{modules.items[2].description}}",
+        "description_default": "You will learn how to have enrollment conversations that feel like coaching, not selling. You will practice with real scripts and get feedback from me directly. Most clients close their first premium sale during this phase.",
+        "outcome": "{{modules.items[2].outcome}}",
+        "outcome_default": "You walk away with: A proven enrollment process with a 40%+ close rate.",
+        "className": "bg-white rounded-xl p-8 shadow-sm mb-6",
+        "module_number_style": {
+          "className": "text-blue-600 font-medium text-sm uppercase tracking-wide mb-2"
+        },
+        "title_style": {
+          "className": "font-medium text-xl text-gray-900 mb-3"
+        },
+        "description_style": {
+          "className": "text-base text-gray-600 leading-relaxed mb-3"
+        },
+        "outcome_style": {
+          "className": "text-sm text-blue-700 font-medium bg-blue-50 px-4 py-2 rounded-lg"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.2 }
+        }
+      },
+      "nodes": []
+    },
+    "module-4": {
+      "type": "ModuleCard",
+      "props": {
+        "module_number": "Weeks 10-12",
+        "title": "{{modules.items[3].title}}",
+        "title_default": "Your Growth System",
+        "description": "{{modules.items[3].description}}",
+        "description_default": "You will put everything together into a system that keeps working after the program ends. Referrals, retention, and recurring revenue. This is where your business stops depending on you hustling every single day.",
+        "outcome": "{{modules.items[3].outcome}}",
+        "outcome_default": "You walk away with: A self-sustaining business model that grows month over month.",
+        "className": "bg-white rounded-xl p-8 shadow-sm mb-6",
+        "module_number_style": {
+          "className": "text-blue-600 font-medium text-sm uppercase tracking-wide mb-2"
+        },
+        "title_style": {
+          "className": "font-medium text-xl text-gray-900 mb-3"
+        },
+        "description_style": {
+          "className": "text-base text-gray-600 leading-relaxed mb-3"
+        },
+        "outcome_style": {
+          "className": "text-sm text-blue-700 font-medium bg-blue-50 px-4 py-2 rounded-lg"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.3 }
+        }
+      },
+      "nodes": []
+    },
+    "instructor-section": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "bg-white px-6 py-20",
+        "layout": "two-column",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": ["instructor-image", "instructor-details"]
+    },
+    "instructor-image": {
+      "type": "ImageBlock",
+      "props": {
+        "src": "{{instructor.image_url}}",
+        "alt": "{{instructor.image_alt}}",
+        "alt_default": "Coach portrait photo",
+        "className": "rounded-2xl w-full max-w-sm mx-auto shadow-md",
+        "image_generation_hint": "Professional but warm portrait of a coach. Natural setting, not a studio. Genuine expression. No corporate stiffness."
+      },
+      "nodes": []
+    },
+    "instructor-details": {
+      "type": "TextBlock",
+      "props": {
+        "eyebrow": "{{instructor.eyebrow}}",
+        "eyebrow_default": "Who Built This",
+        "eyebrow_style": {
+          "className": "text-blue-600 font-medium text-sm uppercase tracking-wide mb-3"
+        },
+        "headline": "{{instructor.name}}",
+        "headline_default": "I am Sarah, and I have been where you are.",
+        "headline_style": {
+          "className": "font-medium text-[36px] text-gray-900 mb-4"
+        },
+        "body": "{{instructor.bio}}",
+        "body_default": "Five years ago, I was a certified coach making $3,000 a month and working harder than I ever did at my corporate job. I had the skills. I had the passion. I did not have the business side figured out. It took me 18 months of painful trial and error to build a system that worked. This program is everything I wish someone had handed me on day one. Today my practice is full, my income is consistent, and I work 25 hours a week. I have helped 187 coaches build the same thing. Not by being louder online. By being smarter about how they run their business.",
+        "body_style": {
+          "className": "text-base text-gray-600 leading-relaxed"
+        }
+      },
+      "nodes": []
+    },
+    "results-section": {
+      "type": "TestimonialBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-20",
+        "section_headline": "{{results.headline}}",
+        "section_headline_default": "Real results from real coaches",
+        "section_headline_style": {
+          "className": "font-medium text-[36px] text-gray-900 text-center mb-12"
+        },
+        "testimonials": [
+          {
+            "quote": "{{results.items[0].quote}}",
+            "quote_default": "Before the program, I charged $75 per session and felt guilty asking for it. Six weeks in, I enrolled my first $3,500 client. I cried. The system is not magic. It is just clear.",
+            "author": "{{results.items[0].author}}",
+            "author_default": "Jessica M.",
+            "role": "{{results.items[0].role}}",
+            "role_default": "Life Coach, Denver CO",
+            "metric": "{{results.items[0].metric}}",
+            "metric_default": "Went from $2,400/mo to $11,000/mo in 4 months"
+          },
+          {
+            "quote": "{{results.items[1].quote}}",
+            "quote_default": "I was about to quit coaching and go back to corporate. Sarah's program gave me a real business, not just a hobby. I now have a waitlist for the first time in my career.",
+            "author": "{{results.items[1].author}}",
+            "author_default": "David R.",
+            "role": "{{results.items[1].role}}",
+            "role_default": "Executive Coach, New York NY",
+            "metric": "{{results.items[1].metric}}",
+            "metric_default": "Full practice with 14 active clients"
+          },
+          {
+            "quote": "{{results.items[2].quote}}",
+            "quote_default": "The module on sales conversations changed my relationship with selling forever. I do not feel pushy anymore. I feel like I am helping people make a decision. My close rate went from 10% to 45%.",
+            "author": "{{results.items[2].author}}",
+            "author_default": "Amara K.",
+            "role": "{{results.items[2].role}}",
+            "role_default": "Health Coach, Atlanta GA",
+            "metric": "{{results.items[2].metric}}",
+            "metric_default": "45% enrollment rate on discovery calls"
+          }
+        ],
+        "card_style": {
+          "className": "bg-white rounded-xl p-8 shadow-sm"
+        },
+        "quote_style": {
+          "className": "text-base text-gray-700 leading-relaxed mb-4"
+        },
+        "author_style": {
+          "className": "font-medium text-sm text-gray-900"
+        },
+        "role_style": {
+          "className": "text-sm text-gray-500"
+        },
+        "metric_style": {
+          "className": "text-sm text-blue-600 font-medium mt-2 bg-blue-50 px-3 py-1 rounded-full inline-block"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.2 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "value-stack-section": {
+      "type": "PricingBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 text-center",
+        "headline": "{{pricing.headline}}",
+        "headline_default": "Everything you get when you join",
+        "headline_style": {
+          "className": "font-medium text-[36px] text-gray-900 mb-12"
+        },
+        "value_items": [
+          {
+            "name": "{{pricing.stack[0].name}}",
+            "name_default": "12 weeks of live group coaching calls",
+            "value": "{{pricing.stack[0].value}}",
+            "value_default": "$6,000"
+          },
+          {
+            "name": "{{pricing.stack[1].name}}",
+            "name_default": "Complete Momentum Method course library",
+            "value": "{{pricing.stack[1].value}}",
+            "value_default": "$2,000"
+          },
+          {
+            "name": "{{pricing.stack[2].name}}",
+            "name_default": "Private community access for 12 months",
+            "value": "{{pricing.stack[2].value}}",
+            "value_default": "$1,200"
+          },
+          {
+            "name": "{{pricing.stack[3].name}}",
+            "name_default": "Done-for-you sales scripts and email templates",
+            "value": "{{pricing.stack[3].value}}",
+            "value_default": "$500"
+          },
+          {
+            "name": "{{pricing.stack[4].name}}",
+            "name_default": "Two 1-on-1 strategy calls with Sarah",
+            "value": "{{pricing.stack[4].value}}",
+            "value_default": "$1,000"
+          }
+        ],
+        "total_value": "{{pricing.total_value}}",
+        "total_value_default": "$10,700",
+        "actual_price": "{{pricing.actual_price}}",
+        "actual_price_default": "$2,497",
+        "payment_plan": "{{pricing.payment_plan}}",
+        "payment_plan_default": "Or 3 payments of $897",
+        "cta_text": "{{pricing.cta}}",
+        "cta_text_default": "Apply Now",
+        "value_item_style": {
+          "className": "flex justify-between items-center py-4 border-b border-gray-100 max-w-xl mx-auto"
+        },
+        "value_name_style": {
+          "className": "text-base text-gray-700 text-left"
+        },
+        "value_amount_style": {
+          "className": "text-base text-gray-400 line-through"
+        },
+        "total_style": {
+          "className": "text-lg text-gray-500 line-through mt-6"
+        },
+        "price_style": {
+          "className": "font-medium text-[48px] text-gray-900 mt-2"
+        },
+        "payment_plan_style": {
+          "className": "text-base text-gray-500 mt-2 mb-8"
+        },
+        "cta_style": {
+          "className": "bg-blue-600 text-white font-medium text-lg px-10 py-4 rounded-lg hover:bg-blue-700 transition-colors"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.2 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "guarantee-section": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "bg-green-50 px-6 py-20 text-center max-w-3xl mx-auto",
+        "icon": "shield-check",
+        "headline": "{{guarantee.headline}}",
+        "headline_default": "The \"Do the Work\" Guarantee",
+        "headline_style": {
+          "className": "font-medium text-[36px] text-gray-900 mb-6"
+        },
+        "body": "{{guarantee.body}}",
+        "body_default": "Show up to the calls. Do the exercises. Follow the system for 12 weeks. If you have not added at least $2,000 in monthly revenue by the end of the program, I will refund every penny and coach you 1-on-1 for free until you do. I have never had to honor this guarantee. But it is there because I believe in this system that much.",
+        "body_style": {
+          "className": "text-base text-gray-700 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "faq-section": {
+      "type": "FAQBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 max-w-3xl mx-auto",
+        "headline": "{{faq.headline}}",
+        "headline_default": "Questions you probably have",
+        "headline_style": {
+          "className": "font-medium text-[36px] text-gray-900 text-center mb-12"
+        },
+        "items": [
+          {
+            "question": "{{faq.items[0].q}}",
+            "question_default": "I am brand new to coaching. Is this too advanced for me?",
+            "answer": "{{faq.items[0].a}}",
+            "answer_default": "No. About 30% of our students join within their first year of coaching. The system works whether you have zero clients or twenty. If you have your certification and you are ready to build a real business, you are ready for this."
+          },
+          {
+            "question": "{{faq.items[1].q}}",
+            "question_default": "How much time does this take each week?",
+            "answer": "{{faq.items[1].a}}",
+            "answer_default": "Plan for 5-7 hours per week. That includes the live call (90 minutes), coursework, and implementation. Most of the work is doing things that directly bring you clients, not busy work."
+          },
+          {
+            "question": "{{faq.items[2].q}}",
+            "question_default": "What if I cannot make the live calls?",
+            "answer": "{{faq.items[2].a}}",
+            "answer_default": "Every call is recorded and posted within 2 hours. About 20% of our students watch the replays each week due to time zone differences. You will still have access to the community and can submit questions in advance."
+          },
+          {
+            "question": "{{faq.items[3].q}}",
+            "question_default": "I have tried other programs and they did not work. Why is this different?",
+            "answer": "{{faq.items[3].a}}",
+            "answer_default": "Most programs teach you theory. This one has you building your business in real time, week by week. You leave with actual assets: your offer, your pipeline, your scripts. And if it does not work, the guarantee covers you."
+          },
+          {
+            "question": "{{faq.items[4].q}}",
+            "question_default": "Can I pay in installments?",
+            "answer": "{{faq.items[4].a}}",
+            "answer_default": "Yes. We offer a 3-payment plan. You can also apply for a scholarship if cost is a barrier. We want this to be accessible to coaches who are serious about growing."
+          }
+        ],
+        "item_style": {
+          "className": "border-b border-gray-100 py-6"
+        },
+        "question_style": {
+          "className": "font-medium text-lg text-gray-900 mb-3"
+        },
+        "answer_style": {
+          "className": "text-base text-gray-600 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.2 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    },
+    "final-cta-section": {
+      "type": "CTABlock",
+      "props": {
+        "className": "bg-blue-600 px-6 py-20 text-center",
+        "headline": "{{final_cta.headline}}",
+        "headline_default": "Your clients are out there. Let me help you find them.",
+        "headline_style": {
+          "className": "font-medium text-[40px] text-white mb-4"
+        },
+        "subheadline": "{{final_cta.subheadline}}",
+        "subheadline_default": "Applications close Friday. The next cohort does not start for another 3 months.",
+        "subheadline_style": {
+          "className": "text-base text-blue-100 mb-8 max-w-xl mx-auto"
+        },
+        "cta_text": "{{final_cta.cta}}",
+        "cta_text_default": "Apply Now",
+        "cta_style": {
+          "className": "bg-white text-blue-600 font-medium text-lg px-10 py-4 rounded-lg hover:bg-gray-100 transition-colors"
+        },
+        "reassurance": "{{final_cta.reassurance}}",
+        "reassurance_default": "Full money-back guarantee. 3-payment plan available. No risk.",
+        "reassurance_style": {
+          "className": "text-sm text-blue-200 mt-4"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "{{transformation.headline}}",
+    "description": "{{hero.subheadline}}",
+    "provider": {
+      "@type": "Person",
+      "name": "{{instructor.name}}",
+      "url": "{{instructor.website_url}}"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "{{pricing.actual_price_number}}",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/LimitedAvailability",
+      "url": "{{page.url}}"
+    },
+    "hasCourseInstance": {
+      "@type": "CourseInstance",
+      "courseMode": "Online",
+      "duration": "P12W",
+      "instructor": {
+        "@type": "Person",
+        "name": "{{instructor.name}}"
+      }
+    },
+    "educationalLevel": "Beginner to Intermediate",
+    "about": {
+      "@type": "Thing",
+      "name": "Coaching Business Development"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "{{social_proof.rating}}",
+      "reviewCount": "{{social_proof.review_count}}",
+      "bestRating": "5"
+    },
+    "review": [
+      {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "{{results.items[0].author}}"
+        },
+        "reviewBody": "{{results.items[0].quote}}",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5"
+        }
+      }
+    ]
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud?",
+      "Never use em-dashes. Use periods or colons.",
+      "Flesch Reading Ease must be above 60.",
+      "You-to-We ratio must be above 2.0.",
+      "Pain section items must be specific and relatable. Use second person. Each item should feel like the reader wrote it themselves.",
+      "Agitation body must empathize, not shame. The reader should feel understood, not judged.",
+      "Module outcomes must be tangible deliverables, not vague transformations. 'You walk away with X' format.",
+      "Value stack amounts must be defensible. Do not inflate values beyond what a reasonable person would believe.",
+      "Guarantee text must be specific about conditions. 'Do the work' framing prevents refund abuse while being genuinely reassuring.",
+      "FAQ answers should be conversational and honest. If there is a downside, acknowledge it.",
+      "Testimonial metrics must be realistic. Do not promise overnight results. Include timeframes.",
+      "The instructor bio must mention a real struggle. Perfection is not relatable."
+    ],
+    "image_generation_hints": [
+      "Instructor photo should feel real and approachable. Natural setting preferred over studio.",
+      "If the client provides real testimonial photos, use those. Do not generate fake headshots for testimonials.",
+      "No text overlays on any images."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Game-changer",
+      "Level up",
+      "Synergy",
+      "Deep dive",
+      "Paradigm shift",
+      "Transform your life",
+      "Six-figure",
+      "Boss babe",
+      "Hustle",
+      "Crush it",
+      "Scale to the moon",
+      "10x your results"
+    ]
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "frontmatter": {
+    "template_id": "saas-b2b-case-study-article-001",
+    "name": "SaaS B2B Case Study Article",
+    "niche": "saas-b2b",
+    "tier_range": [3, 5],
+    "page_type": "article",
+    "awareness_level": "Product Aware",
+    "copywriting_framework": "Sugarman Hook",
+    "when_to_use": "Use when the prospect already knows the product and needs proof it works for companies like theirs. Best for bottom-of-funnel nurture sequences, sales enablement, post-demo follow-up emails, and organic search on '[product name] reviews' or '[product name] case study' queries.",
+    "when_not_to_use": "Do not use for audiences that have not heard of the product yet. Do not use as a landing page for cold paid traffic. Avoid if the client does not have real customer data, metrics, or permission to use the customer's name.",
+    "agent_notes": "Replace all {{CASE_STUDY.*}} placeholders with real client data. The Sugarman Hook approach means the opening paragraph must create a 'slippery slope' that pulls the reader into the story. Start with the most surprising result or a vivid scene from before the product was used. Every section must flow naturally into the next. Metric callouts should use the largest honest numbers available. The inline CTA should appear after the Results section, not before. If the client only has one testimonial quote, place it in the Results section."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "article",
+      "props": {
+        "className": "bg-white min-h-screen font-sans text-gray-900"
+      },
+      "nodes": [
+        "nav-bar",
+        "article-header",
+        "hook-section",
+        "company-snapshot",
+        "problem-section",
+        "solution-section",
+        "results-section",
+        "inline-cta",
+        "supporting-quote",
+        "key-takeaways",
+        "related-cta"
+      ]
+    },
+    "nav-bar": {
+      "type": "NavBlock",
+      "props": {
+        "logo_src": "{{CASE_STUDY.logo_url}}",
+        "logo_alt": "{{CASE_STUDY.company_name}} logo",
+        "nav_items": [
+          { "label": "Product", "href": "{{CASE_STUDY.product_page_url}}" },
+          { "label": "Pricing", "href": "{{CASE_STUDY.pricing_url}}" },
+          { "label": "All Case Studies", "href": "{{CASE_STUDY.case_studies_index_url}}" }
+        ],
+        "cta_text": "Start Free Trial",
+        "cta_href": "{{CASE_STUDY.trial_url}}",
+        "className": "sticky top-0 z-50 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between max-w-7xl mx-auto"
+      }
+    },
+    "article-header": {
+      "type": "ArticleHeaderBlock",
+      "props": {
+        "className": "px-6 pt-20 pb-10 max-w-3xl mx-auto",
+        "breadcrumbs": [
+          { "label": "Home", "href": "{{CASE_STUDY.site_url}}" },
+          { "label": "Case Studies", "href": "{{CASE_STUDY.case_studies_index_url}}" },
+          { "label": "{{CASE_STUDY.customer_company}}", "href": null }
+        ],
+        "breadcrumb_className": "text-sm text-gray-500 mb-6 flex gap-2",
+        "category_label": "Case Study",
+        "category_className": "text-sm font-medium text-blue-600 uppercase tracking-wide",
+        "headline": "{{CASE_STUDY.headline}}",
+        "placeholder_headline": "How Relay Commerce cut their reporting time from 6 hours to 45 minutes every week.",
+        "headline_className": "mt-3 font-medium text-[48px] leading-tight text-gray-900 tracking-tight",
+        "meta_line": "{{CASE_STUDY.customer_company}} | {{CASE_STUDY.customer_industry}} | {{CASE_STUDY.customer_size}}",
+        "placeholder_meta_line": "Relay Commerce | B2B E-commerce | 85 employees",
+        "meta_className": "mt-4 text-base text-gray-500",
+        "published_date": "{{CASE_STUDY.published_date}}",
+        "read_time": "{{CASE_STUDY.read_time}}",
+        "date_className": "mt-2 text-sm text-gray-400",
+        "animation": null
+      }
+    },
+    "hook-section": {
+      "type": "ProseBlock",
+      "props": {
+        "className": "px-6 max-w-3xl mx-auto",
+        "content": "{{CASE_STUDY.hook_paragraph}}",
+        "placeholder_content": "Every Friday at 4 PM, Jordan Park closed her laptop and started the same ritual. She opened three spreadsheets, pulled numbers from two dashboards, copied them into a slide deck, and emailed it to her CEO. The whole process took about six hours spread across the week. She had been doing this for two years. Then one Tuesday morning, she finished the entire report during her first cup of coffee. Here is what changed.",
+        "content_className": "text-lg text-gray-700 leading-relaxed",
+        "dropcap": true,
+        "dropcap_className": "text-[64px] font-medium text-gray-900 float-left mr-3 mt-1 leading-none"
+      }
+    },
+    "company-snapshot": {
+      "type": "MetricBarBlock",
+      "props": {
+        "className": "px-6 py-10 my-10 max-w-3xl mx-auto bg-gray-50 rounded-2xl border border-gray-100",
+        "section_label": "Company snapshot",
+        "section_label_className": "text-xs font-medium text-gray-500 uppercase tracking-wide mb-6 text-center",
+        "metrics": [
+          {
+            "label": "Industry",
+            "value": "{{CASE_STUDY.customer_industry}}",
+            "placeholder_value": "B2B E-commerce"
+          },
+          {
+            "label": "Team size",
+            "value": "{{CASE_STUDY.customer_size}}",
+            "placeholder_value": "85 employees"
+          },
+          {
+            "label": "Location",
+            "value": "{{CASE_STUDY.customer_location}}",
+            "placeholder_value": "Austin, TX"
+          },
+          {
+            "label": "Using since",
+            "value": "{{CASE_STUDY.customer_since}}",
+            "placeholder_value": "March 2025"
+          }
+        ],
+        "layout": "four-column",
+        "metric_className": "text-center",
+        "metric_value_className": "font-medium text-base text-gray-900",
+        "metric_label_className": "text-sm text-gray-500 mt-1",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 12 },
+          "transition": { "duration": 0.35, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-40px" }
+        }
+      }
+    },
+    "problem-section": {
+      "type": "ArticleSectionBlock",
+      "props": {
+        "className": "px-6 max-w-3xl mx-auto mt-6",
+        "section_label": "The Problem",
+        "section_label_className": "text-xs font-medium text-red-500 uppercase tracking-wide mb-3",
+        "headline": "{{CASE_STUDY.problem_headline}}",
+        "placeholder_headline": "Their team spent more time building reports than reading them.",
+        "headline_className": "font-medium text-[28px] text-gray-900 mb-4",
+        "paragraphs": [
+          {
+            "content": "{{CASE_STUDY.problem_paragraph_1}}",
+            "placeholder_content": "Relay Commerce had 12 people across sales, marketing, and ops. Each team used a different tool to track performance. Sales lived in their CRM. Marketing used a separate analytics platform. Operations ran everything through spreadsheets."
+          },
+          {
+            "content": "{{CASE_STUDY.problem_paragraph_2}}",
+            "placeholder_content": "Getting a single view of the business meant pulling data from five different sources, cleaning it, and pasting it into a shared deck. The process took 6 hours every week. And by the time the report was done, the data was already two days old."
+          },
+          {
+            "content": "{{CASE_STUDY.problem_paragraph_3}}",
+            "placeholder_content": "Jordan, their Head of Operations, tried fixing this twice. She bought a BI tool that cost $2,400 a month. It took three weeks to set up and nobody used it because it required SQL. She cancelled after 60 days."
+          }
+        ],
+        "paragraph_className": "text-base text-gray-700 leading-relaxed mb-4",
+        "pull_quote": "{{CASE_STUDY.problem_quote}}",
+        "placeholder_pull_quote": "I spent more time making the report look good than actually using the numbers to make decisions.",
+        "pull_quote_author": "{{CASE_STUDY.problem_quote_author}}",
+        "placeholder_pull_quote_author": "Jordan Park, Head of Operations",
+        "pull_quote_className": "my-8 pl-6 border-l-4 border-blue-200",
+        "pull_quote_text_className": "text-lg text-gray-800 italic leading-relaxed",
+        "pull_quote_author_className": "mt-3 text-sm text-gray-500",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-80px" }
+        }
+      }
+    },
+    "solution-section": {
+      "type": "ArticleSectionBlock",
+      "props": {
+        "className": "px-6 max-w-3xl mx-auto mt-12",
+        "section_label": "The Solution",
+        "section_label_className": "text-xs font-medium text-blue-600 uppercase tracking-wide mb-3",
+        "headline": "{{CASE_STUDY.solution_headline}}",
+        "placeholder_headline": "One tool that connects everything and answers questions in plain English.",
+        "headline_className": "font-medium text-[28px] text-gray-900 mb-4",
+        "paragraphs": [
+          {
+            "content": "{{CASE_STUDY.solution_paragraph_1}}",
+            "placeholder_content": "Jordan signed up for a free trial on a Tuesday. By Wednesday afternoon, she had connected their CRM, ad platform, and accounting tool. No code. No help from engineering. She typed 'show me revenue by channel this quarter' and got a chart in 8 seconds."
+          },
+          {
+            "content": "{{CASE_STUDY.solution_paragraph_2}}",
+            "placeholder_content": "The weekly reporting process changed immediately. Instead of pulling data manually, Jordan set up three automated reports that updated every morning. She shared them with the CEO, sales lead, and marketing manager. Each person could ask follow-up questions in their own words."
+          },
+          {
+            "content": "{{CASE_STUDY.solution_paragraph_3}}",
+            "placeholder_content": "The sales team started using it too. Before client calls, reps would type 'show me this account's order history and last support ticket' and get a one-page summary. No more digging through three tools."
+          }
+        ],
+        "paragraph_className": "text-base text-gray-700 leading-relaxed mb-4",
+        "feature_callouts": [
+          {
+            "icon": "zap",
+            "title": "Connected 3 data sources in one afternoon",
+            "className": "flex items-start gap-3 py-3"
+          },
+          {
+            "icon": "message-circle",
+            "title": "Team asks questions in plain English, gets charts instantly",
+            "className": "flex items-start gap-3 py-3"
+          },
+          {
+            "icon": "refresh-cw",
+            "title": "Automated reports refresh every morning at 7 AM",
+            "className": "flex items-start gap-3 py-3"
+          }
+        ],
+        "feature_callout_container_className": "my-8 bg-blue-50 rounded-xl p-6 border border-blue-100",
+        "feature_callout_title_className": "text-base font-medium text-gray-900",
+        "feature_callout_icon_className": "text-blue-600 mt-0.5",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-80px" }
+        }
+      }
+    },
+    "results-section": {
+      "type": "ArticleSectionBlock",
+      "props": {
+        "className": "px-6 max-w-3xl mx-auto mt-12",
+        "section_label": "The Results",
+        "section_label_className": "text-xs font-medium text-green-600 uppercase tracking-wide mb-3",
+        "headline": "{{CASE_STUDY.results_headline}}",
+        "placeholder_headline": "45 minutes instead of 6 hours. Every single week.",
+        "headline_className": "font-medium text-[28px] text-gray-900 mb-4",
+        "paragraphs": [
+          {
+            "content": "{{CASE_STUDY.results_paragraph_1}}",
+            "placeholder_content": "After 90 days, the numbers spoke for themselves. The weekly reporting process that used to take 6 hours now takes 45 minutes. Most of that time is Jordan reviewing the automated reports and adding two or three sentences of commentary."
+          },
+          {
+            "content": "{{CASE_STUDY.results_paragraph_2}}",
+            "placeholder_content": "But the biggest surprise was adoption. Within three weeks, 9 out of 12 team members were using the tool daily. That is a 75% adoption rate without a single training session. People just started typing questions and getting answers."
+          }
+        ],
+        "paragraph_className": "text-base text-gray-700 leading-relaxed mb-4",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-80px" }
+        }
+      }
+    },
+    "results-metrics": {
+      "parent": "results-section",
+      "type": "MetricCalloutBlock",
+      "props": {
+        "className": "my-10 grid grid-cols-1 md:grid-cols-3 gap-6",
+        "metrics": [
+          {
+            "value": "{{CASE_STUDY.metric_1_value}}",
+            "placeholder_value": "87%",
+            "label": "{{CASE_STUDY.metric_1_label}}",
+            "placeholder_label": "reduction in reporting time",
+            "context": "{{CASE_STUDY.metric_1_context}}",
+            "placeholder_context": "From 6 hours to 45 minutes per week"
+          },
+          {
+            "value": "{{CASE_STUDY.metric_2_value}}",
+            "placeholder_value": "75%",
+            "label": "{{CASE_STUDY.metric_2_label}}",
+            "placeholder_label": "team adoption without training",
+            "context": "{{CASE_STUDY.metric_2_context}}",
+            "placeholder_context": "9 out of 12 team members use it daily"
+          },
+          {
+            "value": "{{CASE_STUDY.metric_3_value}}",
+            "placeholder_value": "$1,800",
+            "label": "{{CASE_STUDY.metric_3_label}}",
+            "placeholder_label": "saved per month on tool costs",
+            "context": "{{CASE_STUDY.metric_3_context}}",
+            "placeholder_context": "Replaced two separate subscriptions"
+          }
+        ],
+        "card_className": "bg-white border border-gray-200 rounded-xl p-6 text-center",
+        "value_className": "font-medium text-[40px] text-green-600",
+        "label_className": "font-medium text-base text-gray-900 mt-2",
+        "context_className": "text-sm text-gray-500 mt-1",
+        "animation": {
+          "whileInView": { "opacity": 1, "scale": 1 },
+          "initial": { "opacity": 0, "scale": 0.95 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "staggerChildren": 0.1 },
+          "viewport": { "once": true, "margin": "-60px" }
+        }
+      }
+    },
+    "inline-cta": {
+      "type": "InlineCTABlock",
+      "props": {
+        "className": "px-6 my-12 max-w-3xl mx-auto",
+        "card_className": "bg-blue-600 rounded-2xl p-10 text-center",
+        "headline": "Want results like these for your team?",
+        "headline_className": "font-medium text-[24px] text-white",
+        "subheadline": "Start a free 14-day trial. Connect your data in 5 minutes. No credit card needed.",
+        "subheadline_className": "mt-3 text-base text-blue-100",
+        "cta_text": "Start Your Free Trial",
+        "cta_href": "{{CASE_STUDY.trial_url}}",
+        "cta_className": "mt-6 inline-block bg-white text-blue-600 text-base font-medium px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors",
+        "secondary_text": "or book a demo with our team",
+        "secondary_href": "{{CASE_STUDY.demo_url}}",
+        "secondary_className": "mt-3 block text-sm text-blue-200 hover:text-white underline",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-60px" }
+        }
+      }
+    },
+    "supporting-quote": {
+      "type": "TestimonialBlock",
+      "props": {
+        "className": "px-6 py-10 max-w-3xl mx-auto",
+        "layout": "inline-quote",
+        "testimonials": [
+          {
+            "quote": "{{CASE_STUDY.closing_quote}}",
+            "placeholder_quote": "The thing that surprised me most is that nobody needed training. People just started using it on their own. I have never seen that happen with a B2B tool before.",
+            "author_name": "{{CASE_STUDY.closing_quote_author}}",
+            "author_title": "{{CASE_STUDY.closing_quote_title}}",
+            "author_company": "{{CASE_STUDY.customer_company}}",
+            "author_photo": "{{CASE_STUDY.closing_quote_photo}}",
+            "placeholder_author_name": "Jordan Park",
+            "placeholder_author_title": "Head of Operations",
+            "placeholder_author_company": "Relay Commerce"
+          }
+        ],
+        "card_className": "border-l-4 border-green-400 pl-6 py-2",
+        "quote_className": "text-lg text-gray-700 italic leading-relaxed",
+        "author_className": "mt-4 flex items-center gap-3",
+        "author_photo_className": "w-10 h-10 rounded-full object-cover",
+        "author_name_className": "font-medium text-base text-gray-900",
+        "author_title_className": "text-sm text-gray-500",
+        "animation": {
+          "whileInView": { "opacity": 1, "x": 0 },
+          "initial": { "opacity": 0, "x": -12 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-60px" }
+        }
+      }
+    },
+    "key-takeaways": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "px-6 py-10 max-w-3xl mx-auto",
+        "section_headline": "Key takeaways",
+        "section_headline_className": "font-medium text-[24px] text-gray-900 mb-6",
+        "layout": "numbered-list",
+        "items": [
+          {
+            "number": "1",
+            "content": "{{CASE_STUDY.takeaway_1}}",
+            "placeholder_content": "Setup does not have to take weeks. Relay Commerce connected three data sources in one afternoon with no engineering help."
+          },
+          {
+            "number": "2",
+            "content": "{{CASE_STUDY.takeaway_2}}",
+            "placeholder_content": "If the tool is easy enough, people use it without training. 75% of their team adopted it in the first three weeks."
+          },
+          {
+            "number": "3",
+            "content": "{{CASE_STUDY.takeaway_3}}",
+            "placeholder_content": "Time saved on reporting goes directly back to the work that matters. Jordan now spends those 5 extra hours each week on strategy, not spreadsheets."
+          }
+        ],
+        "number_className": "flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 text-blue-600 font-medium text-sm flex items-center justify-center",
+        "content_className": "text-base text-gray-700 leading-relaxed",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 12 },
+          "transition": { "duration": 0.35, "ease": "easeOut", "staggerChildren": 0.08 },
+          "viewport": { "once": true, "margin": "-60px" }
+        }
+      }
+    },
+    "related-cta": {
+      "type": "CTABlock",
+      "props": {
+        "className": "px-6 py-16 max-w-3xl mx-auto border-t border-gray-100 text-center",
+        "headline": "Your team could be next.",
+        "headline_className": "font-medium text-[28px] text-gray-900",
+        "subheadline": "See how it works with your data. Free for 14 days.",
+        "subheadline_className": "mt-3 text-base text-gray-600",
+        "cta_text": "Start Free Trial",
+        "cta_href": "{{CASE_STUDY.trial_url}}",
+        "cta_className": "mt-6 inline-block bg-blue-600 text-white text-base font-medium px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors",
+        "secondary_cta_text": "Read more case studies",
+        "secondary_cta_href": "{{CASE_STUDY.case_studies_index_url}}",
+        "secondary_cta_className": "mt-3 block text-blue-600 text-sm font-medium hover:underline",
+        "risk_reversal": "No credit card. No contracts. Cancel anytime.",
+        "risk_reversal_className": "mt-4 text-sm text-gray-500",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-60px" }
+        }
+      }
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "{{CASE_STUDY.headline}}",
+    "description": "{{CASE_STUDY.meta_description}}",
+    "url": "{{CASE_STUDY.page_url}}",
+    "datePublished": "{{CASE_STUDY.published_date}}",
+    "dateModified": "{{CASE_STUDY.modified_date}}",
+    "author": {
+      "@type": "Organization",
+      "name": "{{CASE_STUDY.company_name}}",
+      "url": "{{CASE_STUDY.site_url}}"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "{{CASE_STUDY.company_name}}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{CASE_STUDY.logo_url}}"
+      }
+    },
+    "image": "{{CASE_STUDY.og_image_url}}",
+    "articleSection": "Case Studies",
+    "wordCount": "{{CASE_STUDY.word_count}}",
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "{{CASE_STUDY.product_name}}",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web"
+    },
+    "mentions": {
+      "@type": "Organization",
+      "name": "{{CASE_STUDY.customer_company}}",
+      "numberOfEmployees": {
+        "@type": "QuantitativeValue",
+        "value": "{{CASE_STUDY.customer_employee_count}}"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "{{CASE_STUDY.customer_location}}"
+      }
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "{{CASE_STUDY.company_name}}",
+      "url": "{{CASE_STUDY.site_url}}"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{CASE_STUDY.site_url}}"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Case Studies",
+          "item": "{{CASE_STUDY.case_studies_index_url}}"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "{{CASE_STUDY.customer_company}}",
+          "item": "{{CASE_STUDY.page_url}}"
+        }
+      ]
+    }
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud?",
+      "The headline must include the customer name and the single most impressive metric. Format: 'How [Company] [achieved specific result].'",
+      "Never use em-dashes. Use periods or colons instead.",
+      "Flesch Reading Ease must be above 60 for all body copy.",
+      "You-to-We ratio must be above 2.0 across all CTA copy.",
+      "The hook paragraph must open with a vivid scene or surprising number. No background exposition.",
+      "Each metric callout must include a 'from X to Y' context line to make the improvement concrete.",
+      "Problem section paragraphs must describe what the customer actually did before, not abstract pain points.",
+      "Solution section must mention specific features by name and describe what happened, not what the product 'can' do.",
+      "Results section must lead with the strongest metric and include a time frame (e.g., 'after 90 days').",
+      "Pull quotes must sound like a real person talking. Read them out loud. If they sound like a press release, rewrite them.",
+      "Key takeaways must be actionable observations, not product pitches."
+    ],
+    "image_generation_hints": [
+      "Route the OG image to Grok Imagine via generate_media_avif: a clean, minimal illustration showing a before/after transformation relevant to the customer's industry.",
+      "Do not generate photos of fake people for author photos. Use real photos provided by the client.",
+      "If the client provides product screenshots, crop them to show only the relevant UI area, no full-page screenshots."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Revolutionize",
+      "Supercharge",
+      "Game-changer",
+      "Best-in-class",
+      "Synergy",
+      "Leverage",
+      "Holistic",
+      "We are proud to announce",
+      "We are thrilled",
+      "Excited to share",
+      "At [Company], we believe",
+      "In today's fast-paced world"
+    ]
+  }
+}

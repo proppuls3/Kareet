@@ -1,0 +1,694 @@
+{
+  "frontmatter": {
+    "template_id": "agency-client-results-deck-v1",
+    "name": "Agency Client Results Deck",
+    "niche": "agency",
+    "tier_range": [3, 5],
+    "page_type": "landing",
+    "awareness_level": "Product Aware",
+    "copywriting_framework": "New Opportunity",
+    "when_to_use": "Use when targeting Product Aware prospects who already know the agency exists and need final proof before signing. This is a results-first page designed to close deals. Best used as a link in proposals, follow-up emails, or sales conversations. Works for any agency that can show measurable client results: revenue growth, conversion lifts, traffic increases, cost reductions.",
+    "when_not_to_use": "Do not use for cold traffic or Problem Aware audiences who do not yet know they need an agency. Do not use if the agency cannot back up claims with real numbers. Do not use as a homepage. Use the portfolio-showcase template if the goal is to show creative work rather than ROI data.",
+    "agent_notes": "The New Opportunity framework positions the agency's approach as a fundamentally different way to solve the client's problem. Do not compare to competitors. Instead, frame the agency's method as a new category. Lead with the single biggest result, then stack proof with metrics, before/after visuals, and direct client quotes. Every number must be real and verifiable. The retainer CTA should feel like the obvious next step, not a hard sell. This page works best when it is short and dense with proof."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans antialiased"
+      },
+      "nodes": [
+        "hero-section",
+        "headline-metrics-bar",
+        "new-opportunity-section",
+        "results-dashboard",
+        "before-after-section",
+        "revenue-growth-section",
+        "client-spotlight-1",
+        "client-spotlight-2",
+        "method-section",
+        "testimonials-section",
+        "retainer-cta-section"
+      ]
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 lg:py-32 max-w-7xl mx-auto",
+        "headline": "{{AGENCY.headline}}",
+        "subheadline": "{{AGENCY.subheadline}}",
+        "cta_text": "{{AGENCY.hero_cta}}",
+        "cta_href": "#results",
+        "layout": "text-center",
+        "headline_placeholder": "Our clients made $12M in new revenue last year. Here is how.",
+        "subheadline_placeholder": "Real numbers from real projects. No vanity metrics. Just the results that matter to your bottom line.",
+        "cta_placeholder": "See the results",
+        "typography": {
+          "headline": "font-medium text-[56px] leading-tight text-gray-900 tracking-tight max-w-4xl mx-auto",
+          "subheadline": "text-lg text-gray-600 mt-6 max-w-2xl mx-auto leading-relaxed",
+          "cta": "inline-block mt-8 px-8 py-4 bg-gray-900 text-white text-base font-medium rounded-lg hover:bg-gray-800 transition-colors"
+        },
+        "animation": "none"
+      },
+      "nodes": []
+    },
+    "headline-metrics-bar": {
+      "type": "MetricsBarBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-16 border-t border-b border-gray-100 max-w-7xl mx-auto",
+        "layout": "grid grid-cols-2 md:grid-cols-4 gap-12 text-center",
+        "metrics": [
+          {
+            "value": "{{AGENCY.hero_metric_1_value}}",
+            "label": "{{AGENCY.hero_metric_1_label}}",
+            "value_placeholder": "$12M+",
+            "label_placeholder": "Revenue generated for clients"
+          },
+          {
+            "value": "{{AGENCY.hero_metric_2_value}}",
+            "label": "{{AGENCY.hero_metric_2_label}}",
+            "value_placeholder": "3.4x",
+            "label_placeholder": "Average return on investment"
+          },
+          {
+            "value": "{{AGENCY.hero_metric_3_value}}",
+            "label": "{{AGENCY.hero_metric_3_label}}",
+            "value_placeholder": "89%",
+            "label_placeholder": "Of clients renew their retainer"
+          },
+          {
+            "value": "{{AGENCY.hero_metric_4_value}}",
+            "label": "{{AGENCY.hero_metric_4_label}}",
+            "value_placeholder": "28 days",
+            "label_placeholder": "Average time to first result"
+          }
+        ],
+        "typography": {
+          "value": "font-medium text-[48px] text-gray-900 tracking-tight",
+          "label": "text-sm text-gray-500 mt-2 max-w-[180px] mx-auto"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 12 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.3 }
+        }
+      },
+      "nodes": []
+    },
+    "new-opportunity-section": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 max-w-4xl mx-auto",
+        "heading": "{{AGENCY.opportunity_heading}}",
+        "body": "{{AGENCY.opportunity_body}}",
+        "heading_placeholder": "Most agencies sell you hours. We sell you outcomes.",
+        "body_placeholder": "The old model is broken. You hire an agency, they bill by the hour, and nobody tracks whether the work actually moved your numbers. We do it differently. Every project starts with a target metric. Every deliverable is tied to that metric. If the work is not moving the number, we change the work. That is it. No mystery. No busywork. Just results you can point to in your next board meeting.",
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight leading-tight",
+          "body": "text-lg text-gray-600 mt-8 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.5, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.2 }
+        }
+      },
+      "nodes": []
+    },
+    "results-dashboard": {
+      "type": "DashboardBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 bg-gray-50",
+        "inner_className": "max-w-7xl mx-auto",
+        "heading": "The numbers across all clients",
+        "subheading": "Aggregate results from the last 12 months.",
+        "layout": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16",
+        "cards": [
+          {
+            "metric_value": "{{AGENCY.dash_1_value}}",
+            "metric_label": "{{AGENCY.dash_1_label}}",
+            "metric_context": "{{AGENCY.dash_1_context}}",
+            "chart_type": "bar",
+            "value_placeholder": "+187%",
+            "label_placeholder": "Average increase in qualified leads",
+            "context_placeholder": "Across 14 B2B SaaS clients"
+          },
+          {
+            "metric_value": "{{AGENCY.dash_2_value}}",
+            "metric_label": "{{AGENCY.dash_2_label}}",
+            "metric_context": "{{AGENCY.dash_2_context}}",
+            "chart_type": "line",
+            "value_placeholder": "4.1%",
+            "label_placeholder": "Average landing page conversion rate",
+            "context_placeholder": "Industry average is 2.3%"
+          },
+          {
+            "metric_value": "{{AGENCY.dash_3_value}}",
+            "metric_label": "{{AGENCY.dash_3_label}}",
+            "metric_context": "{{AGENCY.dash_3_context}}",
+            "chart_type": "bar",
+            "value_placeholder": "-38%",
+            "label_placeholder": "Average reduction in cost per acquisition",
+            "context_placeholder": "Within the first 90 days"
+          },
+          {
+            "metric_value": "{{AGENCY.dash_4_value}}",
+            "metric_label": "{{AGENCY.dash_4_label}}",
+            "metric_context": "{{AGENCY.dash_4_context}}",
+            "chart_type": "donut",
+            "value_placeholder": "2.8x",
+            "label_placeholder": "Average increase in organic traffic",
+            "context_placeholder": "Over a 6-month engagement"
+          },
+          {
+            "metric_value": "{{AGENCY.dash_5_value}}",
+            "metric_label": "{{AGENCY.dash_5_label}}",
+            "metric_context": "{{AGENCY.dash_5_context}}",
+            "chart_type": "line",
+            "value_placeholder": "+62%",
+            "label_placeholder": "Average lift in email click-through rate",
+            "context_placeholder": "After messaging overhaul"
+          },
+          {
+            "metric_value": "{{AGENCY.dash_6_value}}",
+            "metric_label": "{{AGENCY.dash_6_label}}",
+            "metric_context": "{{AGENCY.dash_6_context}}",
+            "chart_type": "bar",
+            "value_placeholder": "22 days",
+            "label_placeholder": "Average reduction in sales cycle length",
+            "context_placeholder": "From website and collateral redesign"
+          }
+        ],
+        "card_style": "bg-white rounded-xl p-8 border border-gray-100",
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight text-center",
+          "subheading": "text-lg text-gray-500 mt-4 text-center",
+          "metric_value": "font-medium text-[36px] text-gray-900 tracking-tight",
+          "metric_label": "text-base text-gray-600 mt-2",
+          "metric_context": "text-sm text-gray-400 mt-1"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "staggerChildren": 0.06 },
+          "viewport": { "once": true, "amount": 0.1 }
+        }
+      },
+      "nodes": []
+    },
+    "before-after-section": {
+      "type": "BeforeAfterBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 max-w-7xl mx-auto",
+        "heading": "Before and after",
+        "subheading": "What the work actually looked like.",
+        "comparisons": [
+          {
+            "client_name": "{{AGENCY.ba_1_client}}",
+            "before_image": "{{AGENCY.ba_1_before_image}}",
+            "after_image": "{{AGENCY.ba_1_after_image}}",
+            "before_label": "Before",
+            "after_label": "After",
+            "result_text": "{{AGENCY.ba_1_result}}",
+            "client_placeholder": "Meridian SaaS",
+            "result_placeholder": "Conversion rate went from 1.2% to 4.2%. Demo requests doubled in the first month."
+          },
+          {
+            "client_name": "{{AGENCY.ba_2_client}}",
+            "before_image": "{{AGENCY.ba_2_before_image}}",
+            "after_image": "{{AGENCY.ba_2_after_image}}",
+            "before_label": "Before",
+            "after_label": "After",
+            "result_text": "{{AGENCY.ba_2_result}}",
+            "client_placeholder": "Coastline E-commerce",
+            "result_placeholder": "Revenue per session increased 3.2x. Bounce rate dropped from 68% to 31%."
+          }
+        ],
+        "layout": "space-y-20 mt-16",
+        "comparison_layout": "grid grid-cols-1 md:grid-cols-2 gap-8",
+        "image_style": "w-full rounded-xl border border-gray-200 shadow-sm",
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight text-center",
+          "subheading": "text-lg text-gray-500 mt-4 text-center",
+          "client_name": "font-medium text-xl text-gray-900 mb-6",
+          "label": "text-sm font-medium text-gray-400 uppercase tracking-widest mb-3",
+          "result_text": "text-base text-gray-600 mt-6 leading-relaxed bg-gray-50 rounded-lg p-6"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "transition": { "duration": 0.5, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.15 }
+        }
+      },
+      "nodes": []
+    },
+    "revenue-growth-section": {
+      "type": "ChartBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 bg-gray-50",
+        "inner_className": "max-w-5xl mx-auto",
+        "heading": "Revenue impact over time",
+        "subheading": "Aggregate monthly revenue growth across active client engagements.",
+        "chart_config": {
+          "type": "area",
+          "x_axis": "Month",
+          "y_axis": "Revenue ($)",
+          "data_source": "{{AGENCY.revenue_chart_data}}",
+          "placeholder_data": [
+            { "month": "Jan", "value": 180000 },
+            { "month": "Feb", "value": 210000 },
+            { "month": "Mar", "value": 265000 },
+            { "month": "Apr", "value": 310000 },
+            { "month": "May", "value": 385000 },
+            { "month": "Jun", "value": 420000 },
+            { "month": "Jul", "value": 490000 },
+            { "month": "Aug", "value": 545000 },
+            { "month": "Sep", "value": 610000 },
+            { "month": "Oct", "value": 680000 },
+            { "month": "Nov", "value": 740000 },
+            { "month": "Dec", "value": 820000 }
+          ],
+          "line_color": "#111827",
+          "fill_color": "rgba(17, 24, 39, 0.05)",
+          "grid_color": "#f3f4f6"
+        },
+        "chart_style": "w-full h-[400px] mt-12",
+        "callout": {
+          "value": "{{AGENCY.revenue_callout_value}}",
+          "label": "{{AGENCY.revenue_callout_label}}",
+          "value_placeholder": "4.6x",
+          "label_placeholder": "Total revenue growth from January to December"
+        },
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight text-center",
+          "subheading": "text-lg text-gray-500 mt-4 text-center max-w-2xl mx-auto",
+          "callout_value": "font-medium text-[48px] text-gray-900 tracking-tight",
+          "callout_label": "text-base text-gray-500 mt-2"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.5, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.2 }
+        }
+      },
+      "nodes": []
+    },
+    "client-spotlight-1": {
+      "type": "SpotlightBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 max-w-7xl mx-auto",
+        "layout": "grid grid-cols-1 lg:grid-cols-2 gap-16 items-center",
+        "client_name": "{{AGENCY.spotlight_1_client}}",
+        "industry": "{{AGENCY.spotlight_1_industry}}",
+        "challenge": "{{AGENCY.spotlight_1_challenge}}",
+        "what_we_did": "{{AGENCY.spotlight_1_work}}",
+        "results": "{{AGENCY.spotlight_1_results}}",
+        "key_metric": "{{AGENCY.spotlight_1_key_metric}}",
+        "key_metric_label": "{{AGENCY.spotlight_1_key_metric_label}}",
+        "image": "{{AGENCY.spotlight_1_image}}",
+        "quote": "{{AGENCY.spotlight_1_quote}}",
+        "quote_author": "{{AGENCY.spotlight_1_quote_author}}",
+        "client_placeholder": "Meridian",
+        "industry_placeholder": "B2B SaaS",
+        "challenge_placeholder": "Meridian had a strong product but their marketing site was not converting. They were spending $40K a month on ads and getting a 1.2% conversion rate.",
+        "work_placeholder": "We rebuilt their entire web presence around three clear use cases. New messaging. New design. New signup flow. Then we optimized their ad landing pages to match.",
+        "results_placeholder": [
+          "Conversion rate: 1.2% to 4.2%",
+          "Cost per demo: $340 to $95",
+          "Sales cycle: 45 days to 28 days",
+          "Pipeline value: +140% in 4 months"
+        ],
+        "key_metric_placeholder": "+140%",
+        "key_metric_label_placeholder": "Pipeline growth in 4 months",
+        "quote_placeholder": "They did not just make our site look better. They made it work. Our sales team noticed the difference in the first week.",
+        "quote_author_placeholder": "Sarah Chen, VP Marketing",
+        "typography": {
+          "client_name": "font-medium text-sm text-gray-400 uppercase tracking-widest",
+          "industry": "text-sm text-gray-400",
+          "section_label": "text-sm font-medium text-gray-400 uppercase tracking-widest mt-8 mb-2",
+          "body": "text-base text-gray-600 leading-relaxed",
+          "result_item": "text-base text-gray-900 font-medium py-2 border-b border-gray-100",
+          "key_metric_value": "font-medium text-[64px] text-gray-900 tracking-tight",
+          "key_metric_label": "text-base text-gray-500 mt-2",
+          "quote": "text-lg text-gray-600 italic leading-relaxed mt-8 border-l-2 border-gray-200 pl-6",
+          "quote_author": "text-sm font-medium text-gray-900 mt-4 pl-6"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "transition": { "duration": 0.5, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.15 }
+        }
+      },
+      "nodes": []
+    },
+    "client-spotlight-2": {
+      "type": "SpotlightBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 bg-gray-50",
+        "layout": "grid grid-cols-1 lg:grid-cols-2 gap-16 items-center",
+        "image_position": "left",
+        "client_name": "{{AGENCY.spotlight_2_client}}",
+        "industry": "{{AGENCY.spotlight_2_industry}}",
+        "challenge": "{{AGENCY.spotlight_2_challenge}}",
+        "what_we_did": "{{AGENCY.spotlight_2_work}}",
+        "results": "{{AGENCY.spotlight_2_results}}",
+        "key_metric": "{{AGENCY.spotlight_2_key_metric}}",
+        "key_metric_label": "{{AGENCY.spotlight_2_key_metric_label}}",
+        "image": "{{AGENCY.spotlight_2_image}}",
+        "quote": "{{AGENCY.spotlight_2_quote}}",
+        "quote_author": "{{AGENCY.spotlight_2_quote_author}}",
+        "client_placeholder": "Coastline",
+        "industry_placeholder": "E-commerce (DTC)",
+        "challenge_placeholder": "Coastline was doing $80K a month in revenue but their site had a 68% bounce rate and a 0.9% conversion rate. Mobile was even worse.",
+        "work_placeholder": "We redesigned the entire shopping experience from product pages to checkout. New photography. Clearer size guides. Faster load times. Then we rebuilt their email flows to recover abandoned carts.",
+        "results_placeholder": [
+          "Revenue per session: +3.2x",
+          "Bounce rate: 68% to 31%",
+          "Mobile conversion: 0.4% to 2.1%",
+          "Email revenue: +$22K/month from flows"
+        ],
+        "key_metric_placeholder": "3.2x",
+        "key_metric_label_placeholder": "Revenue per session increase",
+        "quote_placeholder": "We tried two other agencies before. This team is the first one that actually moved the revenue number. Not just the traffic number.",
+        "quote_author_placeholder": "Marcus Webb, Founder",
+        "typography": {
+          "client_name": "font-medium text-sm text-gray-400 uppercase tracking-widest",
+          "industry": "text-sm text-gray-400",
+          "section_label": "text-sm font-medium text-gray-400 uppercase tracking-widest mt-8 mb-2",
+          "body": "text-base text-gray-600 leading-relaxed",
+          "result_item": "text-base text-gray-900 font-medium py-2 border-b border-gray-100",
+          "key_metric_value": "font-medium text-[64px] text-gray-900 tracking-tight",
+          "key_metric_label": "text-base text-gray-500 mt-2",
+          "quote": "text-lg text-gray-600 italic leading-relaxed mt-8 border-l-2 border-gray-200 pl-6",
+          "quote_author": "text-sm font-medium text-gray-900 mt-4 pl-6"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "transition": { "duration": 0.5, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.15 }
+        }
+      },
+      "nodes": []
+    },
+    "method-section": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 max-w-4xl mx-auto",
+        "heading": "{{AGENCY.method_heading}}",
+        "body": "{{AGENCY.method_body}}",
+        "steps": "{{AGENCY.method_steps}}",
+        "heading_placeholder": "Why this works (when other agencies did not)",
+        "body_placeholder": "Most agencies start with design. We start with your numbers. Before we open Figma, we dig into your analytics, your funnel, and your sales data. We find the bottleneck. Then we build the thing that fixes it.",
+        "steps_placeholder": [
+          {
+            "title": "Find the bottleneck",
+            "description": "We audit your funnel and find the single biggest drop-off point. That is where we start."
+          },
+          {
+            "title": "Build the fix",
+            "description": "We design and develop the solution. You see progress weekly. Nothing ships without your approval."
+          },
+          {
+            "title": "Measure and iterate",
+            "description": "We launch, track the numbers, and keep improving. The first version is rarely the best version."
+          }
+        ],
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight leading-tight",
+          "body": "text-lg text-gray-600 mt-8 leading-relaxed",
+          "step_number": "text-sm font-medium text-emerald-600",
+          "step_title": "font-medium text-lg text-gray-900 mt-1",
+          "step_description": "text-base text-gray-600 mt-2 leading-relaxed"
+        },
+        "steps_layout": "grid grid-cols-1 md:grid-cols-3 gap-12 mt-16",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.2 }
+        }
+      },
+      "nodes": []
+    },
+    "testimonials-section": {
+      "type": "TestimonialsBlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 bg-gray-50",
+        "inner_className": "max-w-7xl mx-auto",
+        "heading": "What clients say about working with us",
+        "layout": "grid grid-cols-1 md:grid-cols-2 gap-8 mt-12",
+        "testimonials": [
+          {
+            "quote": "{{AGENCY.testimonial_1_quote}}",
+            "author": "{{AGENCY.testimonial_1_author}}",
+            "role": "{{AGENCY.testimonial_1_role}}",
+            "avatar": "{{AGENCY.testimonial_1_avatar}}",
+            "result_badge": "{{AGENCY.testimonial_1_badge}}",
+            "quote_placeholder": "I have worked with five agencies in ten years. This is the only one that tied every deliverable to a revenue number. That changes everything.",
+            "author_placeholder": "Sarah Chen",
+            "role_placeholder": "VP Marketing, Meridian",
+            "badge_placeholder": "+140% pipeline"
+          },
+          {
+            "quote": "{{AGENCY.testimonial_2_quote}}",
+            "author": "{{AGENCY.testimonial_2_author}}",
+            "role": "{{AGENCY.testimonial_2_role}}",
+            "avatar": "{{AGENCY.testimonial_2_avatar}}",
+            "result_badge": "{{AGENCY.testimonial_2_badge}}",
+            "quote_placeholder": "They rebuilt our site and our email flows in 8 weeks. Revenue per session tripled. We should have done this two years ago.",
+            "author_placeholder": "Marcus Webb",
+            "role_placeholder": "Founder, Coastline",
+            "badge_placeholder": "3.2x revenue"
+          },
+          {
+            "quote": "{{AGENCY.testimonial_3_quote}}",
+            "author": "{{AGENCY.testimonial_3_author}}",
+            "role": "{{AGENCY.testimonial_3_role}}",
+            "avatar": "{{AGENCY.testimonial_3_avatar}}",
+            "result_badge": "{{AGENCY.testimonial_3_badge}}",
+            "quote_placeholder": "The weekly reports were a game changer. For the first time, I could walk into a board meeting and show exactly what our marketing spend was producing.",
+            "author_placeholder": "Diane Okafor",
+            "role_placeholder": "Head of Brand, Halcyon",
+            "badge_placeholder": "-38% CPA"
+          },
+          {
+            "quote": "{{AGENCY.testimonial_4_quote}}",
+            "author": "{{AGENCY.testimonial_4_author}}",
+            "role": "{{AGENCY.testimonial_4_role}}",
+            "avatar": "{{AGENCY.testimonial_4_avatar}}",
+            "result_badge": "{{AGENCY.testimonial_4_badge}}",
+            "quote_placeholder": "They did not oversell. They did not overpromise. They just did great work and the numbers spoke for themselves. We are now on our third project together.",
+            "author_placeholder": "James Holt",
+            "role_placeholder": "CEO, Prism Analytics",
+            "badge_placeholder": "3 projects"
+          }
+        ],
+        "card_style": "bg-white rounded-xl p-8 border border-gray-100",
+        "badge_style": "inline-block text-xs font-medium text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full mb-4",
+        "typography": {
+          "heading": "font-medium text-[40px] text-gray-900 tracking-tight text-center",
+          "quote": "text-base text-gray-600 leading-relaxed",
+          "author": "text-sm font-medium text-gray-900 mt-6",
+          "role": "text-sm text-gray-400"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "staggerChildren": 0.08 },
+          "viewport": { "once": true, "amount": 0.15 }
+        }
+      },
+      "nodes": []
+    },
+    "retainer-cta-section": {
+      "type": "CTABlock",
+      "props": {
+        "className": "px-6 lg:px-20 py-24 lg:py-32 bg-gray-900",
+        "inner_className": "max-w-3xl mx-auto text-center",
+        "headline": "{{AGENCY.cta_headline}}",
+        "subheadline": "{{AGENCY.cta_subheadline}}",
+        "cta_text": "{{AGENCY.cta_button}}",
+        "cta_href": "{{AGENCY.cta_link}}",
+        "secondary_text": "{{AGENCY.cta_secondary}}",
+        "headline_placeholder": "Your competitors are investing in this. The question is whether you will too.",
+        "subheadline_placeholder": "Book a 30-minute call. We will look at your numbers together and tell you where the biggest opportunity is. If we are not the right fit, we will say so.",
+        "cta_placeholder": "Book your strategy call",
+        "secondary_placeholder": "Or email results@youragency.com with your website URL",
+        "trust_badges": [
+          {
+            "text": "No contracts required",
+            "icon": "check"
+          },
+          {
+            "text": "Results within 30 days or we refund month one",
+            "icon": "shield"
+          },
+          {
+            "text": "Senior team on every project",
+            "icon": "users"
+          }
+        ],
+        "typography": {
+          "headline": "font-medium text-[40px] leading-tight text-white tracking-tight",
+          "subheadline": "text-lg text-gray-400 mt-6 leading-relaxed",
+          "cta": "inline-block mt-8 px-8 py-4 bg-white text-gray-900 text-base font-medium rounded-lg hover:bg-gray-100 transition-colors",
+          "secondary": "text-sm text-gray-500 mt-4",
+          "trust_text": "text-sm text-gray-400"
+        },
+        "trust_layout": "flex flex-col md:flex-row items-center justify-center gap-6 mt-10",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.5, "ease": "easeOut" },
+          "viewport": { "once": true, "amount": 0.3 }
+        }
+      },
+      "nodes": []
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "{{visible_ui_data.headline}}",
+        "description": "{{visible_ui_data.subheadline}}",
+        "url": "{{AGENCY.page_url}}",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "{{AGENCY.business_name}}",
+          "url": "{{AGENCY.site_url}}"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "{{AGENCY.site_url}}"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Results",
+              "item": "{{AGENCY.page_url}}"
+            }
+          ]
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "name": "{{AGENCY.business_name}}",
+        "description": "{{AGENCY.business_description}}",
+        "url": "{{AGENCY.site_url}}",
+        "telephone": "{{AGENCY.phone}}",
+        "email": "{{AGENCY.email}}",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "{{AGENCY.street}}",
+          "addressLocality": "{{AGENCY.city}}",
+          "addressRegion": "{{AGENCY.state}}",
+          "postalCode": "{{AGENCY.zip}}",
+          "addressCountry": "{{AGENCY.country}}"
+        },
+        "areaServed": "{{AGENCY.area_served}}",
+        "priceRange": "{{AGENCY.price_range}}",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "{{AGENCY.avg_rating}}",
+          "reviewCount": "{{AGENCY.review_count}}",
+          "bestRating": "5"
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "{{AGENCY.business_name}}",
+        "url": "{{AGENCY.site_url}}",
+        "logo": "{{AGENCY.logo_url}}",
+        "sameAs": [
+          "{{AGENCY.linkedin_url}}",
+          "{{AGENCY.twitter_url}}",
+          "{{AGENCY.instagram_url}}"
+        ],
+        "foundingDate": "{{AGENCY.founding_date}}",
+        "numberOfEmployees": {
+          "@type": "QuantitativeValue",
+          "value": "{{AGENCY.team_size}}"
+        },
+        "knowsAbout": [
+          "{{AGENCY.expertise_1}}",
+          "{{AGENCY.expertise_2}}",
+          "{{AGENCY.expertise_3}}"
+        ]
+      },
+      {
+        "@type": "Review",
+        "itemReviewed": {
+          "@type": "ProfessionalService",
+          "name": "{{AGENCY.business_name}}"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "{{AGENCY.testimonial_1_author}}"
+        },
+        "reviewBody": "{{AGENCY.testimonial_1_quote}}",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        }
+      }
+    ]
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud?",
+      "Lead with the single biggest aggregate result (total revenue, average ROI). That is the New Opportunity hook.",
+      "Frame the agency's approach as a fundamentally different method, not a better version of what others do.",
+      "Never use em-dashes. Use periods or colons.",
+      "Flesch Reading Ease must be above 60.",
+      "You-to-We ratio must be above 2.0.",
+      "Every metric MUST be real and verifiable. Do not round up. Do not fabricate numbers.",
+      "Before/after images must show actual client work. Use real screenshots with UI visible.",
+      "Testimonial quotes must include a specific result or number. Vague praise like 'great to work with' is not allowed.",
+      "The retainer CTA must include a risk-reversal element: money-back guarantee, no contract, or a free audit.",
+      "Client spotlight sections must follow the structure: challenge, what we did, measurable results. No fluff.",
+      "Revenue chart data must use real numbers. If the agency does not have aggregate data, use a single client's growth curve."
+    ],
+    "image_generation_hints": [
+      "Before/after screenshots must be real client work. Do not generate these with AI.",
+      "If a dashboard or chart visualization is needed, use Recharts or Chart.js with the provided data config.",
+      "Client spotlight images should be full-width mockups showing the redesigned website or app on device frames.",
+      "Do not generate stock photos for this template. Every image should be a screenshot or data visualization."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Synergy",
+      "Best-in-class",
+      "World-class",
+      "Leverage",
+      "Holistic approach",
+      "Paradigm shift",
+      "Game-changing",
+      "Disruptive",
+      "Revolutionary",
+      "We are passionate about",
+      "Exceed expectations",
+      "Go above and beyond",
+      "Move the needle"
+    ]
+  }
+}

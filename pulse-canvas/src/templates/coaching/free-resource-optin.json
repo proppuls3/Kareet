@@ -1,0 +1,362 @@
+{
+  "frontmatter": {
+    "template_id": "coaching-free-resource-optin-v1",
+    "name": "Coaching Lead Magnet Opt-In Page",
+    "niche": "coaching",
+    "tier_range": [1, 2],
+    "page_type": "lead-capture",
+    "awareness_level": "Problem Aware",
+    "copywriting_framework": "AIDA",
+    "when_to_use": "Use when a coach, consultant, or course creator needs an opt-in page for a free resource: ebook, guide, checklist, cheat sheet, video training, or template. The audience knows they have a problem but has not started looking for a specific solution. This page captures their email in exchange for a genuinely helpful resource.",
+    "when_not_to_use": "Do not use for webinar registrations (use the webinar template), paid product sales, or audiences that are already familiar with the coach. Do not use if the free resource does not exist yet.",
+    "agent_notes": "Keep this page short and focused. One page, one offer, one form. The hero section does all the heavy lifting. The 5 bullet points must describe specific things the reader will learn, not vague benefits. The ebook mockup image is critical for perceived value. If the client does not have a mockup, generate one. Form should be 1-2 fields maximum. More fields means fewer opt-ins."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans"
+      },
+      "nodes": [
+        "hero-section",
+        "what-you-learn",
+        "about-author",
+        "optin-form-section"
+      ]
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 md:py-28 max-w-5xl mx-auto",
+        "layout": "two-column",
+        "headline": "{{hero.headline}}",
+        "headline_default": "The 5-Client Roadmap: How to Fill Your Coaching Practice in 30 Days Without Ads or Social Media Burnout",
+        "subheadline": "{{hero.subheadline}}",
+        "subheadline_default": "A free 28-page guide for coaches who want more clients but hate the hustle. Download it now and start this week.",
+        "cta_text": "{{hero.cta}}",
+        "cta_text_default": "Send Me the Free Guide",
+        "headline_style": {
+          "className": "font-medium text-[56px] leading-tight text-gray-900 mb-6"
+        },
+        "subheadline_style": {
+          "className": "text-base text-gray-600 mb-8 leading-relaxed"
+        },
+        "cta_style": {
+          "className": "bg-blue-600 text-white font-medium text-lg px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors"
+        }
+      },
+      "nodes": ["hero-mockup"]
+    },
+    "hero-mockup": {
+      "type": "ImageBlock",
+      "props": {
+        "src": "{{hero.mockup_url}}",
+        "alt": "{{hero.mockup_alt}}",
+        "alt_default": "Free guide: The 5-Client Roadmap ebook cover",
+        "className": "w-full max-w-sm mx-auto drop-shadow-xl",
+        "image_generation_hint": "Clean ebook mockup on a tablet or as a 3D book cover. White/light blue design. Title text on the cover should match the headline. Professional but not corporate. No stock art."
+      },
+      "nodes": []
+    },
+    "what-you-learn": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-20 max-w-3xl mx-auto",
+        "headline": "{{learn.headline}}",
+        "headline_default": "Inside this free guide, you will learn:",
+        "headline_style": {
+          "className": "font-medium text-[36px] text-gray-900 mb-10"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": [
+        "learn-item-1",
+        "learn-item-2",
+        "learn-item-3",
+        "learn-item-4",
+        "learn-item-5"
+      ]
+    },
+    "learn-item-1": {
+      "type": "BulletItem",
+      "props": {
+        "icon": "check-circle",
+        "icon_style": {
+          "className": "text-blue-600 w-6 h-6 flex-shrink-0 mt-1"
+        },
+        "text": "{{learn.items[0]}}",
+        "text_default": "The one question to ask yourself before you try to get a single client. Most coaches skip this and wonder why nothing works.",
+        "className": "flex items-start gap-4 mb-6",
+        "text_style": {
+          "className": "text-base text-gray-700 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "x": 0 },
+          "initial": { "opacity": 0, "x": -10 },
+          "viewport": { "once": true, "amount": 0.5 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0 }
+        }
+      },
+      "nodes": []
+    },
+    "learn-item-2": {
+      "type": "BulletItem",
+      "props": {
+        "icon": "check-circle",
+        "icon_style": {
+          "className": "text-blue-600 w-6 h-6 flex-shrink-0 mt-1"
+        },
+        "text": "{{learn.items[1]}}",
+        "text_default": "How to describe what you do so that people immediately say \"I need that.\" Not a confusing elevator pitch. A clear, honest sentence.",
+        "className": "flex items-start gap-4 mb-6",
+        "text_style": {
+          "className": "text-base text-gray-700 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "x": 0 },
+          "initial": { "opacity": 0, "x": -10 },
+          "viewport": { "once": true, "amount": 0.5 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.05 }
+        }
+      },
+      "nodes": []
+    },
+    "learn-item-3": {
+      "type": "BulletItem",
+      "props": {
+        "icon": "check-circle",
+        "icon_style": {
+          "className": "text-blue-600 w-6 h-6 flex-shrink-0 mt-1"
+        },
+        "text": "{{learn.items[2]}}",
+        "text_default": "The 3 places your ideal clients are already hanging out, and exactly how to start conversations with them this week. No cold DMs. No cringe.",
+        "className": "flex items-start gap-4 mb-6",
+        "text_style": {
+          "className": "text-base text-gray-700 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "x": 0 },
+          "initial": { "opacity": 0, "x": -10 },
+          "viewport": { "once": true, "amount": 0.5 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.1 }
+        }
+      },
+      "nodes": []
+    },
+    "learn-item-4": {
+      "type": "BulletItem",
+      "props": {
+        "icon": "check-circle",
+        "icon_style": {
+          "className": "text-blue-600 w-6 h-6 flex-shrink-0 mt-1"
+        },
+        "text": "{{learn.items[3]}}",
+        "text_default": "A simple pricing framework that helps you charge what your work is worth. Includes the exact script to use when someone asks your rate.",
+        "className": "flex items-start gap-4 mb-6",
+        "text_style": {
+          "className": "text-base text-gray-700 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "x": 0 },
+          "initial": { "opacity": 0, "x": -10 },
+          "viewport": { "once": true, "amount": 0.5 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.15 }
+        }
+      },
+      "nodes": []
+    },
+    "learn-item-5": {
+      "type": "BulletItem",
+      "props": {
+        "icon": "check-circle",
+        "icon_style": {
+          "className": "text-blue-600 w-6 h-6 flex-shrink-0 mt-1"
+        },
+        "text": "{{learn.items[4]}}",
+        "text_default": "The 30-day action plan on page 24. Print it out, follow it step by step, and you will have your first 5 paying clients by day 30.",
+        "className": "flex items-start gap-4 mb-6",
+        "text_style": {
+          "className": "text-base text-gray-700 leading-relaxed"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "x": 0 },
+          "initial": { "opacity": 0, "x": -10 },
+          "viewport": { "once": true, "amount": 0.5 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.2 }
+        }
+      },
+      "nodes": []
+    },
+    "about-author": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "bg-white px-6 py-16 max-w-3xl mx-auto",
+        "layout": "inline",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": ["author-avatar", "author-text"]
+    },
+    "author-avatar": {
+      "type": "ImageBlock",
+      "props": {
+        "src": "{{author.avatar_url}}",
+        "alt": "{{author.avatar_alt}}",
+        "alt_default": "Author photo",
+        "className": "w-20 h-20 rounded-full object-cover flex-shrink-0",
+        "image_generation_hint": "Small circular headshot of a friendly, approachable coach. Warm natural lighting, genuine smile."
+      },
+      "nodes": []
+    },
+    "author-text": {
+      "type": "TextBlock",
+      "props": {
+        "body": "{{author.bio}}",
+        "body_default": "Written by Sarah Chen. I have helped over 400 coaches build practices they are proud of. I wrote this guide because I got tired of seeing talented coaches struggle with the business side. This is everything I wish someone had told me in year one.",
+        "body_style": {
+          "className": "text-base text-gray-600 leading-relaxed"
+        }
+      },
+      "nodes": []
+    },
+    "optin-form-section": {
+      "type": "FormBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-20 text-center",
+        "headline": "{{optin.headline}}",
+        "headline_default": "Get your free copy right now",
+        "headline_style": {
+          "className": "font-medium text-[36px] text-gray-900 mb-3"
+        },
+        "subheadline": "{{optin.subheadline}}",
+        "subheadline_default": "Enter your email and the guide lands in your inbox in 60 seconds.",
+        "subheadline_style": {
+          "className": "text-base text-gray-600 mb-8"
+        },
+        "form_fields": [
+          {
+            "name": "email",
+            "type": "email",
+            "placeholder": "Your best email address",
+            "required": true,
+            "className": "w-full px-4 py-3 rounded-lg text-base border border-gray-200 mb-4 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
+          }
+        ],
+        "submit_text": "{{optin.cta}}",
+        "submit_text_default": "Send Me the Free Guide",
+        "submit_style": {
+          "className": "bg-blue-600 text-white font-medium text-lg px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors w-full"
+        },
+        "privacy_text": "{{optin.privacy}}",
+        "privacy_text_default": "100% free. No credit card needed. No spam. You can unsubscribe with one click anytime.",
+        "privacy_style": {
+          "className": "text-sm text-gray-400 mt-4"
+        },
+        "social_proof_line": "{{optin.social_proof}}",
+        "social_proof_line_default": "Downloaded by 4,200+ coaches in the last 6 months.",
+        "social_proof_style": {
+          "className": "text-sm text-gray-500 mt-3 font-medium"
+        },
+        "form_container_style": {
+          "className": "max-w-md mx-auto"
+        },
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "viewport": { "once": true, "amount": 0.3 },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "nodes": []
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "{{hero.headline}}",
+    "description": "{{hero.subheadline}}",
+    "isAccessibleForFree": true,
+    "provider": {
+      "@type": "Person",
+      "name": "{{author.name}}",
+      "url": "{{author.website_url}}"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "category": "Free Resource"
+    },
+    "learningResourceType": "eBook",
+    "educationalLevel": "Beginner",
+    "teaches": [
+      "{{learn.items[0]}}",
+      "{{learn.items[1]}}",
+      "{{learn.items[2]}}",
+      "{{learn.items[3]}}",
+      "{{learn.items[4]}}"
+    ],
+    "about": {
+      "@type": "Thing",
+      "name": "Coaching Business Client Acquisition"
+    },
+    "hasPart": {
+      "@type": "WebPage",
+      "name": "Lead Magnet Download Page",
+      "significantLink": "{{optin.download_url}}"
+    }
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud?",
+      "Never use em-dashes. Use periods or colons.",
+      "Flesch Reading Ease must be above 60.",
+      "You-to-We ratio must be above 2.0.",
+      "The headline must name the specific outcome and timeframe. Not 'Grow Your Business.' Say what they get and when.",
+      "Each of the 5 bullet points must be specific and actionable. Reference page numbers or exact takeaways when possible.",
+      "Bullet points should alternate between emotional and practical. Mix 'how to feel' with 'what to do.'",
+      "The ebook mockup image is essential for perceived value. Always generate or request one.",
+      "Author bio should be 2-3 sentences max. First person. Mention credibility but keep it brief.",
+      "Privacy text must explicitly say: no spam, no credit card, unsubscribe anytime.",
+      "Social proof line should mention a specific number of downloads if available.",
+      "Form should have a maximum of 1 field (email only) for highest conversion. Only add name field if the client insists."
+    ],
+    "image_generation_hints": [
+      "Generate a 3D ebook mockup via Grok Imagine. Clean design, readable title, professional layout.",
+      "Mockup should show the cover of the guide on a tablet, book, or floating page.",
+      "Background should be transparent or light. No busy patterns.",
+      "No text overlays beyond the ebook cover itself."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Game-changer",
+      "Level up",
+      "Synergy",
+      "Deep dive",
+      "Paradigm shift",
+      "Transform your life",
+      "Secret formula",
+      "Life-changing",
+      "Groundbreaking",
+      "Revolutionary",
+      "Ultimate guide",
+      "Everything you need to know"
+    ]
+  }
+}

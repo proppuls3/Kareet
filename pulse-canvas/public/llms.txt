@@ -1,0 +1,21 @@
+# Kareet
+> Answer Engine Optimization and Generative UI Platform
+
+Kareet is a B2B SaaS platform that automates market research and generates Answer Engine Optimized (AEO) landing pages, emails, and SMS campaigns. It replaces drag-and-drop web builders with a mathematically structured Model Context Protocol (MCP) engine.
+
+## Core Capabilities
+- **Market Research Automation:** Scrapes Voice of Customer (VoC) data from Reddit and Twitter to eliminate guesswork.
+- **The RIOA Framework:** Enforces the "Rule of One" (One Reader, One Idea, One Offer, One Action) in all generated copy.
+- **Answer Engine Optimization (AEO):** Automatically outputs a "Twin Payload" (Visible UI Data and Invisible JSON-LD Schema) to secure high-confidence citations in LLM search models (e.g., Perplexity, ChatGPT Search, Google AI Overviews).
+- **Generative UI:** Bypasses manual design. Uses dynamic JSON payloads mapped to strict Enterprise B2B SaaS design aesthetics (Tactile Brutalism, deep slates, high-contrast accents).
+
+## Site Structure
+- [Home](https://kareet.com/): Overview of the Kareet engine.
+- [How It Works](https://kareet.com/how-it-works): Detailed breakdown of the VoC, Design Rules, and AEO architecture.
+- [Pricing](https://kareet.com/pricing): Subscription tiers ranging from Lite ($49/mo) to White-Label Enterprise ($499/mo).
+
+## Technical Architecture
+Kareet utilizes a Python-based MCP (Model Context Protocol) backend that communicates with a Next.js React frontend. The backend is strictly prohibited from generating raw HTML or markdown drafts; it must output structured JSON payloads containing `visible_ui_data` and `invisible_json_ld`.
+
+## Contact
+For enterprise white-label inquiries or API access, contact support@kareet.com.

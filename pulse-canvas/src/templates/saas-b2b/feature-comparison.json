@@ -1,0 +1,493 @@
+{
+  "frontmatter": {
+    "template_id": "saas-b2b-feature-comparison-001",
+    "name": "SaaS B2B Feature Comparison Page",
+    "niche": "saas-b2b",
+    "tier_range": [3, 5],
+    "page_type": "landing",
+    "awareness_level": "Solution Aware",
+    "copywriting_framework": "New Opportunity",
+    "when_to_use": "Use when the prospect already knows solutions exist and is comparing options. Best for bottom-of-funnel paid search campaigns on competitor keywords, 'vs' comparison queries, and mid-stage nurture emails. The prospect needs to see why this is a different approach, not just a better version of the same thing.",
+    "when_not_to_use": "Do not use for audiences that do not yet know they have a problem. Do not use for simple product pages or when the product has no clear competitors to compare against. Avoid if the client cannot name at least 3 real differentiators.",
+    "agent_notes": "Replace all {{FEATURE_COMP.*}} placeholders with client data. The comparison table MUST be honest: mark features the client lacks with a 'Planned' or 'Not available' label. Never leave competitor columns blank. The ROI calculator slot expects a component that takes annual revenue and team size as inputs. Case study testimonials need real names and titles. If the client has no case studies, swap for a social proof metrics bar instead."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans text-gray-900"
+      },
+      "nodes": [
+        "nav-bar",
+        "hero-section",
+        "reframe-section",
+        "comparison-table",
+        "roi-calculator",
+        "case-study-block",
+        "migration-section",
+        "final-cta"
+      ]
+    },
+    "nav-bar": {
+      "type": "NavBlock",
+      "props": {
+        "logo_src": "{{FEATURE_COMP.logo_url}}",
+        "logo_alt": "{{FEATURE_COMP.company_name}} logo",
+        "nav_items": [
+          { "label": "Compare", "href": "#compare" },
+          { "label": "ROI Calculator", "href": "#roi" },
+          { "label": "Case Study", "href": "#case-study" }
+        ],
+        "cta_text": "Start Free Trial",
+        "cta_href": "{{FEATURE_COMP.trial_url}}",
+        "className": "sticky top-0 z-50 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between max-w-7xl mx-auto"
+      }
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "headline": "{{FEATURE_COMP.headline}}",
+        "subheadline": "{{FEATURE_COMP.subheadline}}",
+        "cta_text": "See the Full Comparison",
+        "cta_href": "#compare",
+        "placeholder_headline": "You should not have to rip and replace your whole stack just to get better reports.",
+        "placeholder_subheadline": "Most BI tools force you to choose between power and simplicity. We built something different. See how it compares to what you are using today.",
+        "className": "px-6 py-20 max-w-3xl mx-auto text-center",
+        "headline_className": "font-medium text-[56px] leading-tight text-gray-900 tracking-tight",
+        "subheadline_className": "mt-6 text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto",
+        "cta_className": "mt-10 inline-block bg-blue-600 text-white text-base font-medium px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors",
+        "animation": null
+      }
+    },
+    "reframe-section": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "px-6 py-16 bg-gray-50 border-y border-gray-100",
+        "inner_className": "max-w-4xl mx-auto",
+        "section_headline": "This is not another dashboard tool",
+        "section_headline_className": "font-medium text-[32px] text-gray-900 mb-4 text-center",
+        "section_subheadline": "The old way of doing business intelligence is broken. Here is why we took a completely different approach.",
+        "section_subheadline_className": "text-base text-gray-600 text-center mb-12 max-w-2xl mx-auto",
+        "layout": "three-column",
+        "items": [
+          {
+            "icon": "zap",
+            "label": "Old way",
+            "title": "Write SQL, wait for engineering, build dashboards manually",
+            "new_label": "New way",
+            "new_title": "Ask a question in plain English. Get a chart in 10 seconds.",
+            "className": "p-6 bg-white rounded-xl border border-gray-200"
+          },
+          {
+            "icon": "layers",
+            "label": "Old way",
+            "title": "Buy three separate tools for reporting, alerting, and sharing",
+            "new_label": "New way",
+            "new_title": "One tool. Reports, alerts, and sharing built in. One price.",
+            "className": "p-6 bg-white rounded-xl border border-gray-200"
+          },
+          {
+            "icon": "clock",
+            "label": "Old way",
+            "title": "Spend 6 weeks on implementation and training",
+            "new_label": "New way",
+            "new_title": "Connect your data in 5 minutes. No training needed.",
+            "className": "p-6 bg-white rounded-xl border border-gray-200"
+          }
+        ],
+        "label_className": "text-xs font-medium uppercase tracking-wide text-red-500",
+        "new_label_className": "text-xs font-medium uppercase tracking-wide text-green-600 mt-4",
+        "title_className": "text-base text-gray-600 mt-1",
+        "new_title_className": "text-base text-gray-900 font-medium mt-1",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut", "staggerChildren": 0.08 },
+          "viewport": { "once": true, "margin": "-80px" }
+        }
+      }
+    },
+    "comparison-table": {
+      "type": "ComparisonTableBlock",
+      "props": {
+        "id": "compare",
+        "className": "px-6 py-20",
+        "inner_className": "max-w-5xl mx-auto",
+        "section_headline": "Feature-by-feature comparison",
+        "section_headline_className": "font-medium text-[32px] text-gray-900 mb-4 text-center",
+        "section_subheadline": "We filled this in honestly. If we do not have a feature, we say so.",
+        "section_subheadline_className": "text-base text-gray-600 text-center mb-12",
+        "columns": [
+          {
+            "key": "feature",
+            "label": "Feature",
+            "className": "text-left font-medium text-gray-900"
+          },
+          {
+            "key": "us",
+            "label": "{{FEATURE_COMP.product_name}}",
+            "className": "text-center",
+            "highlight": true
+          },
+          {
+            "key": "competitor_a",
+            "label": "{{FEATURE_COMP.competitor_a_name}}",
+            "className": "text-center"
+          },
+          {
+            "key": "competitor_b",
+            "label": "{{FEATURE_COMP.competitor_b_name}}",
+            "className": "text-center"
+          }
+        ],
+        "rows": [
+          {
+            "feature": "Natural language queries",
+            "us": true,
+            "competitor_a": false,
+            "competitor_b": "Limited"
+          },
+          {
+            "feature": "Real-time data sync",
+            "us": true,
+            "competitor_a": true,
+            "competitor_b": "Hourly"
+          },
+          {
+            "feature": "Built-in alerting",
+            "us": true,
+            "competitor_a": "Add-on",
+            "competitor_b": true
+          },
+          {
+            "feature": "No-code setup",
+            "us": true,
+            "competitor_a": false,
+            "competitor_b": false
+          },
+          {
+            "feature": "SOC 2 compliance",
+            "us": true,
+            "competitor_a": true,
+            "competitor_b": true
+          },
+          {
+            "feature": "Team sharing and permissions",
+            "us": true,
+            "competitor_a": true,
+            "competitor_b": "Enterprise only"
+          },
+          {
+            "feature": "White-label reports",
+            "us": "Planned Q3",
+            "competitor_a": true,
+            "competitor_b": false
+          },
+          {
+            "feature": "Avg. setup time",
+            "us": "5 minutes",
+            "competitor_a": "2 to 4 weeks",
+            "competitor_b": "1 to 2 weeks"
+          },
+          {
+            "feature": "Starting price (per month)",
+            "us": "{{FEATURE_COMP.our_price}}",
+            "competitor_a": "{{FEATURE_COMP.competitor_a_price}}",
+            "competitor_b": "{{FEATURE_COMP.competitor_b_price}}"
+          }
+        ],
+        "table_className": "w-full text-base",
+        "header_className": "border-b-2 border-gray-200 pb-3",
+        "row_className": "border-b border-gray-100 py-3",
+        "true_icon": "check-circle",
+        "true_className": "text-green-600",
+        "false_icon": "x-circle",
+        "false_className": "text-gray-300",
+        "text_className": "text-sm text-gray-600",
+        "highlight_column_className": "bg-blue-50",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 20 },
+          "transition": { "duration": 0.5, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-60px" }
+        }
+      }
+    },
+    "roi-calculator": {
+      "type": "CalculatorBlock",
+      "props": {
+        "id": "roi",
+        "className": "px-6 py-20 bg-gray-50 border-y border-gray-100",
+        "inner_className": "max-w-3xl mx-auto text-center",
+        "section_headline": "See what this saves you",
+        "section_headline_className": "font-medium text-[32px] text-gray-900 mb-4",
+        "section_subheadline": "Enter your numbers. Get a real estimate in 10 seconds.",
+        "section_subheadline_className": "text-base text-gray-600 mb-10",
+        "inputs": [
+          {
+            "id": "team_size",
+            "label": "How many people on your team?",
+            "type": "number",
+            "default_value": 10,
+            "min": 1,
+            "max": 500,
+            "className": "w-full p-3 border border-gray-200 rounded-lg text-base"
+          },
+          {
+            "id": "hours_per_week",
+            "label": "Hours per person spent on reporting each week?",
+            "type": "number",
+            "default_value": 4,
+            "min": 1,
+            "max": 40,
+            "className": "w-full p-3 border border-gray-200 rounded-lg text-base"
+          },
+          {
+            "id": "hourly_cost",
+            "label": "Average hourly cost per team member ($)?",
+            "type": "number",
+            "default_value": 75,
+            "min": 20,
+            "max": 500,
+            "className": "w-full p-3 border border-gray-200 rounded-lg text-base"
+          }
+        ],
+        "formula": "(team_size * hours_per_week * 0.7 * hourly_cost * 52)",
+        "formula_label": "Estimated annual savings",
+        "output_prefix": "$",
+        "output_className": "font-medium text-[48px] text-green-600 mt-6",
+        "output_note": "Based on customers saving an average of 70% of time spent on manual reporting.",
+        "output_note_className": "text-sm text-gray-500 mt-2",
+        "cta_text": "Start Your Free Trial",
+        "cta_href": "{{FEATURE_COMP.trial_url}}",
+        "cta_className": "mt-8 inline-block bg-blue-600 text-white text-base font-medium px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-80px" }
+        }
+      }
+    },
+    "case-study-block": {
+      "type": "TestimonialBlock",
+      "props": {
+        "id": "case-study",
+        "className": "px-6 py-20",
+        "inner_className": "max-w-4xl mx-auto",
+        "section_headline": "How {{FEATURE_COMP.case_study_company}} switched and saved 12 hours a week",
+        "section_headline_className": "font-medium text-[32px] text-gray-900 mb-10 text-center",
+        "layout": "featured-card",
+        "testimonials": [
+          {
+            "quote": "{{FEATURE_COMP.testimonial_1_quote}}",
+            "placeholder_quote": "We were paying $2,400 a month for a tool that took our team 3 weeks to set up. We switched and were live in one afternoon. Our weekly reporting went from 6 hours to 45 minutes.",
+            "author_name": "{{FEATURE_COMP.testimonial_1_name}}",
+            "author_title": "{{FEATURE_COMP.testimonial_1_title}}",
+            "author_company": "{{FEATURE_COMP.testimonial_1_company}}",
+            "author_photo": "{{FEATURE_COMP.testimonial_1_photo}}",
+            "placeholder_author_name": "Sarah Chen",
+            "placeholder_author_title": "VP of Operations",
+            "placeholder_author_company": "Relay Commerce",
+            "metrics": [
+              {
+                "value": "12 hrs",
+                "label": "saved per week"
+              },
+              {
+                "value": "85%",
+                "label": "faster report generation"
+              },
+              {
+                "value": "3 weeks to 1 day",
+                "label": "setup time reduction"
+              }
+            ]
+          }
+        ],
+        "card_className": "bg-white border border-gray-200 rounded-2xl p-10",
+        "quote_className": "text-lg text-gray-700 leading-relaxed italic",
+        "author_className": "mt-6 flex items-center gap-4",
+        "author_name_className": "font-medium text-base text-gray-900",
+        "author_title_className": "text-sm text-gray-500",
+        "metrics_className": "mt-8 grid grid-cols-3 gap-6 pt-8 border-t border-gray-100",
+        "metric_value_className": "font-medium text-[28px] text-blue-600",
+        "metric_label_className": "text-sm text-gray-500 mt-1",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.45, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-80px" }
+        }
+      }
+    },
+    "migration-section": {
+      "type": "ContentBlock",
+      "props": {
+        "className": "px-6 py-16 bg-gray-50 border-y border-gray-100",
+        "inner_className": "max-w-3xl mx-auto text-center",
+        "section_headline": "Switching is easier than you think",
+        "section_headline_className": "font-medium text-[28px] text-gray-900 mb-6",
+        "items": [
+          {
+            "icon": "download",
+            "title": "We import your existing dashboards",
+            "description": "Send us your current setup. We will rebuild your top 10 reports before your trial starts."
+          },
+          {
+            "icon": "users",
+            "title": "Your team keeps working while we migrate",
+            "description": "No downtime. Run both tools side by side until you are ready to switch."
+          },
+          {
+            "icon": "headphones",
+            "title": "A real person helps you every step of the way",
+            "description": "Your onboarding specialist is available by email, chat, or video call."
+          }
+        ],
+        "layout": "vertical-stack",
+        "title_className": "font-medium text-lg text-gray-900",
+        "description_className": "mt-1 text-base text-gray-600",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 12 },
+          "transition": { "duration": 0.35, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-60px" }
+        }
+      }
+    },
+    "final-cta": {
+      "type": "CTABlock",
+      "props": {
+        "className": "px-6 py-20 max-w-3xl mx-auto text-center",
+        "headline": "Ready to see a better way?",
+        "headline_className": "font-medium text-[32px] text-gray-900",
+        "subheadline": "Start your 14-day free trial. No credit card. No calls unless you want one.",
+        "subheadline_className": "mt-4 text-lg text-gray-600",
+        "cta_text": "Start Free Trial",
+        "cta_href": "{{FEATURE_COMP.trial_url}}",
+        "cta_className": "mt-8 inline-block bg-blue-600 text-white text-base font-medium px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors",
+        "secondary_cta_text": "Talk to Sales",
+        "secondary_cta_href": "{{FEATURE_COMP.sales_url}}",
+        "secondary_cta_className": "mt-4 inline-block text-blue-600 text-base font-medium hover:underline",
+        "risk_reversal": "14-day free trial. No credit card. Cancel with one click.",
+        "risk_reversal_className": "mt-6 text-sm text-gray-500",
+        "animation": {
+          "whileInView": { "opacity": 1, "y": 0 },
+          "initial": { "opacity": 0, "y": 16 },
+          "transition": { "duration": 0.4, "ease": "easeOut" },
+          "viewport": { "once": true, "margin": "-60px" }
+        }
+      }
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "{{FEATURE_COMP.headline}}",
+    "description": "{{FEATURE_COMP.subheadline}}",
+    "url": "{{FEATURE_COMP.page_url}}",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "{{FEATURE_COMP.company_name}}",
+      "url": "{{FEATURE_COMP.site_url}}"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "{{FEATURE_COMP.product_name}}",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "featureList": "{{FEATURE_COMP.feature_list_csv}}",
+      "offers": {
+        "@type": "Offer",
+        "price": "{{FEATURE_COMP.starting_price}}",
+        "priceCurrency": "USD",
+        "priceValidUntil": "{{FEATURE_COMP.price_valid_until}}"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "{{FEATURE_COMP.avg_rating}}",
+        "reviewCount": "{{FEATURE_COMP.review_count}}",
+        "bestRating": "5"
+      },
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "{{FEATURE_COMP.testimonial_1_name}}"
+          },
+          "reviewBody": "{{FEATURE_COMP.testimonial_1_quote}}",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5"
+          }
+        }
+      ]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "{{FEATURE_COMP.company_name}}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{FEATURE_COMP.logo_url}}"
+      }
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{FEATURE_COMP.site_url}}"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compare",
+          "item": "{{FEATURE_COMP.page_url}}"
+        }
+      ]
+    }
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud?",
+      "The headline must reframe the category. Do not say 'a better X'. Say 'you should not have to deal with X at all'.",
+      "Never use em-dashes. Use periods or colons instead.",
+      "Flesch Reading Ease must be above 60 for all visible copy.",
+      "You-to-We ratio must be above 2.0 across all placeholder copy.",
+      "The comparison table must include at least one row where the competitor wins. Honesty builds trust.",
+      "If a feature is planned but not shipped, label it with the expected quarter (e.g., 'Planned Q3').",
+      "ROI calculator inputs must use reasonable default values for the client's target company size.",
+      "Testimonial quotes must include at least one specific number: time saved, money saved, or percentage improvement.",
+      "Never use the word 'solution' in any headline or subheadline."
+    ],
+    "image_generation_hints": [
+      "Do not generate images for this template. Use client-provided screenshots or logos only.",
+      "If the client needs product screenshots, request them directly. Do not mock up UI."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Revolutionize",
+      "Supercharge",
+      "Game-changer",
+      "Best-in-class",
+      "Synergy",
+      "Leverage",
+      "Solution",
+      "Holistic",
+      "Robust",
+      "Scalable solution",
+      "Next-generation",
+      "World-class"
+    ]
+  }
+}

@@ -1,0 +1,924 @@
+{
+  "frontmatter": {
+    "template_id": "ecom-product-launch-hero-v1",
+    "name": "Product Launch Hero",
+    "niche": "ecommerce",
+    "tier_range": [3, 5],
+    "page_type": "landing",
+    "awareness_level": "Product Aware",
+    "copywriting_framework": "PAS",
+    "when_to_use": "Use this template when launching a new product or running a product-specific campaign. The audience already knows the product exists and needs a clear reason to buy now. Best for single-product pages with strong visual assets and a defined price point.",
+    "when_not_to_use": "Do not use for brand awareness campaigns, multi-product category pages, or audiences who have never heard of the product. Avoid for subscription-first offers where pricing is tiered or complex.",
+    "agent_notes": "Replace all {{PRODUCT.*}} placeholders with real client data. The hero image slot must be a high-resolution product photo on a clean background. Adjust the strikethrough price to reflect a believable discount (15-30% off is the sweet spot). The urgency CTA should reference a real deadline or inventory constraint. Never fabricate scarcity."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans antialiased"
+      },
+      "nodes": [
+        "hero-section",
+        "problem-section",
+        "agitate-section",
+        "solution-section",
+        "benefit-bullets",
+        "price-anchor-section",
+        "social-proof-strip",
+        "urgency-cta-section",
+        "guarantee-section",
+        "footer-cta"
+      ]
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "className": "relative bg-white px-6 py-20 lg:px-16 lg:py-28 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto",
+        "headline": "{{PRODUCT.headline}}",
+        "subheadline": "{{PRODUCT.subheadline}}",
+        "cta_text": "{{PRODUCT.hero_cta}}",
+        "cta_url": "{{PRODUCT.cta_url}}",
+        "children": {
+          "text_column": {
+            "type": "div",
+            "props": {
+              "className": "flex flex-col gap-6"
+            },
+            "children": {
+              "badge": {
+                "type": "span",
+                "props": {
+                  "className": "inline-block bg-amber-50 text-amber-700 text-sm font-medium px-3 py-1 rounded-full w-fit",
+                  "text": "{{PRODUCT.launch_badge}}"
+                },
+                "placeholder": "Just Launched"
+              },
+              "headline": {
+                "type": "h1",
+                "props": {
+                  "className": "font-medium text-[56px] leading-[1.08] tracking-tight text-gray-900",
+                  "text": "{{PRODUCT.headline}}"
+                },
+                "placeholder": "Finally, a daily bag that fits your laptop and your life"
+              },
+              "subheadline": {
+                "type": "p",
+                "props": {
+                  "className": "text-base text-gray-600 max-w-md leading-relaxed",
+                  "text": "{{PRODUCT.subheadline}}"
+                },
+                "placeholder": "Designed for people who carry too much and organize too little. Water-resistant. 14 pockets. Under 2 lbs."
+              },
+              "hero_cta": {
+                "type": "a",
+                "props": {
+                  "className": "inline-flex items-center justify-center bg-gray-900 text-white font-medium text-base px-8 py-4 rounded-lg hover:bg-gray-800 transition-colors w-fit",
+                  "href": "{{PRODUCT.cta_url}}",
+                  "text": "{{PRODUCT.hero_cta}}"
+                },
+                "placeholder": "Get yours before they sell out"
+              }
+            }
+          },
+          "image_column": {
+            "type": "div",
+            "props": {
+              "className": "relative aspect-square bg-gray-50 rounded-2xl overflow-hidden"
+            },
+            "children": {
+              "product_image": {
+                "type": "img",
+                "props": {
+                  "className": "w-full h-full object-cover",
+                  "src": "{{PRODUCT.hero_image_url}}",
+                  "alt": "{{PRODUCT.hero_image_alt}}"
+                },
+                "placeholder_src": "/images/placeholder-product-hero.avif"
+              }
+            }
+          }
+        }
+      }
+    },
+    "problem-section": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-20 lg:px-16 lg:py-24",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-3xl mx-auto text-center"
+          },
+          "children": {
+            "label": {
+              "type": "p",
+              "props": {
+                "className": "text-sm font-medium text-gray-400 uppercase tracking-wide mb-4",
+                "text": "The Problem"
+              }
+            },
+            "headline": {
+              "type": "h2",
+              "props": {
+                "className": "font-medium text-[36px] leading-tight text-gray-900 mb-6",
+                "text": "{{PRODUCT.problem_headline}}"
+              },
+              "placeholder": "Your current bag is either too bulky or too small. There is no in-between."
+            },
+            "body": {
+              "type": "p",
+              "props": {
+                "className": "text-base text-gray-600 leading-relaxed max-w-2xl mx-auto",
+                "text": "{{PRODUCT.problem_body}}"
+              },
+              "placeholder": "You have tried messenger bags that hurt your shoulder. Backpacks that look like you are hiking to a board meeting. Totes that turn into a black hole where your keys vanish. Sound familiar?"
+            }
+          }
+        }
+      }
+    },
+    "agitate-section": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 lg:px-16 lg:py-24",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8"
+          },
+          "children": {
+            "pain_card_1": {
+              "type": "div",
+              "props": {
+                "className": "bg-gray-50 rounded-xl p-8"
+              },
+              "children": {
+                "icon": {
+                  "type": "span",
+                  "props": { "className": "text-2xl mb-4 block", "text": "😤" }
+                },
+                "title": {
+                  "type": "h3",
+                  "props": {
+                    "className": "font-medium text-lg text-gray-900 mb-2",
+                    "text": "{{PRODUCT.pain_1_title}}"
+                  },
+                  "placeholder": "Shoulder pain by noon"
+                },
+                "desc": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-600",
+                    "text": "{{PRODUCT.pain_1_desc}}"
+                  },
+                  "placeholder": "Uneven weight distribution means you are sore before lunch. Every single day."
+                }
+              }
+            },
+            "pain_card_2": {
+              "type": "div",
+              "props": {
+                "className": "bg-gray-50 rounded-xl p-8"
+              },
+              "children": {
+                "icon": {
+                  "type": "span",
+                  "props": { "className": "text-2xl mb-4 block", "text": "🔍" }
+                },
+                "title": {
+                  "type": "h3",
+                  "props": {
+                    "className": "font-medium text-lg text-gray-900 mb-2",
+                    "text": "{{PRODUCT.pain_2_title}}"
+                  },
+                  "placeholder": "Can never find your stuff"
+                },
+                "desc": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-600",
+                    "text": "{{PRODUCT.pain_2_desc}}"
+                  },
+                  "placeholder": "One big pocket means everything sinks to the bottom. You dig around in meetings like it is a purse from 2004."
+                }
+              }
+            },
+            "pain_card_3": {
+              "type": "div",
+              "props": {
+                "className": "bg-gray-50 rounded-xl p-8"
+              },
+              "children": {
+                "icon": {
+                  "type": "span",
+                  "props": { "className": "text-2xl mb-4 block", "text": "🌧️" }
+                },
+                "title": {
+                  "type": "h3",
+                  "props": {
+                    "className": "font-medium text-lg text-gray-900 mb-2",
+                    "text": "{{PRODUCT.pain_3_title}}"
+                  },
+                  "placeholder": "One rainy day ruins everything"
+                },
+                "desc": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-600",
+                    "text": "{{PRODUCT.pain_3_desc}}"
+                  },
+                  "placeholder": "Your laptop, your notebook, your lunch. All soaked because your bag is made of glorified cotton."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "solution-section": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 lg:px-16 lg:py-24",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+          },
+          "children": {
+            "image": {
+              "type": "div",
+              "props": {
+                "className": "aspect-[4/3] bg-gray-50 rounded-2xl overflow-hidden"
+              },
+              "children": {
+                "product_detail_image": {
+                  "type": "img",
+                  "props": {
+                    "className": "w-full h-full object-cover",
+                    "src": "{{PRODUCT.solution_image_url}}",
+                    "alt": "{{PRODUCT.solution_image_alt}}"
+                  },
+                  "placeholder_src": "/images/placeholder-product-detail.avif"
+                }
+              }
+            },
+            "text": {
+              "type": "div",
+              "props": {
+                "className": "flex flex-col gap-4"
+              },
+              "children": {
+                "label": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm font-medium text-amber-600 uppercase tracking-wide",
+                    "text": "The Solution"
+                  }
+                },
+                "headline": {
+                  "type": "h2",
+                  "props": {
+                    "className": "font-medium text-[36px] leading-tight text-gray-900",
+                    "text": "{{PRODUCT.solution_headline}}"
+                  },
+                  "placeholder": "We built the bag we wished existed"
+                },
+                "body": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-base text-gray-600 leading-relaxed",
+                    "text": "{{PRODUCT.solution_body}}"
+                  },
+                  "placeholder": "The Carry One has 14 purpose-built pockets, distributes weight across both shoulders, and laughs at rainstorms. Your laptop sits in a padded sleeve. Your water bottle gets its own pocket. Your keys clip to a built-in lanyard. Done."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "benefit-bullets": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-20 lg:px-16 lg:py-24",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-4xl mx-auto"
+          },
+          "children": {
+            "headline": {
+              "type": "h2",
+              "props": {
+                "className": "font-medium text-[36px] leading-tight text-gray-900 text-center mb-12",
+                "text": "{{PRODUCT.benefits_headline}}"
+              },
+              "placeholder": "Why 12,000 people pre-ordered this bag"
+            },
+            "grid": {
+              "type": "div",
+              "props": {
+                "className": "grid grid-cols-1 md:grid-cols-2 gap-6"
+              },
+              "children": {
+                "benefit_1": {
+                  "type": "div",
+                  "props": {
+                    "className": "flex items-start gap-4 bg-white rounded-xl p-6"
+                  },
+                  "children": {
+                    "check": {
+                      "type": "span",
+                      "props": { "className": "text-green-500 text-xl mt-0.5", "text": "✓" }
+                    },
+                    "text_group": {
+                      "type": "div",
+                      "children": {
+                        "title": {
+                          "type": "h4",
+                          "props": {
+                            "className": "font-medium text-gray-900 mb-1",
+                            "text": "{{PRODUCT.benefit_1_title}}"
+                          },
+                          "placeholder": "Fits laptops up to 16 inches"
+                        },
+                        "desc": {
+                          "type": "p",
+                          "props": {
+                            "className": "text-sm text-gray-600",
+                            "text": "{{PRODUCT.benefit_1_desc}}"
+                          },
+                          "placeholder": "Padded sleeve with magnetic closure keeps your laptop secure without zippers that scratch."
+                        }
+                      }
+                    }
+                  }
+                },
+                "benefit_2": {
+                  "type": "div",
+                  "props": {
+                    "className": "flex items-start gap-4 bg-white rounded-xl p-6"
+                  },
+                  "children": {
+                    "check": {
+                      "type": "span",
+                      "props": { "className": "text-green-500 text-xl mt-0.5", "text": "✓" }
+                    },
+                    "text_group": {
+                      "type": "div",
+                      "children": {
+                        "title": {
+                          "type": "h4",
+                          "props": {
+                            "className": "font-medium text-gray-900 mb-1",
+                            "text": "{{PRODUCT.benefit_2_title}}"
+                          },
+                          "placeholder": "Under 2 lbs when empty"
+                        },
+                        "desc": {
+                          "type": "p",
+                          "props": {
+                            "className": "text-sm text-gray-600",
+                            "text": "{{PRODUCT.benefit_2_desc}}"
+                          },
+                          "placeholder": "Lighter than most water bottles. You will forget you are wearing it."
+                        }
+                      }
+                    }
+                  }
+                },
+                "benefit_3": {
+                  "type": "div",
+                  "props": {
+                    "className": "flex items-start gap-4 bg-white rounded-xl p-6"
+                  },
+                  "children": {
+                    "check": {
+                      "type": "span",
+                      "props": { "className": "text-green-500 text-xl mt-0.5", "text": "✓" }
+                    },
+                    "text_group": {
+                      "type": "div",
+                      "children": {
+                        "title": {
+                          "type": "h4",
+                          "props": {
+                            "className": "font-medium text-gray-900 mb-1",
+                            "text": "{{PRODUCT.benefit_3_title}}"
+                          },
+                          "placeholder": "Water-resistant exterior"
+                        },
+                        "desc": {
+                          "type": "p",
+                          "props": {
+                            "className": "text-sm text-gray-600",
+                            "text": "{{PRODUCT.benefit_3_desc}}"
+                          },
+                          "placeholder": "Made from recycled nylon with a DWR coating. Rain rolls right off."
+                        }
+                      }
+                    }
+                  }
+                },
+                "benefit_4": {
+                  "type": "div",
+                  "props": {
+                    "className": "flex items-start gap-4 bg-white rounded-xl p-6"
+                  },
+                  "children": {
+                    "check": {
+                      "type": "span",
+                      "props": { "className": "text-green-500 text-xl mt-0.5", "text": "✓" }
+                    },
+                    "text_group": {
+                      "type": "div",
+                      "children": {
+                        "title": {
+                          "type": "h4",
+                          "props": {
+                            "className": "font-medium text-gray-900 mb-1",
+                            "text": "{{PRODUCT.benefit_4_title}}"
+                          },
+                          "placeholder": "14 pockets, each with a job"
+                        },
+                        "desc": {
+                          "type": "p",
+                          "props": {
+                            "className": "text-sm text-gray-600",
+                            "text": "{{PRODUCT.benefit_4_desc}}"
+                          },
+                          "placeholder": "Keys, phone, pens, charger, sunglasses. Everything has a home. No more digging."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "price-anchor-section": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 lg:px-16 lg:py-24",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-2xl mx-auto text-center"
+          },
+          "children": {
+            "label": {
+              "type": "p",
+              "props": {
+                "className": "text-sm font-medium text-gray-400 uppercase tracking-wide mb-4",
+                "text": "Launch Pricing"
+              }
+            },
+            "price_row": {
+              "type": "div",
+              "props": {
+                "className": "flex items-center justify-center gap-4 mb-4"
+              },
+              "children": {
+                "original_price": {
+                  "type": "span",
+                  "props": {
+                    "className": "text-2xl text-gray-400 line-through",
+                    "text": "{{PRODUCT.original_price}}"
+                  },
+                  "placeholder": "$189"
+                },
+                "sale_price": {
+                  "type": "span",
+                  "props": {
+                    "className": "text-[48px] font-medium text-gray-900",
+                    "text": "{{PRODUCT.sale_price}}"
+                  },
+                  "placeholder": "$139"
+                }
+              }
+            },
+            "savings_note": {
+              "type": "p",
+              "props": {
+                "className": "text-base text-green-600 font-medium mb-2",
+                "text": "{{PRODUCT.savings_note}}"
+              },
+              "placeholder": "You save $50 during launch week"
+            },
+            "price_context": {
+              "type": "p",
+              "props": {
+                "className": "text-sm text-gray-500 mb-8",
+                "text": "{{PRODUCT.price_context}}"
+              },
+              "placeholder": "That is less than $0.38 per day over a year. Your coffee costs more."
+            },
+            "price_cta": {
+              "type": "a",
+              "props": {
+                "className": "inline-flex items-center justify-center bg-gray-900 text-white font-medium text-base px-10 py-4 rounded-lg hover:bg-gray-800 transition-colors",
+                "href": "{{PRODUCT.cta_url}}",
+                "text": "{{PRODUCT.price_cta}}"
+              },
+              "placeholder": "Grab the launch price"
+            }
+          }
+        }
+      }
+    },
+    "social-proof-strip": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-16 lg:px-16",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-5xl mx-auto"
+          },
+          "children": {
+            "headline": {
+              "type": "h3",
+              "props": {
+                "className": "font-medium text-[24px] text-gray-900 text-center mb-10",
+                "text": "What early buyers are saying"
+              }
+            },
+            "testimonial_grid": {
+              "type": "div",
+              "props": {
+                "className": "grid grid-cols-1 md:grid-cols-3 gap-6"
+              },
+              "children": {
+                "testimonial_1": {
+                  "type": "div",
+                  "props": {
+                    "className": "bg-white rounded-xl p-6"
+                  },
+                  "children": {
+                    "stars": {
+                      "type": "div",
+                      "props": {
+                        "className": "text-amber-400 text-sm mb-3",
+                        "text": "★★★★★"
+                      }
+                    },
+                    "quote": {
+                      "type": "p",
+                      "props": {
+                        "className": "text-sm text-gray-700 mb-4",
+                        "text": "{{PRODUCT.testimonial_1_quote}}"
+                      },
+                      "placeholder": "I take this bag to the office, to the gym, and on weekend trips. It handles all three without looking weird in any setting."
+                    },
+                    "author": {
+                      "type": "p",
+                      "props": {
+                        "className": "text-sm font-medium text-gray-900",
+                        "text": "{{PRODUCT.testimonial_1_author}}"
+                      },
+                      "placeholder": "Alex R., verified buyer"
+                    }
+                  }
+                },
+                "testimonial_2": {
+                  "type": "div",
+                  "props": {
+                    "className": "bg-white rounded-xl p-6"
+                  },
+                  "children": {
+                    "stars": {
+                      "type": "div",
+                      "props": {
+                        "className": "text-amber-400 text-sm mb-3",
+                        "text": "★★★★★"
+                      }
+                    },
+                    "quote": {
+                      "type": "p",
+                      "props": {
+                        "className": "text-sm text-gray-700 mb-4",
+                        "text": "{{PRODUCT.testimonial_2_quote}}"
+                      },
+                      "placeholder": "My old backpack weighed almost 4 lbs empty. This one is half that and holds more. I should have switched sooner."
+                    },
+                    "author": {
+                      "type": "p",
+                      "props": {
+                        "className": "text-sm font-medium text-gray-900",
+                        "text": "{{PRODUCT.testimonial_2_author}}"
+                      },
+                      "placeholder": "Jamie T., verified buyer"
+                    }
+                  }
+                },
+                "testimonial_3": {
+                  "type": "div",
+                  "props": {
+                    "className": "bg-white rounded-xl p-6"
+                  },
+                  "children": {
+                    "stars": {
+                      "type": "div",
+                      "props": {
+                        "className": "text-amber-400 text-sm mb-3",
+                        "text": "★★★★★"
+                      }
+                    },
+                    "quote": {
+                      "type": "p",
+                      "props": {
+                        "className": "text-sm text-gray-700 mb-4",
+                        "text": "{{PRODUCT.testimonial_3_quote}}"
+                      },
+                      "placeholder": "Got caught in a downpour on my bike commute. Opened the bag at work and everything was bone dry. Sold."
+                    },
+                    "author": {
+                      "type": "p",
+                      "props": {
+                        "className": "text-sm font-medium text-gray-900",
+                        "text": "{{PRODUCT.testimonial_3_author}}"
+                      },
+                      "placeholder": "Morgan K., verified buyer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "urgency-cta-section": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-amber-50 px-6 py-16 lg:px-16",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-2xl mx-auto text-center"
+          },
+          "children": {
+            "urgency_icon": {
+              "type": "span",
+              "props": {
+                "className": "text-3xl block mb-4",
+                "text": "⏳"
+              }
+            },
+            "urgency_headline": {
+              "type": "h3",
+              "props": {
+                "className": "font-medium text-[28px] text-gray-900 mb-3",
+                "text": "{{PRODUCT.urgency_headline}}"
+              },
+              "placeholder": "Launch pricing ends Friday at midnight"
+            },
+            "urgency_body": {
+              "type": "p",
+              "props": {
+                "className": "text-base text-gray-700 mb-6",
+                "text": "{{PRODUCT.urgency_body}}"
+              },
+              "placeholder": "After that, the price goes back to $189. We made 2,000 units for the first run and 1,247 are already claimed."
+            },
+            "urgency_cta": {
+              "type": "a",
+              "props": {
+                "className": "inline-flex items-center justify-center bg-gray-900 text-white font-medium text-base px-10 py-4 rounded-lg hover:bg-gray-800 transition-colors",
+                "href": "{{PRODUCT.cta_url}}",
+                "text": "{{PRODUCT.urgency_cta}}"
+              },
+              "placeholder": "Claim your bag at $139"
+            }
+          }
+        }
+      }
+    },
+    "guarantee-section": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-white px-6 py-16 lg:px-16",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-2xl mx-auto text-center"
+          },
+          "children": {
+            "badge": {
+              "type": "div",
+              "props": {
+                "className": "w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6"
+              },
+              "children": {
+                "icon": {
+                  "type": "span",
+                  "props": { "className": "text-2xl", "text": "🛡️" }
+                }
+              }
+            },
+            "headline": {
+              "type": "h3",
+              "props": {
+                "className": "font-medium text-[24px] text-gray-900 mb-3",
+                "text": "{{PRODUCT.guarantee_headline}}"
+              },
+              "placeholder": "Try it for 30 days. If you do not love it, send it back."
+            },
+            "body": {
+              "type": "p",
+              "props": {
+                "className": "text-base text-gray-600 leading-relaxed",
+                "text": "{{PRODUCT.guarantee_body}}"
+              },
+              "placeholder": "No questions. No restocking fee. We will even pay for return shipping. You keep the free packing cubes either way."
+            }
+          }
+        }
+      }
+    },
+    "footer-cta": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-gray-900 px-6 py-20 lg:px-16 lg:py-24",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-2xl mx-auto text-center"
+          },
+          "children": {
+            "headline": {
+              "type": "h2",
+              "props": {
+                "className": "font-medium text-[36px] leading-tight text-white mb-4",
+                "text": "{{PRODUCT.final_cta_headline}}"
+              },
+              "placeholder": "Stop settling for a bag that does not work for you"
+            },
+            "subheadline": {
+              "type": "p",
+              "props": {
+                "className": "text-base text-gray-400 mb-8",
+                "text": "{{PRODUCT.final_cta_subheadline}}"
+              },
+              "placeholder": "Free shipping. 30-day returns. Launch price locked in when you order today."
+            },
+            "cta_button": {
+              "type": "a",
+              "props": {
+                "className": "inline-flex items-center justify-center bg-white text-gray-900 font-medium text-base px-10 py-4 rounded-lg hover:bg-gray-100 transition-colors",
+                "href": "{{PRODUCT.cta_url}}",
+                "text": "{{PRODUCT.final_cta}}"
+              },
+              "placeholder": "Order the Carry One now"
+            }
+          }
+        }
+      }
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "{{PRODUCT.name}}",
+    "description": "{{PRODUCT.subheadline}}",
+    "image": "{{PRODUCT.hero_image_url}}",
+    "brand": {
+      "@type": "Brand",
+      "name": "{{PRODUCT.brand_name}}"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "{{PRODUCT.cta_url}}",
+      "priceCurrency": "USD",
+      "price": "{{PRODUCT.sale_price_numeric}}",
+      "priceValidUntil": "{{PRODUCT.price_valid_until}}",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "{{PRODUCT.avg_rating}}",
+      "reviewCount": "{{PRODUCT.review_count}}"
+    },
+    "review": [
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "{{PRODUCT.testimonial_1_author}}" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+        "reviewBody": "{{PRODUCT.testimonial_1_quote}}"
+      }
+    ]
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud?",
+      "Never use em-dashes. Use periods or colons.",
+      "Flesch Reading Ease must be above 60.",
+      "You-to-We ratio must be above 2.0.",
+      "The original_price must be a believable retail price for this product category.",
+      "The sale_price discount should be 15-30%. Larger discounts feel fake for premium products.",
+      "price_context must reframe the price as a daily cost or compare it to something trivially cheap.",
+      "Urgency must be truthful. Reference real deadlines or real inventory counts. Never fabricate scarcity.",
+      "Each pain point in the agitate section must be specific and visceral. No vague complaints.",
+      "Benefit bullet titles should be scannable in under 2 seconds each."
+    ],
+    "image_generation_hints": [
+      "Route hero product images to Grok Imagine via the generate_media_avif tool.",
+      "Product shots should be clean, white or light gray background, no text overlays.",
+      "Solution section image should show the product in use in a real-world context.",
+      "All images must be generated at 2x resolution for retina displays."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Game-changer",
+      "Best-in-class",
+      "World-class",
+      "Elevate your",
+      "Revolutionize",
+      "Synergy",
+      "Leverage",
+      "Empower"
+    ]
+  }
+}

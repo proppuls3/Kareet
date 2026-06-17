@@ -1,0 +1,1145 @@
+{
+  "frontmatter": {
+    "template_id": "ecom-collection-showcase-v1",
+    "name": "Collection Showcase",
+    "niche": "ecommerce",
+    "tier_range": [2, 5],
+    "page_type": "product",
+    "awareness_level": "Solution Aware",
+    "copywriting_framework": "Sugarman Hook",
+    "when_to_use": "Use this template for category pages, seasonal collections, or curated product lines. The audience knows what type of product they want but has not chosen a specific one yet. Best for stores with 4-12 products in a single collection that share a theme or use case.",
+    "when_not_to_use": "Do not use for single-product launches (use product-launch-hero instead). Do not use when the audience has no awareness of the product category. Avoid for stores with fewer than 3 products in the collection.",
+    "agent_notes": "The Sugarman Hook opens with a curiosity-driven narrative that pulls the reader into the collection story. The first paragraph under the hero must be so interesting they cannot stop reading. Replace all {{COLLECTION.*}} placeholders. Product cards should be populated from the client's catalog data. Filtering hints guide the shopper without being pushy."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans antialiased"
+      },
+      "nodes": [
+        "collection-hero",
+        "hook-narrative",
+        "filter-bar",
+        "product-grid",
+        "editorial-break",
+        "cross-sell-section",
+        "social-proof-band",
+        "collection-cta"
+      ]
+    },
+    "collection-hero": {
+      "type": "HeroBlock",
+      "props": {
+        "className": "relative bg-white px-6 py-20 lg:px-16 lg:py-28 max-w-7xl mx-auto",
+        "children": {
+          "container": {
+            "type": "div",
+            "props": {
+              "className": "max-w-3xl"
+            },
+            "children": {
+              "breadcrumb": {
+                "type": "nav",
+                "props": {
+                  "className": "flex items-center gap-2 text-sm text-gray-400 mb-8"
+                },
+                "children": {
+                  "home": {
+                    "type": "a",
+                    "props": {
+                      "className": "hover:text-gray-600 transition-colors",
+                      "href": "/",
+                      "text": "Home"
+                    }
+                  },
+                  "sep": {
+                    "type": "span",
+                    "props": { "text": "/" }
+                  },
+                  "current": {
+                    "type": "span",
+                    "props": {
+                      "className": "text-gray-900",
+                      "text": "{{COLLECTION.breadcrumb_label}}"
+                    },
+                    "placeholder": "Summer Essentials"
+                  }
+                }
+              },
+              "headline": {
+                "type": "h1",
+                "props": {
+                  "className": "font-medium text-[56px] leading-[1.08] tracking-tight text-gray-900 mb-6",
+                  "text": "{{COLLECTION.headline}}"
+                },
+                "placeholder": "Summer essentials that actually survive summer"
+              },
+              "subheadline": {
+                "type": "p",
+                "props": {
+                  "className": "text-base text-gray-600 max-w-xl leading-relaxed",
+                  "text": "{{COLLECTION.subheadline}}"
+                },
+                "placeholder": "Every piece in this collection is UV-tested, sweat-resistant, and built for people who spend more time outside than they planned."
+              },
+              "product_count": {
+                "type": "p",
+                "props": {
+                  "className": "text-sm text-gray-400 mt-4",
+                  "text": "{{COLLECTION.product_count_label}}"
+                },
+                "placeholder": "8 products in this collection"
+              }
+            }
+          }
+        }
+      }
+    },
+    "hook-narrative": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-16 lg:px-16 lg:py-20",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-2xl mx-auto"
+          },
+          "children": {
+            "hook_paragraph": {
+              "type": "p",
+              "props": {
+                "className": "text-lg text-gray-800 leading-relaxed font-normal",
+                "text": "{{COLLECTION.hook_paragraph}}"
+              },
+              "placeholder": "Last July, we left six t-shirts on a car dashboard in Phoenix for eight hours. The temperature hit 147 degrees. Five shirts faded, shrank, or both. One came out looking exactly the same. That is the fabric we built this entire collection around."
+            },
+            "hook_followup": {
+              "type": "p",
+              "props": {
+                "className": "text-base text-gray-600 leading-relaxed mt-6",
+                "text": "{{COLLECTION.hook_followup}}"
+              },
+              "placeholder": "We spent 14 months sourcing materials that handle heat, sweat, and washing machines without losing their shape or color. Here is what made the cut."
+            }
+          }
+        }
+      }
+    },
+    "filter-bar": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-white px-6 py-6 lg:px-16 border-b border-gray-100 sticky top-0 z-10"
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-7xl mx-auto flex items-center justify-between"
+          },
+          "children": {
+            "filter_group": {
+              "type": "div",
+              "props": {
+                "className": "flex items-center gap-3"
+              },
+              "children": {
+                "filter_label": {
+                  "type": "span",
+                  "props": {
+                    "className": "text-sm text-gray-500",
+                    "text": "Filter:"
+                  }
+                },
+                "filter_all": {
+                  "type": "button",
+                  "props": {
+                    "className": "text-sm font-medium text-gray-900 bg-gray-100 px-4 py-2 rounded-full",
+                    "text": "All"
+                  }
+                },
+                "filter_1": {
+                  "type": "button",
+                  "props": {
+                    "className": "text-sm text-gray-500 hover:text-gray-900 px-4 py-2 rounded-full hover:bg-gray-50 transition-colors",
+                    "text": "{{COLLECTION.filter_1}}"
+                  },
+                  "placeholder": "Tops"
+                },
+                "filter_2": {
+                  "type": "button",
+                  "props": {
+                    "className": "text-sm text-gray-500 hover:text-gray-900 px-4 py-2 rounded-full hover:bg-gray-50 transition-colors",
+                    "text": "{{COLLECTION.filter_2}}"
+                  },
+                  "placeholder": "Bottoms"
+                },
+                "filter_3": {
+                  "type": "button",
+                  "props": {
+                    "className": "text-sm text-gray-500 hover:text-gray-900 px-4 py-2 rounded-full hover:bg-gray-50 transition-colors",
+                    "text": "{{COLLECTION.filter_3}}"
+                  },
+                  "placeholder": "Accessories"
+                }
+              }
+            },
+            "sort_group": {
+              "type": "div",
+              "props": {
+                "className": "flex items-center gap-2"
+              },
+              "children": {
+                "sort_label": {
+                  "type": "span",
+                  "props": {
+                    "className": "text-sm text-gray-500",
+                    "text": "Sort by:"
+                  }
+                },
+                "sort_select": {
+                  "type": "select",
+                  "props": {
+                    "className": "text-sm text-gray-900 bg-transparent border-0 font-medium cursor-pointer",
+                    "options": ["Best Selling", "Price: Low to High", "Price: High to Low", "Newest"]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "product-grid": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-white px-6 py-12 lg:px-16 lg:py-16",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+          },
+          "children": {
+            "product_card_1": {
+              "type": "ProductCard",
+              "props": {
+                "className": "group cursor-pointer",
+                "animation": {
+                  "initial": { "opacity": 0, "y": 16 },
+                  "whileInView": { "opacity": 1, "y": 0 },
+                  "viewport": { "once": true },
+                  "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0 }
+                }
+              },
+              "children": {
+                "image_wrapper": {
+                  "type": "div",
+                  "props": {
+                    "className": "aspect-[3/4] bg-gray-50 rounded-xl overflow-hidden mb-4"
+                  },
+                  "children": {
+                    "image": {
+                      "type": "img",
+                      "props": {
+                        "className": "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300",
+                        "src": "{{COLLECTION.product_1_image}}",
+                        "alt": "{{COLLECTION.product_1_name}}"
+                      }
+                    }
+                  }
+                },
+                "name": {
+                  "type": "h3",
+                  "props": {
+                    "className": "font-medium text-base text-gray-900 mb-1",
+                    "text": "{{COLLECTION.product_1_name}}"
+                  },
+                  "placeholder": "Breeze Crew Tee"
+                },
+                "short_desc": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-500 mb-2",
+                    "text": "{{COLLECTION.product_1_short_desc}}"
+                  },
+                  "placeholder": "Lightweight cotton blend. Stays cool all day."
+                },
+                "price": {
+                  "type": "span",
+                  "props": {
+                    "className": "text-base font-medium text-gray-900",
+                    "text": "{{COLLECTION.product_1_price}}"
+                  },
+                  "placeholder": "$48"
+                },
+                "color_dots": {
+                  "type": "div",
+                  "props": {
+                    "className": "flex items-center gap-2 mt-2"
+                  },
+                  "children": {
+                    "swatch_hint": {
+                      "type": "span",
+                      "props": {
+                        "className": "text-xs text-gray-400",
+                        "text": "{{COLLECTION.product_1_variants}}"
+                      },
+                      "placeholder": "4 colors"
+                    }
+                  }
+                }
+              }
+            },
+            "product_card_2": {
+              "type": "ProductCard",
+              "props": {
+                "className": "group cursor-pointer",
+                "animation": {
+                  "initial": { "opacity": 0, "y": 16 },
+                  "whileInView": { "opacity": 1, "y": 0 },
+                  "viewport": { "once": true },
+                  "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.08 }
+                }
+              },
+              "children": {
+                "image_wrapper": {
+                  "type": "div",
+                  "props": {
+                    "className": "aspect-[3/4] bg-gray-50 rounded-xl overflow-hidden mb-4"
+                  },
+                  "children": {
+                    "image": {
+                      "type": "img",
+                      "props": {
+                        "className": "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300",
+                        "src": "{{COLLECTION.product_2_image}}",
+                        "alt": "{{COLLECTION.product_2_name}}"
+                      }
+                    }
+                  }
+                },
+                "badge": {
+                  "type": "span",
+                  "props": {
+                    "className": "inline-block bg-green-50 text-green-700 text-xs font-medium px-2 py-0.5 rounded-full mb-2",
+                    "text": "Best Seller"
+                  }
+                },
+                "name": {
+                  "type": "h3",
+                  "props": {
+                    "className": "font-medium text-base text-gray-900 mb-1",
+                    "text": "{{COLLECTION.product_2_name}}"
+                  },
+                  "placeholder": "All-Day Short"
+                },
+                "short_desc": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-500 mb-2",
+                    "text": "{{COLLECTION.product_2_short_desc}}"
+                  },
+                  "placeholder": "Stretch waistband. Deep pockets. Built for walking."
+                },
+                "price": {
+                  "type": "span",
+                  "props": {
+                    "className": "text-base font-medium text-gray-900",
+                    "text": "{{COLLECTION.product_2_price}}"
+                  },
+                  "placeholder": "$62"
+                },
+                "color_dots": {
+                  "type": "div",
+                  "props": {
+                    "className": "flex items-center gap-2 mt-2"
+                  },
+                  "children": {
+                    "swatch_hint": {
+                      "type": "span",
+                      "props": {
+                        "className": "text-xs text-gray-400",
+                        "text": "{{COLLECTION.product_2_variants}}"
+                      },
+                      "placeholder": "3 colors"
+                    }
+                  }
+                }
+              }
+            },
+            "product_card_3": {
+              "type": "ProductCard",
+              "props": {
+                "className": "group cursor-pointer",
+                "animation": {
+                  "initial": { "opacity": 0, "y": 16 },
+                  "whileInView": { "opacity": 1, "y": 0 },
+                  "viewport": { "once": true },
+                  "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.16 }
+                }
+              },
+              "children": {
+                "image_wrapper": {
+                  "type": "div",
+                  "props": {
+                    "className": "aspect-[3/4] bg-gray-50 rounded-xl overflow-hidden mb-4"
+                  },
+                  "children": {
+                    "image": {
+                      "type": "img",
+                      "props": {
+                        "className": "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300",
+                        "src": "{{COLLECTION.product_3_image}}",
+                        "alt": "{{COLLECTION.product_3_name}}"
+                      }
+                    }
+                  }
+                },
+                "name": {
+                  "type": "h3",
+                  "props": {
+                    "className": "font-medium text-base text-gray-900 mb-1",
+                    "text": "{{COLLECTION.product_3_name}}"
+                  },
+                  "placeholder": "Shade Runner Cap"
+                },
+                "short_desc": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-500 mb-2",
+                    "text": "{{COLLECTION.product_3_short_desc}}"
+                  },
+                  "placeholder": "UPF 50. Moisture-wicking band. Does not blow off."
+                },
+                "price": {
+                  "type": "span",
+                  "props": {
+                    "className": "text-base font-medium text-gray-900",
+                    "text": "{{COLLECTION.product_3_price}}"
+                  },
+                  "placeholder": "$34"
+                },
+                "color_dots": {
+                  "type": "div",
+                  "props": {
+                    "className": "flex items-center gap-2 mt-2"
+                  },
+                  "children": {
+                    "swatch_hint": {
+                      "type": "span",
+                      "props": {
+                        "className": "text-xs text-gray-400",
+                        "text": "{{COLLECTION.product_3_variants}}"
+                      },
+                      "placeholder": "6 colors"
+                    }
+                  }
+                }
+              }
+            },
+            "product_card_4": {
+              "type": "ProductCard",
+              "props": {
+                "className": "group cursor-pointer",
+                "animation": {
+                  "initial": { "opacity": 0, "y": 16 },
+                  "whileInView": { "opacity": 1, "y": 0 },
+                  "viewport": { "once": true },
+                  "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.24 }
+                }
+              },
+              "children": {
+                "image_wrapper": {
+                  "type": "div",
+                  "props": {
+                    "className": "aspect-[3/4] bg-gray-50 rounded-xl overflow-hidden mb-4"
+                  },
+                  "children": {
+                    "image": {
+                      "type": "img",
+                      "props": {
+                        "className": "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300",
+                        "src": "{{COLLECTION.product_4_image}}",
+                        "alt": "{{COLLECTION.product_4_name}}"
+                      }
+                    }
+                  }
+                },
+                "badge": {
+                  "type": "span",
+                  "props": {
+                    "className": "inline-block bg-amber-50 text-amber-700 text-xs font-medium px-2 py-0.5 rounded-full mb-2",
+                    "text": "New"
+                  }
+                },
+                "name": {
+                  "type": "h3",
+                  "props": {
+                    "className": "font-medium text-base text-gray-900 mb-1",
+                    "text": "{{COLLECTION.product_4_name}}"
+                  },
+                  "placeholder": "Trail-Ready Sandal"
+                },
+                "short_desc": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-500 mb-2",
+                    "text": "{{COLLECTION.product_4_short_desc}}"
+                  },
+                  "placeholder": "Cork footbed. Grippy sole. Looks good at dinner too."
+                },
+                "price": {
+                  "type": "span",
+                  "props": {
+                    "className": "text-base font-medium text-gray-900",
+                    "text": "{{COLLECTION.product_4_price}}"
+                  },
+                  "placeholder": "$89"
+                },
+                "color_dots": {
+                  "type": "div",
+                  "props": {
+                    "className": "flex items-center gap-2 mt-2"
+                  },
+                  "children": {
+                    "swatch_hint": {
+                      "type": "span",
+                      "props": {
+                        "className": "text-xs text-gray-400",
+                        "text": "{{COLLECTION.product_4_variants}}"
+                      },
+                      "placeholder": "2 colors"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "editorial-break": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-20 lg:px-16 lg:py-24",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+          },
+          "children": {
+            "image": {
+              "type": "div",
+              "props": {
+                "className": "aspect-[4/3] bg-gray-200 rounded-2xl overflow-hidden"
+              },
+              "children": {
+                "lifestyle_image": {
+                  "type": "img",
+                  "props": {
+                    "className": "w-full h-full object-cover",
+                    "src": "{{COLLECTION.editorial_image}}",
+                    "alt": "{{COLLECTION.editorial_image_alt}}"
+                  },
+                  "placeholder_src": "/images/placeholder-lifestyle.avif"
+                }
+              }
+            },
+            "text": {
+              "type": "div",
+              "props": {
+                "className": "flex flex-col gap-4"
+              },
+              "children": {
+                "label": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm font-medium text-gray-400 uppercase tracking-wide",
+                    "text": "Behind the Collection"
+                  }
+                },
+                "headline": {
+                  "type": "h2",
+                  "props": {
+                    "className": "font-medium text-[36px] leading-tight text-gray-900",
+                    "text": "{{COLLECTION.editorial_headline}}"
+                  },
+                  "placeholder": "We tested every piece in the places you actually go"
+                },
+                "body": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-base text-gray-600 leading-relaxed",
+                    "text": "{{COLLECTION.editorial_body}}"
+                  },
+                  "placeholder": "Beach weekends in San Diego. Hiking trails outside Denver. Rooftop bars in Austin. If it did not hold up after six washes and a full day in the heat, it did not make the cut. Simple as that."
+                },
+                "stat_row": {
+                  "type": "div",
+                  "props": {
+                    "className": "flex items-center gap-8 mt-4"
+                  },
+                  "children": {
+                    "stat_1": {
+                      "type": "div",
+                      "children": {
+                        "number": {
+                          "type": "p",
+                          "props": {
+                            "className": "text-[28px] font-medium text-gray-900",
+                            "text": "{{COLLECTION.stat_1_number}}"
+                          },
+                          "placeholder": "14"
+                        },
+                        "label": {
+                          "type": "p",
+                          "props": {
+                            "className": "text-sm text-gray-500",
+                            "text": "{{COLLECTION.stat_1_label}}"
+                          },
+                          "placeholder": "months in development"
+                        }
+                      }
+                    },
+                    "stat_2": {
+                      "type": "div",
+                      "children": {
+                        "number": {
+                          "type": "p",
+                          "props": {
+                            "className": "text-[28px] font-medium text-gray-900",
+                            "text": "{{COLLECTION.stat_2_number}}"
+                          },
+                          "placeholder": "200+"
+                        },
+                        "label": {
+                          "type": "p",
+                          "props": {
+                            "className": "text-sm text-gray-500",
+                            "text": "{{COLLECTION.stat_2_label}}"
+                          },
+                          "placeholder": "wear tests completed"
+                        }
+                      }
+                    },
+                    "stat_3": {
+                      "type": "div",
+                      "children": {
+                        "number": {
+                          "type": "p",
+                          "props": {
+                            "className": "text-[28px] font-medium text-gray-900",
+                            "text": "{{COLLECTION.stat_3_number}}"
+                          },
+                          "placeholder": "97%"
+                        },
+                        "label": {
+                          "type": "p",
+                          "props": {
+                            "className": "text-sm text-gray-500",
+                            "text": "{{COLLECTION.stat_3_label}}"
+                          },
+                          "placeholder": "tester approval rate"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cross-sell-section": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 lg:px-16 lg:py-24",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-7xl mx-auto"
+          },
+          "children": {
+            "header": {
+              "type": "div",
+              "props": {
+                "className": "flex items-end justify-between mb-10"
+              },
+              "children": {
+                "text": {
+                  "type": "div",
+                  "children": {
+                    "label": {
+                      "type": "p",
+                      "props": {
+                        "className": "text-sm font-medium text-gray-400 uppercase tracking-wide mb-2",
+                        "text": "Complete the Look"
+                      }
+                    },
+                    "headline": {
+                      "type": "h2",
+                      "props": {
+                        "className": "font-medium text-[28px] text-gray-900",
+                        "text": "{{COLLECTION.cross_sell_headline}}"
+                      },
+                      "placeholder": "Pairs well with these"
+                    }
+                  }
+                },
+                "view_all": {
+                  "type": "a",
+                  "props": {
+                    "className": "text-sm font-medium text-gray-900 hover:text-gray-600 transition-colors underline underline-offset-4",
+                    "href": "{{COLLECTION.view_all_url}}",
+                    "text": "View all products"
+                  }
+                }
+              }
+            },
+            "cross_sell_grid": {
+              "type": "div",
+              "props": {
+                "className": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+              },
+              "children": {
+                "cross_sell_1": {
+                  "type": "div",
+                  "props": {
+                    "className": "group cursor-pointer"
+                  },
+                  "children": {
+                    "image": {
+                      "type": "div",
+                      "props": {
+                        "className": "aspect-square bg-gray-50 rounded-xl overflow-hidden mb-4"
+                      },
+                      "children": {
+                        "img": {
+                          "type": "img",
+                          "props": {
+                            "className": "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300",
+                            "src": "{{COLLECTION.cross_sell_1_image}}",
+                            "alt": "{{COLLECTION.cross_sell_1_name}}"
+                          }
+                        }
+                      }
+                    },
+                    "name": {
+                      "type": "h4",
+                      "props": {
+                        "className": "font-medium text-base text-gray-900 mb-1",
+                        "text": "{{COLLECTION.cross_sell_1_name}}"
+                      },
+                      "placeholder": "Everywhere Water Bottle"
+                    },
+                    "price": {
+                      "type": "span",
+                      "props": {
+                        "className": "text-sm text-gray-600",
+                        "text": "{{COLLECTION.cross_sell_1_price}}"
+                      },
+                      "placeholder": "$28"
+                    }
+                  }
+                },
+                "cross_sell_2": {
+                  "type": "div",
+                  "props": {
+                    "className": "group cursor-pointer"
+                  },
+                  "children": {
+                    "image": {
+                      "type": "div",
+                      "props": {
+                        "className": "aspect-square bg-gray-50 rounded-xl overflow-hidden mb-4"
+                      },
+                      "children": {
+                        "img": {
+                          "type": "img",
+                          "props": {
+                            "className": "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300",
+                            "src": "{{COLLECTION.cross_sell_2_image}}",
+                            "alt": "{{COLLECTION.cross_sell_2_name}}"
+                          }
+                        }
+                      }
+                    },
+                    "name": {
+                      "type": "h4",
+                      "props": {
+                        "className": "font-medium text-base text-gray-900 mb-1",
+                        "text": "{{COLLECTION.cross_sell_2_name}}"
+                      },
+                      "placeholder": "Quick-Dry Towel"
+                    },
+                    "price": {
+                      "type": "span",
+                      "props": {
+                        "className": "text-sm text-gray-600",
+                        "text": "{{COLLECTION.cross_sell_2_price}}"
+                      },
+                      "placeholder": "$35"
+                    }
+                  }
+                },
+                "cross_sell_3": {
+                  "type": "div",
+                  "props": {
+                    "className": "group cursor-pointer"
+                  },
+                  "children": {
+                    "image": {
+                      "type": "div",
+                      "props": {
+                        "className": "aspect-square bg-gray-50 rounded-xl overflow-hidden mb-4"
+                      },
+                      "children": {
+                        "img": {
+                          "type": "img",
+                          "props": {
+                            "className": "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300",
+                            "src": "{{COLLECTION.cross_sell_3_image}}",
+                            "alt": "{{COLLECTION.cross_sell_3_name}}"
+                          }
+                        }
+                      }
+                    },
+                    "name": {
+                      "type": "h4",
+                      "props": {
+                        "className": "font-medium text-base text-gray-900 mb-1",
+                        "text": "{{COLLECTION.cross_sell_3_name}}"
+                      },
+                      "placeholder": "Reef-Safe Sunscreen SPF 50"
+                    },
+                    "price": {
+                      "type": "span",
+                      "props": {
+                        "className": "text-sm text-gray-600",
+                        "text": "{{COLLECTION.cross_sell_3_price}}"
+                      },
+                      "placeholder": "$22"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "social-proof-band": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-gray-50 px-6 py-16 lg:px-16",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-center"
+          },
+          "children": {
+            "proof_1": {
+              "type": "div",
+              "children": {
+                "number": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-[32px] font-medium text-gray-900",
+                    "text": "{{COLLECTION.proof_1_number}}"
+                  },
+                  "placeholder": "24,000+"
+                },
+                "label": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-500",
+                    "text": "{{COLLECTION.proof_1_label}}"
+                  },
+                  "placeholder": "happy customers"
+                }
+              }
+            },
+            "proof_2": {
+              "type": "div",
+              "children": {
+                "number": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-[32px] font-medium text-gray-900",
+                    "text": "{{COLLECTION.proof_2_number}}"
+                  },
+                  "placeholder": "4.8"
+                },
+                "label": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-500",
+                    "text": "{{COLLECTION.proof_2_label}}"
+                  },
+                  "placeholder": "average rating"
+                }
+              }
+            },
+            "proof_3": {
+              "type": "div",
+              "children": {
+                "number": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-[32px] font-medium text-gray-900",
+                    "text": "{{COLLECTION.proof_3_number}}"
+                  },
+                  "placeholder": "2%"
+                },
+                "label": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-500",
+                    "text": "{{COLLECTION.proof_3_label}}"
+                  },
+                  "placeholder": "return rate"
+                }
+              }
+            },
+            "proof_4": {
+              "type": "div",
+              "children": {
+                "number": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-[32px] font-medium text-gray-900",
+                    "text": "{{COLLECTION.proof_4_number}}"
+                  },
+                  "placeholder": "Free"
+                },
+                "label": {
+                  "type": "p",
+                  "props": {
+                    "className": "text-sm text-gray-500",
+                    "text": "{{COLLECTION.proof_4_label}}"
+                  },
+                  "placeholder": "shipping over $75"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "collection-cta": {
+      "type": "SectionBlock",
+      "props": {
+        "className": "bg-white px-6 py-20 lg:px-16 lg:py-24 border-t border-gray-100",
+        "animation": {
+          "initial": { "opacity": 0, "y": 24 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.5, "ease": "easeOut" }
+        }
+      },
+      "children": {
+        "container": {
+          "type": "div",
+          "props": {
+            "className": "max-w-2xl mx-auto text-center"
+          },
+          "children": {
+            "headline": {
+              "type": "h2",
+              "props": {
+                "className": "font-medium text-[36px] leading-tight text-gray-900 mb-4",
+                "text": "{{COLLECTION.cta_headline}}"
+              },
+              "placeholder": "Your summer wardrobe, sorted"
+            },
+            "subheadline": {
+              "type": "p",
+              "props": {
+                "className": "text-base text-gray-600 mb-8",
+                "text": "{{COLLECTION.cta_subheadline}}"
+              },
+              "placeholder": "Free shipping on orders over $75. Free returns within 30 days. No questions asked."
+            },
+            "cta_button": {
+              "type": "a",
+              "props": {
+                "className": "inline-flex items-center justify-center bg-gray-900 text-white font-medium text-base px-10 py-4 rounded-lg hover:bg-gray-800 transition-colors",
+                "href": "{{COLLECTION.cta_url}}",
+                "text": "{{COLLECTION.cta_text}}"
+              },
+              "placeholder": "Shop the full collection"
+            }
+          }
+        }
+      }
+    }
+  },
+  "json_ld_profile": {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "{{COLLECTION.headline}}",
+    "description": "{{COLLECTION.subheadline}}",
+    "url": "{{COLLECTION.page_url}}",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": "{{COLLECTION.product_count}}",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "{{COLLECTION.product_1_name}}",
+            "image": "{{COLLECTION.product_1_image}}",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "{{COLLECTION.product_1_price_numeric}}",
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "{{COLLECTION.product_2_name}}",
+            "image": "{{COLLECTION.product_2_image}}",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "{{COLLECTION.product_2_price_numeric}}",
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "name": "{{COLLECTION.product_3_name}}",
+            "image": "{{COLLECTION.product_3_image}}",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "{{COLLECTION.product_3_price_numeric}}",
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Product",
+            "name": "{{COLLECTION.product_4_name}}",
+            "image": "{{COLLECTION.product_4_image}}",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "{{COLLECTION.product_4_price_numeric}}",
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        }
+      ]
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{COLLECTION.site_url}}"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "{{COLLECTION.breadcrumb_label}}",
+          "item": "{{COLLECTION.page_url}}"
+        }
+      ]
+    }
+  },
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The headline MUST pass the Coffee Shop Test: would a normal person say this out loud?",
+      "Never use em-dashes. Use periods or colons.",
+      "Flesch Reading Ease must be above 60.",
+      "You-to-We ratio must be above 2.0.",
+      "The hook_paragraph MUST be a specific, concrete story or test result. Never start with a generic claim. The reader should be unable to stop reading after the first sentence.",
+      "Product card names should be 2-4 words. Short descriptions should be one line, under 10 words.",
+      "Filter categories must match the actual product types in the client's catalog.",
+      "Cross-sell items should complement the collection, not repeat it. Think accessories and consumables.",
+      "The editorial_body should read like a behind-the-scenes magazine paragraph, not ad copy.",
+      "All stat numbers in the social proof band must be real. Never fabricate metrics."
+    ],
+    "image_generation_hints": [
+      "Route product card images to Grok Imagine via the generate_media_avif tool.",
+      "Product shots should be on a neutral background with consistent lighting across all cards.",
+      "The editorial lifestyle image should show real people using the products in a natural outdoor setting.",
+      "Cross-sell images should be square aspect ratio with the product centered.",
+      "All images must be generated at 2x resolution for retina displays."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Curated collection",
+      "Handpicked",
+      "Exclusive selection",
+      "Elevate your style",
+      "Game-changer",
+      "Revolutionize your wardrobe",
+      "Best-in-class"
+    ]
+  }
+}

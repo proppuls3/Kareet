@@ -1,0 +1,610 @@
+{
+  "frontmatter": {
+    "template_id": "fintech-pricing-calculator-new-opportunity-v1",
+    "name": "Fintech Pricing and ROI Calculator",
+    "niche": "fintech",
+    "tier_range": [3, 5],
+    "page_type": "landing",
+    "awareness_level": "Product Aware",
+    "copywriting_framework": "New Opportunity",
+    "when_to_use": "Use when the prospect already knows your product exists and is evaluating whether it is worth the cost. They want to see specific pricing, calculate their potential savings or ROI, and compare your product against their current solution (bank, legacy payment processor, manual invoicing). Best for mid-to-bottom funnel traffic from comparison searches, retargeting, and email nurture sequences.",
+    "when_not_to_use": "Do not use for cold traffic that has never heard of the product. Do not use if the product has flat pricing with no variability (use a simple pricing table instead). Do not use for audiences who are not yet comparing options.",
+    "agent_notes": "The calculator section is an interactive slot that the engineering team must implement. The template provides the layout and surrounding context. Work with the client to define the calculator inputs (transaction volume, average transaction size, number of users) and outputs (monthly cost, annual savings vs. current provider). All savings claims must be based on real, verifiable data. The comparison table must use factual data about competitors or generic 'traditional alternative' benchmarks that the client can substantiate."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans text-gray-900"
+      },
+      "nodes": [
+        "nav-bar",
+        "hero-section",
+        "calculator-section",
+        "comparison-section",
+        "savings-breakdown",
+        "testimonial-section",
+        "faq-section",
+        "trial-cta"
+      ]
+    },
+    "nav-bar": {
+      "type": "NavBlock",
+      "props": {
+        "logo": "{{BRAND.logo_url}}",
+        "links": [
+          { "label": "Calculator", "href": "#calculator" },
+          { "label": "Compare", "href": "#compare" },
+          { "label": "FAQ", "href": "#faq" }
+        ],
+        "cta_text": "Start Free Trial",
+        "cta_href": "#trial",
+        "className": "sticky top-0 z-50 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between max-w-7xl mx-auto"
+      }
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "headline": "{{PRICING_PAGE.headline}}",
+        "subheadline": "{{PRICING_PAGE.subheadline}}",
+        "cta_text": "Calculate Your Savings",
+        "cta_href": "#calculator",
+        "className": "px-6 py-24 max-w-3xl mx-auto text-center",
+        "headline_className": "font-medium text-[56px] leading-tight text-gray-900 tracking-tight",
+        "subheadline_className": "text-lg text-gray-600 mt-6 max-w-2xl mx-auto leading-relaxed",
+        "placeholder_copy": {
+          "headline": "See exactly what you will pay. No surprises.",
+          "subheadline": "Use our calculator to estimate your monthly cost based on your actual transaction volume. Then compare it to what you pay today."
+        }
+      }
+    },
+    "calculator-section": {
+      "type": "InteractiveSlotBlock",
+      "props": {
+        "id": "calculator",
+        "section_label": "Pricing Calculator",
+        "headline": "{{CALCULATOR.headline}}",
+        "description": "{{CALCULATOR.description}}",
+        "slot_id": "pricing-calculator-widget",
+        "slot_type": "interactive-calculator",
+        "inputs": [
+          {
+            "id": "monthly_transactions",
+            "label": "{{CALCULATOR.input_1_label}}",
+            "type": "number",
+            "default": "{{CALCULATOR.input_1_default}}",
+            "placeholder": "{{CALCULATOR.input_1_placeholder}}"
+          },
+          {
+            "id": "avg_transaction_value",
+            "label": "{{CALCULATOR.input_2_label}}",
+            "type": "currency",
+            "default": "{{CALCULATOR.input_2_default}}",
+            "placeholder": "{{CALCULATOR.input_2_placeholder}}"
+          },
+          {
+            "id": "current_provider_fee_pct",
+            "label": "{{CALCULATOR.input_3_label}}",
+            "type": "percentage",
+            "default": "{{CALCULATOR.input_3_default}}",
+            "placeholder": "{{CALCULATOR.input_3_placeholder}}"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "monthly_cost_ours",
+            "label": "{{CALCULATOR.output_1_label}}"
+          },
+          {
+            "id": "monthly_cost_current",
+            "label": "{{CALCULATOR.output_2_label}}"
+          },
+          {
+            "id": "monthly_savings",
+            "label": "{{CALCULATOR.output_3_label}}",
+            "highlight": true
+          },
+          {
+            "id": "annual_savings",
+            "label": "{{CALCULATOR.output_4_label}}",
+            "highlight": true
+          }
+        ],
+        "className": "bg-gray-50 px-6 py-20",
+        "inner_className": "max-w-4xl mx-auto",
+        "headline_className": "font-medium text-[40px] text-gray-900 tracking-tight text-center",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3 text-center",
+        "description_className": "text-base text-gray-600 mt-4 text-center max-w-xl mx-auto",
+        "calculator_className": "mt-12 bg-white border border-gray-200 rounded-2xl p-10 shadow-sm",
+        "input_className": "border border-gray-300 rounded-lg px-4 py-3 text-base w-full",
+        "output_className": "text-center p-6",
+        "output_value_className": "font-medium text-[32px] text-gray-900",
+        "output_highlight_className": "font-medium text-[32px] text-green-700",
+        "output_label_className": "text-sm text-gray-500 mt-1",
+        "placeholder_copy": {
+          "headline": "How much will you save?",
+          "description": "Enter your numbers below. We will show you the monthly cost with us and how it compares to your current setup.",
+          "inputs": [
+            { "label": "Monthly transactions", "default": "1000", "placeholder": "e.g. 1000" },
+            { "label": "Average transaction value", "default": "$50", "placeholder": "e.g. $50" },
+            { "label": "Your current processing fee", "default": "2.9%", "placeholder": "e.g. 2.9%" }
+          ],
+          "outputs": [
+            { "label": "Your cost with us" },
+            { "label": "Your current cost" },
+            { "label": "Monthly savings" },
+            { "label": "Annual savings" }
+          ]
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      }
+    },
+    "comparison-section": {
+      "type": "ComparisonTableBlock",
+      "props": {
+        "id": "compare",
+        "section_label": "How We Compare",
+        "headline": "{{COMPARISON.headline}}",
+        "columns": [
+          {
+            "header": "{{COMPARISON.col_1_header}}",
+            "highlight": true
+          },
+          {
+            "header": "{{COMPARISON.col_2_header}}",
+            "highlight": false
+          },
+          {
+            "header": "{{COMPARISON.col_3_header}}",
+            "highlight": false
+          }
+        ],
+        "rows": [
+          {
+            "feature": "{{COMPARISON.row_1_feature}}",
+            "values": ["{{COMPARISON.row_1_col_1}}", "{{COMPARISON.row_1_col_2}}", "{{COMPARISON.row_1_col_3}}"]
+          },
+          {
+            "feature": "{{COMPARISON.row_2_feature}}",
+            "values": ["{{COMPARISON.row_2_col_1}}", "{{COMPARISON.row_2_col_2}}", "{{COMPARISON.row_2_col_3}}"]
+          },
+          {
+            "feature": "{{COMPARISON.row_3_feature}}",
+            "values": ["{{COMPARISON.row_3_col_1}}", "{{COMPARISON.row_3_col_2}}", "{{COMPARISON.row_3_col_3}}"]
+          },
+          {
+            "feature": "{{COMPARISON.row_4_feature}}",
+            "values": ["{{COMPARISON.row_4_col_1}}", "{{COMPARISON.row_4_col_2}}", "{{COMPARISON.row_4_col_3}}"]
+          },
+          {
+            "feature": "{{COMPARISON.row_5_feature}}",
+            "values": ["{{COMPARISON.row_5_col_1}}", "{{COMPARISON.row_5_col_2}}", "{{COMPARISON.row_5_col_3}}"]
+          }
+        ],
+        "className": "px-6 py-20 max-w-5xl mx-auto",
+        "headline_className": "font-medium text-[40px] text-gray-900 tracking-tight text-center mb-12",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3 text-center",
+        "table_className": "w-full border-collapse",
+        "header_className": "text-sm font-semibold text-gray-500 uppercase tracking-wide pb-4 border-b border-gray-200",
+        "header_highlight_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide pb-4 border-b border-blue-200",
+        "cell_className": "py-4 text-base text-gray-700 border-b border-gray-100",
+        "cell_highlight_className": "py-4 text-base text-gray-900 font-medium border-b border-blue-50 bg-blue-50/30",
+        "feature_className": "py-4 text-base text-gray-600 border-b border-gray-100",
+        "placeholder_copy": {
+          "headline": "A clear comparison so you can decide",
+          "columns": [
+            { "header": "Our Product" },
+            { "header": "Traditional Bank" },
+            { "header": "Legacy Processor" }
+          ],
+          "rows": [
+            {
+              "feature": "Transaction fee",
+              "values": ["1.5% flat", "2.9% + $0.30", "2.6% + $0.10"]
+            },
+            {
+              "feature": "Monthly fee",
+              "values": ["$0", "$25 - $50", "$10 - $30"]
+            },
+            {
+              "feature": "Settlement time",
+              "values": ["Same day", "2-3 business days", "Next business day"]
+            },
+            {
+              "feature": "Setup time",
+              "values": ["Under 10 minutes", "1-2 weeks", "3-5 business days"]
+            },
+            {
+              "feature": "API access",
+              "values": ["Full REST API included", "Limited or extra cost", "Available on higher tiers"]
+            }
+          ]
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      }
+    },
+    "savings-breakdown": {
+      "type": "StatsSectionBlock",
+      "props": {
+        "section_label": "By the Numbers",
+        "headline": "{{SAVINGS.headline}}",
+        "stats": [
+          {
+            "value": "{{SAVINGS.stat_1_value}}",
+            "label": "{{SAVINGS.stat_1_label}}",
+            "description": "{{SAVINGS.stat_1_description}}"
+          },
+          {
+            "value": "{{SAVINGS.stat_2_value}}",
+            "label": "{{SAVINGS.stat_2_label}}",
+            "description": "{{SAVINGS.stat_2_description}}"
+          },
+          {
+            "value": "{{SAVINGS.stat_3_value}}",
+            "label": "{{SAVINGS.stat_3_label}}",
+            "description": "{{SAVINGS.stat_3_description}}"
+          }
+        ],
+        "className": "bg-gray-50 px-6 py-20 text-center",
+        "headline_className": "font-medium text-[40px] text-gray-900 tracking-tight mb-12",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3",
+        "stat_value_className": "font-medium text-[48px] text-gray-900",
+        "stat_label_className": "text-base font-medium text-gray-700 mt-2",
+        "stat_description_className": "text-sm text-gray-500 mt-1",
+        "placeholder_copy": {
+          "headline": "What our customers typically save",
+          "stats": [
+            {
+              "value": "38%",
+              "label": "Average fee reduction",
+              "description": "Compared to their previous payment processor. Based on 500+ customer accounts."
+            },
+            {
+              "value": "$2,400",
+              "label": "Median annual savings",
+              "description": "For businesses processing $50K-$200K per month."
+            },
+            {
+              "value": "4 hours",
+              "label": "Time saved per month",
+              "description": "On reconciliation and reporting, based on customer survey data."
+            }
+          ]
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      }
+    },
+    "testimonial-section": {
+      "type": "TestimonialFeatureBlock",
+      "props": {
+        "section_label": "From a Finance Professional",
+        "quote": "{{TESTIMONIAL.quote}}",
+        "author": "{{TESTIMONIAL.author}}",
+        "role": "{{TESTIMONIAL.role}}",
+        "company": "{{TESTIMONIAL.company}}",
+        "avatar": "{{TESTIMONIAL.avatar}}",
+        "company_logo": "{{TESTIMONIAL.company_logo}}",
+        "metrics": [
+          {
+            "value": "{{TESTIMONIAL.metric_1_value}}",
+            "label": "{{TESTIMONIAL.metric_1_label}}"
+          },
+          {
+            "value": "{{TESTIMONIAL.metric_2_value}}",
+            "label": "{{TESTIMONIAL.metric_2_label}}"
+          }
+        ],
+        "className": "px-6 py-20 max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-center",
+        "quote_container_className": "lg:col-span-3",
+        "metrics_container_className": "lg:col-span-2 bg-gray-50 rounded-2xl p-8",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-6",
+        "quote_className": "text-xl text-gray-700 leading-relaxed",
+        "author_className": "font-medium text-gray-900 mt-6",
+        "role_className": "text-sm text-gray-500",
+        "metric_value_className": "font-medium text-[36px] text-gray-900",
+        "metric_label_className": "text-sm text-gray-500 mt-1",
+        "placeholder_copy": {
+          "quote": "We switched from our bank's merchant services last year. The fees are lower, the reporting is cleaner, and our finance team spends less time chasing down transaction records. The whole migration took about a week.",
+          "author": "Daniel R.",
+          "role": "CFO",
+          "company": "Meridian Supply Co.",
+          "metrics": [
+            { "value": "$18K", "label": "Saved in processing fees (first year)" },
+            { "value": "60%", "label": "Faster monthly close process" }
+          ]
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      }
+    },
+    "faq-section": {
+      "type": "FAQBlock",
+      "props": {
+        "id": "faq",
+        "section_label": "Pricing Questions",
+        "headline": "{{FAQ.headline}}",
+        "items": [
+          {
+            "question": "{{FAQ.q1}}",
+            "answer": "{{FAQ.a1}}"
+          },
+          {
+            "question": "{{FAQ.q2}}",
+            "answer": "{{FAQ.a2}}"
+          },
+          {
+            "question": "{{FAQ.q3}}",
+            "answer": "{{FAQ.a3}}"
+          },
+          {
+            "question": "{{FAQ.q4}}",
+            "answer": "{{FAQ.a4}}"
+          },
+          {
+            "question": "{{FAQ.q5}}",
+            "answer": "{{FAQ.a5}}"
+          }
+        ],
+        "className": "px-6 py-20 max-w-3xl mx-auto",
+        "headline_className": "font-medium text-[40px] text-gray-900 tracking-tight text-center mb-12",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3 text-center",
+        "question_className": "font-medium text-lg text-gray-900",
+        "answer_className": "text-base text-gray-600 mt-2 leading-relaxed",
+        "placeholder_copy": {
+          "headline": "Common pricing questions",
+          "items": [
+            {
+              "question": "Are there any hidden fees?",
+              "answer": "No. You pay the transaction fee listed on your plan. There are no monthly minimums, no setup fees, and no cancellation fees. Your invoice shows every charge broken down by transaction."
+            },
+            {
+              "question": "What happens if I go over my plan limits?",
+              "answer": "There are no hard limits. If your volume increases, you may qualify for lower per-transaction rates. We will reach out to discuss volume pricing when your usage grows."
+            },
+            {
+              "question": "Can I switch plans at any time?",
+              "answer": "Yes. You can upgrade or downgrade your plan from your dashboard at any time. Changes take effect at the start of your next billing cycle."
+            },
+            {
+              "question": "Do you offer custom pricing for high-volume businesses?",
+              "answer": "Yes. If you process more than $500K per month, contact our sales team for volume-based pricing. We can also build custom integrations for enterprise accounts."
+            },
+            {
+              "question": "How does the free trial work?",
+              "answer": "You get full access to all features for 14 days. No credit card required to start. If you decide to continue after the trial, you choose a plan and enter your payment details."
+            }
+          ]
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      }
+    },
+    "trial-cta": {
+      "type": "CTABlock",
+      "props": {
+        "id": "trial",
+        "headline": "{{TRIAL_CTA.headline}}",
+        "subheadline": "{{TRIAL_CTA.subheadline}}",
+        "cta_text": "{{TRIAL_CTA.button_text}}",
+        "cta_href": "{{TRIAL_CTA.button_href}}",
+        "trust_badges": [
+          "{{TRIAL_CTA.badge_1}}",
+          "{{TRIAL_CTA.badge_2}}",
+          "{{TRIAL_CTA.badge_3}}"
+        ],
+        "fine_print": "{{TRIAL_CTA.fine_print}}",
+        "className": "bg-gray-900 text-white px-6 py-24 text-center",
+        "headline_className": "font-medium text-[40px] tracking-tight",
+        "subheadline_className": "text-lg text-gray-300 mt-4 max-w-lg mx-auto",
+        "button_className": "mt-8 inline-block bg-white text-gray-900 font-medium px-8 py-4 rounded-lg text-base hover:bg-gray-100 transition-colors",
+        "badges_className": "mt-8 flex items-center justify-center gap-6 text-sm text-gray-400",
+        "fine_print_className": "text-sm text-gray-500 mt-6",
+        "placeholder_copy": {
+          "headline": "Try it free for 14 days",
+          "subheadline": "Full access to every feature. No credit card required. Cancel anytime with one click.",
+          "button_text": "Start Your Free Trial",
+          "trust_badges": [
+            "No credit card needed",
+            "Cancel anytime",
+            "Full feature access"
+          ],
+          "fine_print": "By starting a trial you agree to our Terms of Service and Privacy Policy. After the trial, you choose a plan or your account is paused. You will not be charged automatically."
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      }
+    }
+  },
+  "json_ld_profile": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "{{visible_ui_data.headline}}",
+      "description": "{{visible_ui_data.subheadline}}",
+      "url": "{{BRAND.pricing_page_url}}",
+      "publisher": {
+        "@type": "Organization",
+        "name": "{{BRAND.company_name}}",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "{{BRAND.logo_url}}"
+        }
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FinancialProduct",
+      "name": "{{PRODUCT.name}}",
+      "description": "{{PRODUCT.description}}",
+      "provider": {
+        "@type": "Organization",
+        "name": "{{BRAND.company_name}}",
+        "url": "{{BRAND.website_url}}"
+      },
+      "category": "{{PRODUCT.category}}",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": "{{PRICING.low_price}}",
+        "highPrice": "{{PRICING.high_price}}",
+        "offerCount": "{{PRICING.plan_count}}",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Trial",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "14-day full-access trial with no credit card required",
+            "availabilityStarts": "{{PRICING.trial_start_date}}"
+          }
+        ]
+      },
+      "feesAndCommissionsSpecification": "{{PRODUCT.fees_url}}",
+      "termsOfService": "{{BRAND.terms_url}}"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "{{PRODUCT.name}}",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "USD",
+        "lowPrice": "{{PRICING.low_price}}",
+        "highPrice": "{{PRICING.high_price}}"
+      },
+      "featureList": [
+        "Interactive pricing calculator",
+        "Same-day settlement",
+        "Full REST API",
+        "14-day free trial"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "{{SOCIAL_PROOF.avg_rating}}",
+        "reviewCount": "{{SOCIAL_PROOF.review_count}}"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "{{FAQ.q1}}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ.a1}}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "{{FAQ.q2}}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ.a2}}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "{{FAQ.q3}}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ.a3}}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "{{FAQ.q4}}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ.a4}}"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "{{FAQ.q5}}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{FAQ.a5}}"
+          }
+        }
+      ]
+    }
+  ],
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The hero headline MUST pass the Coffee Shop Test: would a normal person say this sentence out loud?",
+      "Never use em-dashes. Use periods or colons instead.",
+      "Flesch Reading Ease must be above 60 for all visible copy.",
+      "You-to-We ratio must be above 2.0 across all placeholder text.",
+      "All pricing figures must be current and verified with the client. Do not guess at competitor pricing.",
+      "Savings claims (e.g., '38% average fee reduction') must cite the source: customer data, survey, or benchmark study.",
+      "Comparison table values for competitors must be based on publicly available pricing pages or clearly labeled as 'typical range'.",
+      "Do not promise specific savings amounts to individual users. Use language like 'customers typically save' or 'based on average usage'.",
+      "Testimonial metrics must come from a real customer with permission to publish. Replace placeholders before launch.",
+      "Calculator default values should match the client's most common customer profile."
+    ],
+    "image_generation_hints": [
+      "This page is mostly text and interactive elements. Minimal image needs.",
+      "If a hero image is used, show a clean dashboard screenshot or simplified calculator UI mockup.",
+      "Testimonial section: use a real headshot if available. Otherwise, use initials in a simple avatar circle.",
+      "No stock photos of people in suits shaking hands or staring at charts."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Revolutionary",
+      "Best-in-class",
+      "Industry-leading savings",
+      "Unbeatable pricing",
+      "Slash your costs",
+      "10x your ROI",
+      "Game-changing pricing"
+    ],
+    "compliance_notes": [
+      "All pricing claims must be verifiable. If the client cannot substantiate a savings percentage, remove it or replace with 'varies by usage'.",
+      "Comparison tables must not contain false or misleading claims about competitors. Use publicly available pricing data only.",
+      "If the product involves investment services, include: 'Your capital is at risk. Past performance does not guarantee future results.'",
+      "If the product involves lending, APR and fee disclosures must comply with TILA (US), FCA (UK), or equivalent local regulation.",
+      "Free trial terms must be clear: state the duration, what happens after it ends, and whether auto-billing is enabled.",
+      "If auto-billing is enabled after trial, this must be stated clearly in the fine print. Do not bury it.",
+      "Volume-based or custom pricing claims should note that rates are subject to negotiation and approval.",
+      "Do not display competitor names in the comparison table without legal review. Use generic labels like 'Traditional Bank' or 'Legacy Processor' unless the client's legal team approves named comparisons.",
+      "All testimonials must comply with FTC endorsement guidelines (US) or equivalent. Disclose material connections if any."
+    ]
+  }
+}

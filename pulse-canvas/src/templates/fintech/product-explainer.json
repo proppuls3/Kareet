@@ -1,0 +1,477 @@
+{
+  "frontmatter": {
+    "template_id": "fintech-product-explainer-aida-v1",
+    "name": "Fintech Product Explainer",
+    "niche": "fintech",
+    "tier_range": [2, 5],
+    "page_type": "landing",
+    "awareness_level": "Unaware",
+    "copywriting_framework": "AIDA",
+    "when_to_use": "Use when introducing a fintech product (payment platform, investment app, neobank, insurance tool) to people who do not yet know the product exists. Best for cold traffic, paid ads, and top-of-funnel campaigns where you need to explain what the product does in plain language before asking for a signup.",
+    "when_not_to_use": "Do not use for audiences who already know and compare products. Do not use for compliance-heavy pages that need legal detail. Do not use for existing customers who need account dashboards or support pages.",
+    "agent_notes": "Replace all placeholder copy with language that matches the client's specific financial vertical. If the client is a payment processor, emphasize speed and merchant tools. If they are an investment app, emphasize portfolio visibility and fee transparency. Always confirm with the client which regulatory disclosures are required in their jurisdiction before publishing. The hero headline must state what the product does in one sentence a normal person would say out loud."
+  },
+  "craft_nodes": {
+    "ROOT": {
+      "type": "div",
+      "props": {
+        "className": "bg-white min-h-screen font-sans text-gray-900"
+      },
+      "nodes": [
+        "nav-bar",
+        "hero-section",
+        "logo-strip",
+        "how-it-works",
+        "feature-detail-1",
+        "feature-detail-2",
+        "feature-detail-3",
+        "security-badges",
+        "social-proof",
+        "signup-cta"
+      ]
+    },
+    "nav-bar": {
+      "type": "NavBlock",
+      "props": {
+        "logo": "{{BRAND.logo_url}}",
+        "links": [
+          { "label": "How It Works", "href": "#how-it-works" },
+          { "label": "Security", "href": "#security" },
+          { "label": "Pricing", "href": "/pricing" }
+        ],
+        "cta_text": "Get Started Free",
+        "cta_href": "#signup",
+        "className": "sticky top-0 z-50 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between max-w-7xl mx-auto"
+      }
+    },
+    "hero-section": {
+      "type": "HeroBlock",
+      "props": {
+        "headline": "{{PRODUCT.headline}}",
+        "subheadline": "{{PRODUCT.subheadline}}",
+        "cta_text": "{{PRODUCT.cta_primary}}",
+        "cta_href": "#signup",
+        "secondary_cta_text": "See how it works",
+        "secondary_cta_href": "#how-it-works",
+        "hero_image": "{{PRODUCT.hero_image_url}}",
+        "className": "px-6 py-24 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center",
+        "headline_className": "font-medium text-[56px] leading-tight text-gray-900 tracking-tight",
+        "subheadline_className": "text-lg text-gray-600 mt-6 max-w-lg leading-relaxed",
+        "placeholder_copy": {
+          "headline": "Send money to 40 countries. No hidden fees.",
+          "subheadline": "Your transfers arrive in minutes, not days. You see the exact cost before you send. Over 2 million people already use it.",
+          "cta_primary": "Create Your Free Account"
+        }
+      }
+    },
+    "logo-strip": {
+      "type": "LogoStripBlock",
+      "props": {
+        "label": "Trusted by teams at",
+        "logos": [
+          "{{SOCIAL_PROOF.logo_1}}",
+          "{{SOCIAL_PROOF.logo_2}}",
+          "{{SOCIAL_PROOF.logo_3}}",
+          "{{SOCIAL_PROOF.logo_4}}",
+          "{{SOCIAL_PROOF.logo_5}}"
+        ],
+        "className": "bg-gray-50 py-10 px-6",
+        "label_className": "text-sm text-gray-500 text-center mb-6 uppercase tracking-wide",
+        "animation": {
+          "initial": { "opacity": 0 },
+          "whileInView": { "opacity": 1 },
+          "viewport": { "once": true, "margin": "-50px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      }
+    },
+    "how-it-works": {
+      "type": "SectionBlock",
+      "props": {
+        "id": "how-it-works",
+        "section_label": "How It Works",
+        "headline": "{{HOW_IT_WORKS.headline}}",
+        "className": "px-6 py-20 max-w-7xl mx-auto text-center",
+        "headline_className": "font-medium text-[40px] text-gray-900 tracking-tight",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3",
+        "placeholder_copy": {
+          "headline": "Three steps. That is all it takes."
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      },
+      "nodes": ["step-1", "step-2", "step-3"]
+    },
+    "step-1": {
+      "type": "StepCard",
+      "props": {
+        "step_number": 1,
+        "icon": "{{STEPS.step_1_icon}}",
+        "title": "{{STEPS.step_1_title}}",
+        "description": "{{STEPS.step_1_description}}",
+        "className": "bg-white border border-gray-200 rounded-xl p-8 text-left",
+        "title_className": "font-medium text-xl text-gray-900 mt-4",
+        "description_className": "text-base text-gray-600 mt-2 leading-relaxed",
+        "placeholder_copy": {
+          "title": "Connect your bank account",
+          "description": "Link your account in under two minutes. We use bank-level encryption so your data stays private."
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0 }
+        }
+      }
+    },
+    "step-2": {
+      "type": "StepCard",
+      "props": {
+        "step_number": 2,
+        "icon": "{{STEPS.step_2_icon}}",
+        "title": "{{STEPS.step_2_title}}",
+        "description": "{{STEPS.step_2_description}}",
+        "className": "bg-white border border-gray-200 rounded-xl p-8 text-left",
+        "title_className": "font-medium text-xl text-gray-900 mt-4",
+        "description_className": "text-base text-gray-600 mt-2 leading-relaxed",
+        "placeholder_copy": {
+          "title": "Choose who gets paid",
+          "description": "Enter the recipient, the amount, and your preferred currency. You see the final cost right away."
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.1 }
+        }
+      }
+    },
+    "step-3": {
+      "type": "StepCard",
+      "props": {
+        "step_number": 3,
+        "icon": "{{STEPS.step_3_icon}}",
+        "title": "{{STEPS.step_3_title}}",
+        "description": "{{STEPS.step_3_description}}",
+        "className": "bg-white border border-gray-200 rounded-xl p-8 text-left",
+        "title_className": "font-medium text-xl text-gray-900 mt-4",
+        "description_className": "text-base text-gray-600 mt-2 leading-relaxed",
+        "placeholder_copy": {
+          "title": "Hit send. Done.",
+          "description": "Your money moves in minutes. You get a confirmation and the recipient gets notified instantly."
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut", "delay": 0.2 }
+        }
+      }
+    },
+    "feature-detail-1": {
+      "type": "FeatureRowBlock",
+      "props": {
+        "layout": "image-left",
+        "image": "{{FEATURES.feature_1_image}}",
+        "label": "{{FEATURES.feature_1_label}}",
+        "headline": "{{FEATURES.feature_1_headline}}",
+        "body": "{{FEATURES.feature_1_body}}",
+        "className": "px-6 py-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center",
+        "headline_className": "font-medium text-[32px] text-gray-900 tracking-tight",
+        "body_className": "text-base text-gray-600 mt-4 leading-relaxed max-w-md",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3",
+        "placeholder_copy": {
+          "label": "Real-Time Tracking",
+          "headline": "Know where your money is at every moment",
+          "body": "You get a live status update from the second you send to the second it arrives. No guessing. No waiting for email confirmations three days later."
+        },
+        "animation": {
+          "initial": { "opacity": 0, "x": -16 },
+          "whileInView": { "opacity": 1, "x": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      }
+    },
+    "feature-detail-2": {
+      "type": "FeatureRowBlock",
+      "props": {
+        "layout": "image-right",
+        "image": "{{FEATURES.feature_2_image}}",
+        "label": "{{FEATURES.feature_2_label}}",
+        "headline": "{{FEATURES.feature_2_headline}}",
+        "body": "{{FEATURES.feature_2_body}}",
+        "className": "px-6 py-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center",
+        "headline_className": "font-medium text-[32px] text-gray-900 tracking-tight",
+        "body_className": "text-base text-gray-600 mt-4 leading-relaxed max-w-md",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3",
+        "placeholder_copy": {
+          "label": "Transparent Pricing",
+          "headline": "You see the fee before you tap send",
+          "body": "We show you the exchange rate and the total cost on one screen. No surprise charges. No fine print. What you see is what you pay."
+        },
+        "animation": {
+          "initial": { "opacity": 0, "x": 16 },
+          "whileInView": { "opacity": 1, "x": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      }
+    },
+    "feature-detail-3": {
+      "type": "FeatureRowBlock",
+      "props": {
+        "layout": "image-left",
+        "image": "{{FEATURES.feature_3_image}}",
+        "label": "{{FEATURES.feature_3_label}}",
+        "headline": "{{FEATURES.feature_3_headline}}",
+        "body": "{{FEATURES.feature_3_body}}",
+        "className": "px-6 py-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center",
+        "headline_className": "font-medium text-[32px] text-gray-900 tracking-tight",
+        "body_className": "text-base text-gray-600 mt-4 leading-relaxed max-w-md",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-3",
+        "placeholder_copy": {
+          "label": "Multi-Currency Accounts",
+          "headline": "Hold, convert, and spend in 30+ currencies",
+          "body": "Keep balances in the currencies you use most. Convert when the rate works for you. Spend abroad with your card at the real exchange rate."
+        },
+        "animation": {
+          "initial": { "opacity": 0, "x": -16 },
+          "whileInView": { "opacity": 1, "x": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      }
+    },
+    "security-badges": {
+      "type": "BadgeStripBlock",
+      "props": {
+        "id": "security",
+        "section_label": "Your Money Is Protected",
+        "headline": "{{SECURITY.headline}}",
+        "badges": [
+          {
+            "icon": "{{SECURITY.badge_1_icon}}",
+            "label": "{{SECURITY.badge_1_label}}",
+            "description": "{{SECURITY.badge_1_description}}"
+          },
+          {
+            "icon": "{{SECURITY.badge_2_icon}}",
+            "label": "{{SECURITY.badge_2_label}}",
+            "description": "{{SECURITY.badge_2_description}}"
+          },
+          {
+            "icon": "{{SECURITY.badge_3_icon}}",
+            "label": "{{SECURITY.badge_3_label}}",
+            "description": "{{SECURITY.badge_3_description}}"
+          },
+          {
+            "icon": "{{SECURITY.badge_4_icon}}",
+            "label": "{{SECURITY.badge_4_label}}",
+            "description": "{{SECURITY.badge_4_description}}"
+          }
+        ],
+        "className": "bg-gray-50 px-6 py-20 text-center",
+        "headline_className": "font-medium text-[32px] text-gray-900 tracking-tight mb-12",
+        "badge_className": "bg-white border border-gray-200 rounded-xl p-6 text-center",
+        "placeholder_copy": {
+          "headline": "Bank-grade security on every transaction",
+          "badges": [
+            { "label": "256-bit Encryption", "description": "All data is encrypted in transit and at rest." },
+            { "label": "PCI DSS Compliant", "description": "We meet the payment card industry's highest standards." },
+            { "label": "Regulated by FCA", "description": "Licensed and supervised by a financial authority." },
+            { "label": "Two-Factor Auth", "description": "Every login and transaction requires a second verification step." }
+          ]
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      }
+    },
+    "social-proof": {
+      "type": "TestimonialBlock",
+      "props": {
+        "section_label": "What People Say",
+        "testimonials": [
+          {
+            "quote": "{{TESTIMONIALS.quote_1}}",
+            "author": "{{TESTIMONIALS.author_1}}",
+            "role": "{{TESTIMONIALS.role_1}}",
+            "avatar": "{{TESTIMONIALS.avatar_1}}"
+          },
+          {
+            "quote": "{{TESTIMONIALS.quote_2}}",
+            "author": "{{TESTIMONIALS.author_2}}",
+            "role": "{{TESTIMONIALS.role_2}}",
+            "avatar": "{{TESTIMONIALS.avatar_2}}"
+          },
+          {
+            "quote": "{{TESTIMONIALS.quote_3}}",
+            "author": "{{TESTIMONIALS.author_3}}",
+            "role": "{{TESTIMONIALS.role_3}}",
+            "avatar": "{{TESTIMONIALS.avatar_3}}"
+          }
+        ],
+        "className": "px-6 py-20 max-w-7xl mx-auto",
+        "label_className": "text-sm font-semibold text-blue-600 uppercase tracking-wide mb-8 text-center",
+        "card_className": "bg-white border border-gray-200 rounded-xl p-8",
+        "quote_className": "text-base text-gray-700 leading-relaxed",
+        "author_className": "font-medium text-gray-900 mt-4",
+        "role_className": "text-sm text-gray-500",
+        "placeholder_copy": {
+          "testimonials": [
+            {
+              "quote": "I used to lose $40 or more on every wire transfer. Now I pay a flat $3 and it arrives the same day.",
+              "author": "Maria L.",
+              "role": "Small Business Owner"
+            },
+            {
+              "quote": "The app shows me exactly what the recipient gets. No more calling my bank to ask where the money went.",
+              "author": "James K.",
+              "role": "Freelance Consultant"
+            },
+            {
+              "quote": "We moved our payroll for 12 remote contractors onto this platform. It saves our finance team about 6 hours a month.",
+              "author": "Priya S.",
+              "role": "Head of Operations, Series A Startup"
+            }
+          ]
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 12 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-60px" },
+          "transition": { "duration": 0.4, "ease": "easeOut" }
+        }
+      }
+    },
+    "signup-cta": {
+      "type": "CTABlock",
+      "props": {
+        "id": "signup",
+        "headline": "{{CTA.headline}}",
+        "subheadline": "{{CTA.subheadline}}",
+        "cta_text": "{{CTA.button_text}}",
+        "cta_href": "{{CTA.button_href}}",
+        "fine_print": "{{CTA.fine_print}}",
+        "className": "bg-gray-900 text-white px-6 py-24 text-center",
+        "headline_className": "font-medium text-[40px] tracking-tight",
+        "subheadline_className": "text-lg text-gray-300 mt-4 max-w-lg mx-auto",
+        "button_className": "mt-8 inline-block bg-white text-gray-900 font-medium px-8 py-4 rounded-lg text-base hover:bg-gray-100 transition-colors",
+        "fine_print_className": "text-sm text-gray-500 mt-4",
+        "placeholder_copy": {
+          "headline": "Start sending money today",
+          "subheadline": "Create your free account in 2 minutes. No credit card required. Cancel anytime.",
+          "button_text": "Create Free Account",
+          "fine_print": "By signing up you agree to our Terms of Service and Privacy Policy."
+        },
+        "animation": {
+          "initial": { "opacity": 0, "y": 16 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true, "margin": "-80px" },
+          "transition": { "duration": 0.45, "ease": "easeOut" }
+        }
+      }
+    }
+  },
+  "json_ld_profile": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "{{visible_ui_data.headline}}",
+      "description": "{{visible_ui_data.subheadline}}",
+      "url": "{{BRAND.page_url}}",
+      "publisher": {
+        "@type": "Organization",
+        "name": "{{BRAND.company_name}}",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "{{BRAND.logo_url}}"
+        }
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FinancialProduct",
+      "name": "{{PRODUCT.name}}",
+      "description": "{{PRODUCT.description}}",
+      "provider": {
+        "@type": "Organization",
+        "name": "{{BRAND.company_name}}",
+        "url": "{{BRAND.website_url}}"
+      },
+      "category": "{{PRODUCT.category}}",
+      "feesAndCommissionsSpecification": "{{PRODUCT.fees_url}}",
+      "termsOfService": "{{BRAND.terms_url}}"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "{{PRODUCT.name}}",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free account with no monthly fees"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "{{SOCIAL_PROOF.avg_rating}}",
+        "reviewCount": "{{SOCIAL_PROOF.review_count}}"
+      }
+    }
+  ],
+  "agent_skills": {
+    "slot_filling_rules": [
+      "The hero headline MUST pass the Coffee Shop Test: would a normal person say this sentence out loud to a friend?",
+      "Never use em-dashes. Use periods or colons instead.",
+      "Flesch Reading Ease must be above 60 for all visible copy.",
+      "You-to-We ratio must be above 2.0 across all placeholder text.",
+      "All monetary amounts must include currency symbols and be formatted for the client's primary market.",
+      "Do not make specific return or savings promises unless the client provides verified data.",
+      "Do not use the words 'revolutionary', 'disruptive', 'game-changing', or 'best-in-class'.",
+      "Security badge claims must be factually accurate. Confirm SOC2, PCI-DSS, and regulator status with the client before publishing.",
+      "Testimonial quotes must come from real customers or be clearly marked as placeholder text."
+    ],
+    "image_generation_hints": [
+      "Route hero images to Grok Imagine via the generate_media_avif tool.",
+      "Hero image should show a clean, modern app interface on a phone or laptop screen. No stock-photo people pointing at screens.",
+      "Feature row images should be UI screenshots or simplified product illustrations. No abstract gradients.",
+      "Security badge icons should be simple line icons: shield, lock, checkmark, key."
+    ],
+    "forbidden_patterns": [
+      "Moreover",
+      "In conclusion",
+      "Furthermore",
+      "It's worth noting",
+      "Unlock your potential",
+      "Seamless integration",
+      "Cutting-edge",
+      "Revolutionary",
+      "Disrupting the industry",
+      "Best-in-class",
+      "World-class",
+      "Next-generation",
+      "Empower your finances",
+      "Financial freedom awaits"
+    ],
+    "compliance_notes": [
+      "All fintech landing pages must include a link to the Terms of Service and Privacy Policy in the footer or CTA section.",
+      "If the product involves investments, include a risk disclaimer: 'Your capital is at risk. Past performance does not guarantee future results.'",
+      "If the product involves lending, include APR disclosures as required by local regulation (e.g., TILA in the US, FCA rules in the UK).",
+      "Do not claim FDIC or FSCS insurance unless the client confirms coverage through a partner bank.",
+      "Regulatory body references (FCA, SEC, FINRA, MAS) must be verified with the client. Do not guess.",
+      "If displaying interest rates or yields, they must be marked as variable or fixed and include the effective date.",
+      "Cookie consent and GDPR banners are outside the scope of this template but must be implemented by the client's engineering team."
+    ]
+  }
+}
